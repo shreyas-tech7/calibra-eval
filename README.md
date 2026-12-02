@@ -163,6 +163,28 @@ export LLM_API_KEY=...                               # read from the environment
 
 Write your own suite: one JSON object per line in `cases.jsonl` with `id`, `input`, `checker` and an optional `ground_truth`, plus a `suite.toml` that names the target. See `examples/` for all three kinds.
 
+## Test, lint and deploy
+
+- Test: `./init.sh` lints and runs every test offline.
+- README check: `calibra readme --check` fails if the tables differ from the result files.
+- Replay check: `bash scripts/replay_twice.sh` proves two replays give the same bytes.
+- Deploy: there is no server. Other repos can call the composite action in `action.yml`. See [RUNBOOK.md](RUNBOOK.md).
+
+## Environment variables
+
+Only record mode reads these. See [.env.example](.env.example).
+
+- `LLM_BASE_URL`: the OpenAI-compatible endpoint.
+- `LLM_API_KEY`: the key. A suite can name another variable with `api_key_env`.
+
+## Folder map
+
+- `src/calibra_eval/`: the runner, checkers, adapter, fixtures, stats and judge code.
+- `examples/`: three suites with their recorded fixtures.
+- `results/`: result JSON.
+- `tests/`: offline tests and hand-computed reference values.
+- `evals/`: checker cases.
+
 ## Limits
 
 - No real model has been run yet. Every number above comes from simulators.

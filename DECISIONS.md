@@ -2,6 +2,18 @@
 
 One line per choice: the options weighed and the reason.
 
+---
+
+## D-001: December 2026 cleanup
+- Date: 2026-12-02
+- Status: Accepted
+- Decision: December 2026 cleanup: standard files, CI checks, fixes listed in PR
+- Why: Every repo should carry the same agent rules, runbook, secret scan and required-files check. The cleanup also scopes the gitleaks allowlist to examples/ and stops the API key from following a redirect.
+- Options we skipped: Leave the repo as it was. Allowlist every finding by fingerprint (872 lines that go stale with each new fixture).
+- Undo cost: low. Revert the merge commit.
+
+## Earlier decisions
+
 - 2026-11-20 Name: kept `calibra-eval` (options: calibra-eval, judgelab). PyPI `calibra-eval` 404, PyPI `calibra_eval` 404, npm `calibra-eval` 404 on 2026-11-20. Web search was not run because the session lacks a working web search for this check, so a GitHub name clash is not ruled out. Repo name already matches, so no rename step.
 - 2026-11-20 Remote: this session has no working GitHub token. The coordinator gave a local bare Git remote as `origin` (options: real GitHub, local remote). Used the local remote. Moving it to GitHub is human step 1.
 - 2026-11-20 Branch: `claude/build-calibra-eval`, as the coordinator brief says.
