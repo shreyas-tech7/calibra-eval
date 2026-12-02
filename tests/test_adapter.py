@@ -128,3 +128,36 @@ def test_adapter_rejects_non_http_schemes():
     for url in ("file:///etc", "ftp://x", "localhost:8000/v1"):
         with pytest.raises(ValueError, match="https://"):
             OpenAICompatible(url)
+
+
+def test_default_opener_refuses_redirects(monkeypatch):
+    """Broken case: a provider answers 302 to another path. The key must not follow it."""
+    import threading
+    from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+
+    monkeypatch.setenv("LLM_API_KEY", "secret-value")
+    hits = []
+
+    class Handler(BaseHTTPRequestHandler):
+        def do_POST(self):
+            hits.append((self.path, self.headers.get("Authorization")))
+            self.send_response(302)
+            self.send_header("Location", "/elsewhere")
+            self.send_header("Content-Length", "0")
+            self.end_headers()
+
+        do_GET = do_POST
+
+        def log_message(self, *args):
+            pass
+
+    server = ThreadingHTTPServer(("127.0.0.1", 0), Handler)
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    try:
+        url = f"http://127.0.0.1:{server.server_address[1]}/v1"
+        with pytest.raises(ProviderError, match="HTTP 302"):
+            OpenAICompatible(url, max_tries=1)({"model": "m"})
+        assert [path for path, _ in hits] == ["/v1/chat/completions"]
+    finally:
+        server.shutdown()
+        server.server_close()
