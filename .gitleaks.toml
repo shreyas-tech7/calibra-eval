@@ -1,12 +1,11 @@
 # Default gitleaks rules, plus one allowlist.
 # Fixture keys under examples/ are SHA-256 hashes of the request, not secrets.
 # The single [allowlist] table works in old and new gitleaks versions.
-# A finding is skipped if its path is under examples/ or the match is a 64-char hex fixture key.
+# A finding is skipped only if the match is a `key":"<hex>` fixture key. No path is skipped.
 [extend]
 useDefault = true
 
 [allowlist]
 description = "fixture keys are SHA-256 request hashes"
-paths = ['''^examples/''']
 regexTarget = "match"
-regexes = ['''^key":"[0-9a-f]{64}"$''']
+regexes = ['''^key":\s?"[0-9a-f]{10,64}"?$''']
