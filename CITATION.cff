@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: If you use calibra-eval, please cite it as below.
+title: calibra-eval
+type: software
+version: 0.2.0
+license: MIT
+repository-code: https://github.com/shreyas-tech7/calibra-eval
+abstract: Offline agent evals that also measure how far their own LLM judges can be trusted, with intervals, paired statistics and a public human-label check.
+authors:
+  - name: calibra-eval contributors
+keywords:
+  - llm
+  - evals
+  - llm-as-a-judge

@@ -1,13 +1,16 @@
 # Proposals
 
-Ideas that the brief does not list. The owner picks what gets built.
+Ideas that the brief does not list. The owner picks what gets built. Done in v0.2: self-preference probe,
+`calibra diff`, stratified and cluster bootstrap.
 
-- Self-enhancement bias probe: judge answers from two model families with each family as judge.
-- OpenTelemetry GenAI trace export (the brief's stretch item). Pin the semantic conventions
-  version, because they are still marked as in development.
-- A `calibra diff` command that compares two results files with paired statistics.
-- Stratified bootstrap by task type, so math and code keep their share in every resample.
-- Cluster bootstrap for suites with several samples per question.
+- OpenTelemetry GenAI trace export. Pin the semantic conventions version, because they are still marked as
+  in development.
+- Judge prompt sensitivity: rerun the human-pair audit with three rewordings of the judge prompt and report how much
+  agreement moves.
+- Larger reference judge: add one hosted model through a free provider key as an extra row, clearly labeled.
+- Reference-guided judging: give the judge the checker's answer for math items and measure the change in kappa.
+- Chain-of-thought judge: let the judge write a short reasoning before the verdict and measure agreement and cost.
+- Verify the paper's S1 numbers in `docs/DATA.md` from the PDF table and add them to the README comparison.
 
 ## Small fixes left from the release check
 

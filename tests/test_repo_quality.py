@@ -70,3 +70,12 @@ def test_link_checker_passes():
     proc = subprocess.run([sys.executable, str(ROOT / "scripts/check_links.py")], capture_output=True,
                           text=True, timeout=60)
     assert proc.returncode == 0, proc.stdout[-2000:]
+
+
+def test_generated_docs_pages_match_their_sources():
+    """docs/results.md and docs/cli.md are written by scripts/build_docs.py from results/ and the CLI."""
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import build_docs
+
+    assert build_docs.results_page() == (ROOT / "docs/results.md").read_text(), "run scripts/build_docs.py"
+    assert build_docs.cli_page() == (ROOT / "docs/cli.md").read_text(), "run scripts/build_docs.py"

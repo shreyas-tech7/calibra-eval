@@ -1,20 +1,17 @@
 # Environment
 
-Probed on 2026-11-20 from the build VM (Intel Xeon @ 2.10GHz, 4 cores, 15 GB RAM, Python 3.13.18, uv 0.11.32).
+Probed on 2026-12-04 from the cloud build VM (4 cores, Python 3.13, uv 0.11). Command: `curl -sS -o /dev/null -w '%{http_code}' -m 10 <url>`. A code of 000 means the proxy refused the connection.
 
 | Host | Result |
 | --- | --- |
-| https://api.groq.com/openai/v1/models | blocked: CONNECT tunnel failed, response 403 |
-| https://openrouter.ai/api/v1/models | blocked: CONNECT tunnel failed, response 403 |
-| https://huggingface.co | blocked: CONNECT tunnel failed, response 403 |
-| https://api.osv.dev | blocked: CONNECT tunnel failed, response 403 |
-| https://semgrep.dev | blocked: CONNECT tunnel failed, response 403 |
-| https://pypi.org/pypi/calibra-eval/json | 404 (name free) |
-| https://pypi.org/pypi/calibra_eval/json | 404 (name free) |
-| https://pypi.org/pypi/judgelab/json | 404 (name free) |
-| https://registry.npmjs.org/calibra-eval | 404 (name free) |
-| https://registry.npmjs.org/judgelab | 404 (name free) |
-| https://raw.githubusercontent.com | 301 (reachable) |
-| https://github.com | 400 (reachable through the proxy) |
+| https://api.groq.com | blocked (000) |
+| https://openrouter.ai | blocked (000) |
+| https://huggingface.co | blocked (000) |
+| https://registry.ollama.ai | blocked (000) |
+| https://api.osv.dev | blocked (000) |
+| https://semgrep.dev | blocked (000) |
+| https://pypi.org/pypi/calibra-eval/json | 404, the name is free |
 
-Provider keys: none of `GROQ_API_KEY`, `OPENROUTER_API_KEY`, `LLM_API_KEY` is set.
+Real-model runs and Hugging Face downloads therefore happen on GitHub Actions runners, which have open internet. See `.github/workflows/record.yml`. The Hugging Face connector in the session could read dataset cards and file lists, which is how the dataset license was checked.
+
+No provider keys are set. Nothing in the repo needs one.
