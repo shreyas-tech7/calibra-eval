@@ -206,3 +206,60 @@ def _cost_rows(results):
     head = [c.strip() for c in md[0].strip("|").split("|")]
     rows = [[c.strip() for c in ln.strip("|").split("|")] for ln in md[2:]]
     return head, rows
+
+
+# Paper reference: Zheng et al. 2023, "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena", section 4.2.
+PAPER_S2 = {"GPT-4 pairwise vs human": 0.85, "human vs human": 0.81, "random": 0.50}
+
+
+def _p(d: dict) -> str:
+    return f"{d['value']:.3f} {ci(d['ci95'])}"
+
+
+def _t(head: list[str], rows: list[list[str]]) -> str:
+    return md_table(head, rows)
+
+
+def audit_markdown(a: dict) -> str:
+    """Tables for the real-judge audit. Every number comes from results/real/audit.json."""
+    js, req = a["judges"], a["request"]
+    names = sorted(js)
+    when = ", ".join(a["recorded_on"]) or "unknown date"
+    tags = ", ".join(f"{n} = `{js[n]['model']}`" for n in names)
+    intro = (f"**Real-judge audit**, run `{a['run_id']}`, recorded {when}, seed {req['seed']}, "
+             f"temperature 0, num_ctx {req['num_ctx']}, replay mode. Source: `results/real/audit.json`.\n\n"
+             f"Judges: {tags}.")
+    cal = {n: js[n]["checker"]["calibration"] for n in names}
+    t1 = _t(["Judge", "Agreement with checker (95% CI)", "Cohen's kappa (95% CI)", "Unreadable verdicts"],
+            [[n, val_ci(cal[n]["agreement"]), val_ci(cal[n]["kappa"]), str(js[n]["checker"]["invalid_verdicts"])]
+             for n in names])
+    hum = {n: js[n]["human"] for n in names if js[n]["human"]}
+    t2 = _t(["Judge", "S1, ties included (95% CI)", "S2, non-tie human votes (95% CI)", "S2 kappa", "Unreadable"],
+            [[n, _p(h["s1_agreement"]), _p(h["s2_agreement"]), f"{h['s2_kappa']:.3f}", str(h["invalid_verdicts"])]
+             for n, h in hum.items()])
+    n_votes = next(iter(hum.values()))["n_items"] if hum else 0
+    ref = "; ".join(f"{k} {v:.0%}" for k, v in PAPER_S2.items())
+    verb = a["bias"]["verbosity"]
+    rows = []
+    for n in names:
+        h, v = hum.get(n), verb.get(n)
+        rows.append([n, _p(h["flip_rate_on_swap"]) if h else "n/a", _p(h["picks_first_rate"]) if h else "n/a",
+                     _p(v) if v else "n/a", v["verdict"] if v else "n/a"])
+    t3 = _t(["Judge", "Verdict flips when answers swap", "Picks the first slot",
+             "Picks the longer of two equal answers", "Verbosity verdict"], rows)
+    rows = [[fam, f"{d['own_pick_rate_by_own_judge']:.3f}", f"{d['own_pick_rate_by_other_judges']:.3f}",
+             f"{d['mean_diff']:+.3f} {ci(d['ci95'])}", d["verdict"]]
+            for fam, d in sorted(a["bias"]["self_preference"].items())]
+    t4 = _t(["Family", "Own answer picked by own judge", "Picked by the other judges", "Difference (95% CI)",
+             "Verdict"], rows)
+    mc = " ".join(f"{t['a']} vs {t['b']}: only {t['a']} right {t['only_a']}, only {t['b']} right "
+                  f"{t['only_b']}, exact McNemar p = {t['p_value']:.3f}." for t in a.get("human_pairwise_tests", []))
+    ans = ", ".join(f"{f} (`{d['model']}`) {d['checker_pass_rate']:.3f}" for f, d in sorted(a["answerers"].items()))
+    parts = [intro, "Judge vs checker labels:", t1,
+             f"Judge vs public human labels (MT-Bench, {n_votes} votes, intervals resample whole questions):", t2,
+             f"Paper reference for S2 (Zheng et al. 2023, section 4.2): {ref}.", "Bias probes:", t3,
+             f"Self-preference on {a['n_equal_pairs']} equal-correctness answer pairs:", t4]
+    if mc:
+        parts.append(f"Judge vs judge on S2 (paired): {mc}")
+    parts.append(f"Answerer pass rates on checker tasks: {ans}.")
+    return "\n\n".join(parts)

@@ -306,7 +306,7 @@ def analyze(req: dict, store: FixtureStore, items: list[dict], tasks_path=TASKS)
         pair_picks[jf] = share0
         h, rows = analyze_human(req, store, jf, items, seed, n_boot) if items else ({}, [])
         human_rows[jf] = rows
-        judges[jf] = {"model": tag, "checker": cal, "human": h,
+        judges[jf] = {"model": tag, "checker": cal, "human": h, "human_rows": rows,
                       "prefer_pairs": {"n": len(pairs), "invalid": sum(p is None for p in picks)}}
     judges_out = {"judges": judges}
     judges_out["bias"] = bias_tables(req, pairs, pair_picks, seed, n_boot)

@@ -7,6 +7,7 @@ from pathlib import Path
 
 from . import __version__, audit
 from .adapter import ProviderError
+from .diff import diff_files, diff_markdown
 from .fixtures import FixtureStore, MissingFixture
 from .readme import update
 from .report import html_page, load_results, pr_comment, terminal_report
@@ -50,6 +51,12 @@ def cmd_pr_comment(args) -> int:
         Path(args.out).write_text(body, encoding="utf-8")
     else:
         sys.stdout.write(body)
+    return 0
+
+
+def cmd_diff(args) -> int:
+    res = diff_files(args.a, args.b, args.a_target, args.b_target, args.seed, args.n_boot)
+    print(json.dumps(res, indent=2, sort_keys=True) if args.json else diff_markdown(res))
     return 0
 
 
@@ -126,6 +133,16 @@ def main(argv=None) -> int:
     pc.add_argument("--results", default="results")
     pc.add_argument("--out", default=None)
     pc.set_defaults(fn=cmd_pr_comment)
+
+    df = sub.add_parser("diff", help="compare two eval result files with paired statistics")
+    df.add_argument("a")
+    df.add_argument("b")
+    df.add_argument("--a-target", default=None)
+    df.add_argument("--b-target", default=None)
+    df.add_argument("--seed", type=int, default=1)
+    df.add_argument("--n-boot", type=int, default=2000)
+    df.add_argument("--json", action="store_true")
+    df.set_defaults(fn=cmd_diff)
 
     au = sub.add_parser("audit", help="real-judge audit: record on a runner, analyze from the cache")
     au.add_argument("action", choices=["answers", "judge", "analyze", "merge"])

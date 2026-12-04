@@ -140,3 +140,15 @@ def test_merge_fixtures(tmp_path, tasks):
         audit.record_answers(REQ, s, "record", k, 2, fake_client, tasks)
         s.save()
     assert audit.merge_fixtures(tmp_path, tmp_path / "all.jsonl.gz") == 16
+
+
+def test_audit_markdown_and_readme_block(tmp_path, tasks):
+    from calibra_eval.report import audit_markdown
+
+    items = human_items()
+    record_all(tmp_path, tasks, items)
+    res = audit.analyze(REQ, FixtureStore(tmp_path / "fx.jsonl.gz"), items, tasks)
+    doc = {"run_id": "t1", "recorded_on": ["2026-12-04"], "request": REQ, **json.loads(json.dumps(res))}
+    md = audit_markdown(doc)
+    for needle in ("Judge vs checker labels", "S2, non-tie", "Paper reference", "Self-preference", "McNemar"):
+        assert needle in md
