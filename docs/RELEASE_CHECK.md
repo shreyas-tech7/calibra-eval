@@ -4,7 +4,7 @@ Run on 2026-11-20 on the build machine (Python 3.13, numpy 2.4.4). Section 11 of
 
 ## 1. Code review
 
-The `ponytail-review` skill could not be installed here (see BLOCKERS.md B3). In its place, a separate reviewer agent that did not write the code read the whole diff. It found 2 must-fix items and 6 should-fix items. Here is what happened to each.
+The `ponytail-review` skill could not be installed here (see docs/build/v1/BLOCKERS.md B3). In its place, a separate reviewer agent that did not write the code read the whole diff. It found 2 must-fix items and 6 should-fix items. Here is what happened to each.
 
 | Finding | Severity | What we did |
 | --- | --- | --- |
@@ -43,7 +43,7 @@ Accepted `ruff --select S` findings:
 
 ## 4. Humanizer pass
 
-The humanizer skill could not be installed (BLOCKERS.md B3). The same rules were applied by hand to `README.md` and `docs/*.md`: active voice, plain words, no em dashes or semicolons, no filler. Every fact, number, name and code block stayed the same. The README numbers come from the generator, so the pass could not change them.
+The humanizer skill could not be installed (docs/build/v1/BLOCKERS.md B3). The same rules were applied by hand to `README.md` and `docs/*.md`: active voice, plain words, no em dashes or semicolons, no filler. Every fact, number, name and code block stayed the same. The README numbers come from the generator, so the pass could not change them.
 
 ## 5. Outside check
 
@@ -63,4 +63,4 @@ It also found that `calibra run --record` with no `LLM_BASE_URL` printed a trace
 
 ## 6. Final state
 
-`git status` is clean. Each `passes` flag in `feature_list.json` matches a passing check. F15 and F16 stay false because they need a real provider.
+`git status` is clean. Each `passes` flag in `docs/build/v1/feature_list.json` matches a passing check. F15 and F16 stay false because they need a real provider.

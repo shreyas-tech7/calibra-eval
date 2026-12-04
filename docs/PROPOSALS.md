@@ -1,6 +1,6 @@
 # Proposals
 
-Ideas that the brief does not list. Shreyas picks what gets built.
+Ideas that the brief does not list. The owner picks what gets built.
 
 - Self-enhancement bias probe: judge answers from two model families with each family as judge.
 - OpenTelemetry GenAI trace export (the brief's stretch item). Pin the semantic conventions

@@ -1,6 +1,6 @@
 # Human steps
 
-Steps that only Shreyas can do, in order. The build session had no working GitHub token and no
+Steps that only the owner can do, in order. The build session had no working GitHub token and no
 reachable model provider, so several usual steps moved here.
 
 Release commit SHA: 1129e348b2925e8540d600a6e0ad90685049e291
@@ -80,7 +80,7 @@ This is the step that turns simulated numbers into real ones (features F15 and F
    `LLM_API_KEY` and the variable `LLM_BASE_URL` in the repo settings.
 5. Run `calibra readme`, then `./init.sh`, commit the new fixtures and results, and push. The
    README picks up the real judge table on its own.
-6. Set F15 and F16 to `"passes": true` in `feature_list.json` once their steps pass.
+6. Set F15 and F16 to `"passes": true` in `docs/build/v1/feature_list.json` once their steps pass.
 
 ## 7. Make the repo public
 

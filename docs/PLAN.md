@@ -1,7 +1,7 @@
 # Plan: calibra-eval
 
 The brief in docs/build/BUILD_PROMPT.md Part 2 is the spec. This plan turns it into steps.
-Each step lists the files, the test that proves it and the feature id in feature_list.json.
+Each step lists the files, the test that proves it and the feature id in docs/build/v1/feature_list.json.
 
 ## Goal
 A library and `calibra` command that run evals offline from fixtures and report how far their
@@ -36,6 +36,6 @@ write a terminal table, JSON, HTML, a pull request comment and the README tables
 
 ## Assumptions
 - No provider is reachable, so fake models stand in. Every fake number is labeled simulated.
-- The fake judge is a simulator with partly natural and partly designed errors (DECISIONS.md).
+- The fake judge is a simulator with partly natural and partly designed errors (docs/build/v1/DECISIONS.md).
 - pass@k uses n = 5 samples per code task, with k = 1 and k = 5.
 - The unit of analysis is the question. Samples are averaged per question first.

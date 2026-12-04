@@ -26,6 +26,7 @@ jobs:
         uses: ./
         with:
           suites: examples/code_tasks/suite.toml examples/json_extract/suite.toml examples/judge_calibration/suite.toml
+          audit-request: record/request.json
       - name: Post or update the comment
         # Fork pull requests get a read-only token, so they skip the post.
         if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository

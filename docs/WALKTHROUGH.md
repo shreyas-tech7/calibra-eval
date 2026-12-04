@@ -21,8 +21,8 @@ judge is right.
 - `.gitleaks.toml` tunes the secret scanner. It allows the fixture hashes and nothing else.
 - `.pre-commit-config.yaml` runs the secret scanner before each commit.
 - `.env.example` shows the settings for record mode. The real `.env` is never committed.
-- `PROJECT_CONTEXT.md`, `CLAUDE.md`, `PROGRESS.md`, `feature_list.json`, `DECISIONS.md` and
-  `BLOCKERS.md` are the build notes. They let a new agent session pick up the work.
+- `docs/build/v1/PROJECT_CONTEXT.md`, `CLAUDE.md`, `docs/build/v1/PROGRESS.md`, `feature_list.json`, `docs/build/v1/DECISIONS.md` and
+  `docs/build/v1/BLOCKERS.md` are the build notes. They let a new agent session pick up the work.
 
 ## The package: `src/calibra_eval/`
 
@@ -82,7 +82,7 @@ judge is right.
 - `build_examples.py` writes the example cases and answer banks. It checks every label.
 - `replay_twice.sh` replays all suites twice and compares the bytes.
 - `mutation_check.py` breaks the code on purpose and checks that the tests notice.
-- `check_features.py` runs the steps of every feature in `feature_list.json`.
+- `check_features.py` runs the steps of every feature in `docs/build/v1/feature_list.json`.
 - `check_links.py` checks links in Markdown and HTML files.
 - `make_social_preview.py` draws `docs/social-preview.png`.
 - `make_demo.sh` writes `docs/DEMO.md` from a real terminal session.
@@ -93,7 +93,7 @@ judge is right.
 - `DEMO.md` is a real terminal transcript.
 - `PLAN.md` is the build plan. `ENVIRONMENT.md` records the build machine.
 - `INTERVIEW_QA.md` has questions and answers about the design.
-- `HUMAN_STEPS.md` lists what only Shreyas can do.
+- `HUMAN_STEPS.md` lists what only the owner can do.
 - `build/BUILD_PROMPT.md` is the prompt that drove the build.
 - `GITHUB_ABOUT.md` has the repo description and topics.
 

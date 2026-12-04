@@ -141,9 +141,13 @@ def terminal_report(results: list[dict[str, Any]]) -> str:
     return "\n".join(out)
 
 
-def pr_comment(results: list[dict[str, Any]]) -> str:
-    return ("## calibra-eval results\n\n" + results_markdown(results) + "\n\n"
-            "Replayed from committed fixtures. Numbers from fake models are simulated.\n")
+def pr_comment(results: list[dict[str, Any]], audit: dict[str, Any] | None = None) -> str:
+    body = "## calibra-eval results\n\n"
+    if audit:
+        body += ("### Real-judge audit, replayed from the committed cache\n\n" + audit_markdown(audit) + "\n\n"
+                 "Real open models on a CPU, not frontier models.\n\n### Scripted harness checks\n\n")
+    return (body + results_markdown(results) + "\n\n"
+            "Replayed from committed fixtures. Scripted numbers come from fake models and only show the pipeline works.\n")
 
 
 def html_page(results: list[dict[str, Any]]) -> str:

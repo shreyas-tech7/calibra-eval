@@ -47,7 +47,8 @@ def cmd_readme(args: Any) -> int:
 
 
 def cmd_pr_comment(args: Any) -> int:
-    body = pr_comment(load_results(args.results))
+    audit = json.loads(Path(args.audit).read_text(encoding="utf-8")) if args.audit else None
+    body = pr_comment(load_results(args.results), audit)
     if args.out:
         Path(args.out).write_text(body, encoding="utf-8")
     else:
@@ -88,7 +89,9 @@ def cmd_audit(args: Any) -> int:
     if args.action == "merge":
         print(f"merged {audit.merge_fixtures(args.dir, out)} fixtures into {out}")
         return 0
-    store = FixtureStore(args.cache)
+    run_dir = f"results/record/{req['run_id']}"
+    store = FixtureStore(args.cache or f"{run_dir}/fixtures.jsonl.gz")
+    args.models = args.models or f"{run_dir}/models.json"
     items = audit.load_human(args.human) if Path(args.human).exists() else []
     result = _round(audit.analyze(req, store, items))
     models = json.loads(Path(args.models).read_text()) if args.models and Path(args.models).exists() else {}
@@ -133,6 +136,7 @@ def main(argv: Any=None) -> int:
     pc = sub.add_parser("pr-comment", help="render the pull request comment body")
     pc.add_argument("--results", default="results")
     pc.add_argument("--out", default=None)
+    pc.add_argument("--audit", default=None, help="audit.json to add to the comment")
     pc.set_defaults(fn=cmd_pr_comment)
 
     df = sub.add_parser("diff", help="compare two eval result files with paired statistics")

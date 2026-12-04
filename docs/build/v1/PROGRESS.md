@@ -12,7 +12,7 @@
 - Release commit: 1129e348b2925e8540d600a6e0ad90685049e291. HANDOVER.md has the final report.
 
 ## Next
-- Shreyas: docs/HUMAN_STEPS.md, starting with step 1 (create the GitHub repo, push the bundle).
+- The owner: docs/HUMAN_STEPS.md, starting with step 1 (create the GitHub repo, push the bundle).
 - After a provider key exists: HUMAN_STEPS step 6, then set F15 and F16 true.
 - Small leftover items: docs/PROPOSALS.md, "Small fixes left from the release check".
 

@@ -198,12 +198,12 @@ calibra-eval does not try to match these on breadth. Its focus is judge calibrat
 
 ## How this was built
 
-AI agents wrote most of the code under Shreyas's direction. The full build prompt is in [docs/build/BUILD_PROMPT.md](docs/build/BUILD_PROMPT.md). Choices are logged in [DECISIONS.md](DECISIONS.md) and problems in [BLOCKERS.md](BLOCKERS.md).
+AI agents wrote most of the code under the owner's direction. The full build prompt is in [docs/build/BUILD_PROMPT.md](docs/build/BUILD_PROMPT.md). Choices are logged in [docs/build/v1/DECISIONS.md](docs/build/v1/DECISIONS.md) and problems in [docs/build/v1/BLOCKERS.md](docs/build/v1/BLOCKERS.md).
 
 Human checks, not done yet:
 
-- Shreyas has not yet read the diff.
-- Shreyas has not yet checked the hand-computed reference values in `tests/reference/`.
+- The owner has not yet read the diff.
+- The owner has not yet checked the hand-computed reference values in `tests/reference/`.
 - No real-model run has been checked by a human.
 
 MIT licensed. See [LICENSE](LICENSE).

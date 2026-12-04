@@ -34,9 +34,9 @@ def test_required_files_exist():
     assert not missing
 
 
-def test_license_is_mit_for_shreyas():
+def test_license_is_mit():
     text = (ROOT / "LICENSE").read_text()
-    assert text.startswith("MIT License") and "Copyright (c) 2026 Shreyas" in text
+    assert text.startswith("MIT License") and "Copyright (c) 2026 calibra-eval contributors" in text
 
 
 def test_social_preview_size():

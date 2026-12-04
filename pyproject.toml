@@ -8,7 +8,7 @@ version = "0.1.0rc1"
 description = "Offline agent evals that also measure how far their own LLM judges can be trusted."
 readme = "README.md"
 license = { text = "MIT" }
-authors = [{ name = "Shreyas" }]
+authors = [{ name = "calibra-eval contributors" }]
 requires-python = ">=3.11"
 dependencies = ["numpy>=1.26"]
 classifiers = [
