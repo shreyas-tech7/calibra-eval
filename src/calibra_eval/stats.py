@@ -144,3 +144,62 @@ def proportion_summary(values, seed: int = 1, n_boot: int = 2000) -> dict:
         "ci95_bootstrap": bootstrap_ci(np.asarray(values, dtype=float), np.mean, n_boot, seed),
         "n": len(values),
     }
+
+
+def _quantile_ci(stats, alpha: float) -> list[float]:
+    lo, hi = np.quantile(stats, [alpha / 2, 1 - alpha / 2])
+    return [float(lo), float(hi)]
+
+
+def cluster_bootstrap_ci(values, clusters, statistic=np.mean, n_boot: int = 2000, seed: int = 1,
+                         alpha: float = 0.05) -> list[float]:
+    """Percentile bootstrap that resamples whole clusters (for example all samples of one
+    question, or all votes on one question). Use it when rows inside a cluster are not independent."""
+    x = np.asarray(values, dtype=float)
+    groups: dict = {}
+    for i, c in enumerate(clusters):
+        groups.setdefault(c, []).append(i)
+    if len(groups) != len(set(clusters)) or x.size == 0 or len(clusters) != x.size:
+        raise ValueError("need one cluster label per value")
+    members = [np.asarray(v) for _, v in sorted(groups.items(), key=lambda kv: str(kv[0]))]
+    rng = np.random.default_rng(seed)
+    stats = np.empty(n_boot)
+    for b in range(n_boot):
+        pick = rng.integers(0, len(members), len(members))
+        stats[b] = statistic(x[np.concatenate([members[j] for j in pick])])
+    return _quantile_ci(stats, alpha)
+
+
+def stratified_bootstrap_ci(values, strata, statistic=np.mean, n_boot: int = 2000, seed: int = 1,
+                            alpha: float = 0.05) -> list[float]:
+    """Percentile bootstrap that resamples inside each stratum (for example each task type), so
+    every stratum keeps its original size in every resample."""
+    x = np.asarray(values, dtype=float)
+    if x.size == 0 or len(strata) != x.size:
+        raise ValueError("need one stratum label per value")
+    by: dict = {}
+    for i, s in enumerate(strata):
+        by.setdefault(s, []).append(i)
+    members = [np.asarray(v) for _, v in sorted(by.items(), key=lambda kv: str(kv[0]))]
+    rng = np.random.default_rng(seed)
+    stats = np.empty(n_boot)
+    for b in range(n_boot):
+        stats[b] = statistic(x[np.concatenate([m[rng.integers(0, len(m), len(m))] for m in members])])
+    return _quantile_ci(stats, alpha)
+
+
+def mcnemar(a_correct, b_correct) -> dict:
+    """Exact McNemar test for two systems scored right or wrong on the same items.
+    `b` counts items only A got right, `c` items only B got right. Two-sided exact p-value."""
+    a = np.asarray(a_correct, dtype=bool)
+    b_ = np.asarray(b_correct, dtype=bool)
+    if a.shape != b_.shape:
+        raise ValueError("a and b must score the same items")
+    only_a = int(np.sum(a & ~b_))
+    only_b = int(np.sum(~a & b_))
+    n = only_a + only_b
+    if n == 0:
+        return {"only_a": 0, "only_b": 0, "p_value": 1.0}
+    k = min(only_a, only_b)
+    tail = sum(math.comb(n, i) for i in range(k + 1)) / 2**n
+    return {"only_a": only_a, "only_b": only_b, "p_value": min(1.0, 2 * tail)}

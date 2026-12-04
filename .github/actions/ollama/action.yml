@@ -1,0 +1,39 @@
+name: Ollama
+description: Install Ollama, serve it with a cached model folder and pull the models.
+inputs:
+  models:
+    description: Space-separated model tags
+    required: true
+runs:
+  using: composite
+  steps:
+    - name: Install and start Ollama
+      shell: bash
+      run: |
+        curl -fsSL https://ollama.com/install.sh | sh
+        sudo systemctl stop ollama || true
+        mkdir -p "$HOME/.ollama/models"
+        echo "OLLAMA_MODELS=$HOME/.ollama/models" >> "$GITHUB_ENV"
+        OLLAMA_MODELS="$HOME/.ollama/models" OLLAMA_NUM_PARALLEL=1 OLLAMA_KEEP_ALIVE=2h \
+          nohup ollama serve > "$RUNNER_TEMP/ollama.log" 2>&1 &
+        for _ in $(seq 1 60); do
+          curl -sf http://127.0.0.1:11434/api/version && break
+          sleep 1
+        done
+        ollama --version
+    - name: Cache models
+      uses: actions/cache@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
+      with:
+        path: ~/.ollama/models
+        key: ollama-${{ inputs.models }}-v1
+    - name: Pull models
+      shell: bash
+      env:
+        MODELS: ${{ inputs.models }}
+      run: |
+        for m in $MODELS; do ollama pull "$m"; done
+        mkdir -p rec
+        V=$(ollama --version 2>&1 | tail -1)
+        curl -s http://127.0.0.1:11434/api/tags | jq -c --arg v "$V" \
+          '{ollama: $v, models: [.models[] | {name, digest, size}]}' > "rec/models-${RANDOM}.json"
+        ollama list

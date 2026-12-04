@@ -1,0 +1,11 @@
+{
+  "run_id": "r1",
+  "seed": 1,
+  "num_ctx": 4096,
+  "n_boot": 2000,
+  "answer_tokens": 300,
+  "answerers": {"qwen": "qwen2.5:3b", "llama": "llama3.2:3b"},
+  "judges": {"qwen": "qwen2.5:3b", "llama": "llama3.2:3b", "gemma": "gemma3:4b"},
+  "human": {"dataset": "lmsys/mt_bench_human_judgments", "revision": "main", "n": 300, "seed": 1},
+  "shards": {"answers": 2, "checker": 2, "human": 4}
+}

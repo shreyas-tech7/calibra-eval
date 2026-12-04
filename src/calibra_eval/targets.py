@@ -13,6 +13,7 @@ from .adapter import OpenAICompatible
 from .canon import sha256_hex
 from .fake import FakeModel
 from .fixtures import CachedModel, FixtureStore
+from .ollama import OllamaClient
 
 SHELL_TIMEOUT_S = 30
 
@@ -84,7 +85,10 @@ class ModelTarget:
         self.temperature = spec.get("temperature", 0.0)
         self.max_tokens = spec.get("max_tokens", 512)
         self.seed = seed
-        if self.model.startswith("fake:"):
+        self.num_ctx = spec.get("num_ctx")
+        if spec.get("provider") == "ollama":
+            client = OllamaClient(spec.get("host") or "http://127.0.0.1:11434")
+        elif self.model.startswith("fake:"):
             bank = spec.get("fake_bank")
             client = FakeModel.from_bank_file(self.model, base / bank if bank else None)
         else:
@@ -99,13 +103,16 @@ class ModelTarget:
         if self.system:
             messages.append({"role": "system", "content": self.system})
         messages.append({"role": "user", "content": self.prompt.format(input=case_input)})
-        return {
+        req = {
             "model": self.model,
             "messages": messages,
             "temperature": self.temperature,
             "max_tokens": self.max_tokens,
             "seed": self.seed * 1000 + sample,
         }
+        if self.num_ctx:  # only added when set, so older fixture keys stay valid
+            req["num_ctx"] = self.num_ctx
+        return req
 
     def __call__(self, case_input, sample: int) -> Output:
         r = self.call(self.request(case_input, sample))

@@ -1,39 +1,282 @@
-name: Record (manual)
+name: Record
 
-# Heavy or paid-risk work runs only by hand. Uses a free OpenAI-compatible provider.
+# Real-model runs. Push a new run_id in record/request.json to start one, or run it by hand.
+# Models run through Ollama on the hosted runner. Nothing here needs a key.
 on:
+  push:
+    paths:
+      - "record/request.json"
   workflow_dispatch:
-    inputs:
-      model:
-        description: "Free judge model id at the provider"
-        required: true
-        default: "llama-3.1-8b-instant"
 
-permissions:
-  contents: read
+permissions: {}
+
+concurrency:
+  group: record-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  PIP_DISABLE_PIP_VERSION_CHECK: "1"
 
 jobs:
-  record:
+  plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    outputs:
+      run_id: ${{ steps.p.outputs.run_id }}
+      answers_matrix: ${{ steps.p.outputs.answers_matrix }}
+      checker_matrix: ${{ steps.p.outputs.checker_matrix }}
+      human_matrix: ${{ steps.p.outputs.human_matrix }}
+      shards_answers: ${{ steps.p.outputs.shards_answers }}
+      shards_checker: ${{ steps.p.outputs.shards_checker }}
+      shards_human: ${{ steps.p.outputs.shards_human }}
+      answer_models: ${{ steps.p.outputs.answer_models }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - id: p
+        run: |
+          {
+            echo "run_id=$(jq -r .run_id record/request.json)"
+            echo "answers_matrix=$(jq -c '{shard: [range(0; .shards.answers)]}' record/request.json)"
+            echo "checker_matrix=$(jq -c '{judge: (.judges | keys), shard: [range(0; .shards.checker)]}' record/request.json)"
+            echo "human_matrix=$(jq -c '{judge: (.judges | keys), shard: [range(0; .shards.human)]}' record/request.json)"
+            echo "shards_answers=$(jq -r .shards.answers record/request.json)"
+            echo "shards_checker=$(jq -r .shards.checker record/request.json)"
+            echo "shards_human=$(jq -r .shards.human record/request.json)"
+            echo "answer_models=$(jq -r '.answerers | to_entries | map(.value) | join(" ")' record/request.json)"
+          } >> "$GITHUB_OUTPUT"
+
+  prepare:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: "3.12"
+      - name: Download and sample the public human judgments
+        run: |
+          python -m pip install -e . huggingface_hub pyarrow
+          python scripts/prepare_human.py \
+            --revision "$(jq -r .human.revision record/request.json)" \
+            --n "$(jq -r .human.n record/request.json)" \
+            --seed "$(jq -r .human.seed record/request.json)" 2>&1 | tee prepare.log
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        if: always()
+        with:
+          name: data
+          path: |
+            data/human_pairs.jsonl
+            data/human_pairs.meta.json
+            prepare.log
+          if-no-files-found: ignore
+
+  answers:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.plan.outputs.answers_matrix) }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: "3.12"
+      - uses: ./.github/actions/ollama
+        with:
+          models: ${{ needs.plan.outputs.answer_models }}
+      - name: Record answers
+        env:
+          SHARD: ${{ matrix.shard }}/${{ needs.plan.outputs.shards_answers }}
+        run: |
+          python -m pip install -e .
+          set -o pipefail
+          calibra audit answers --shard "$SHARD" --out rec 2>&1 | tee rec/log-answers.txt
+      - name: Keep the log tail
+        if: always()
+        env:
+          SHARD: ${{ matrix.shard }}
+        run: tail -n 50 rec/log-answers.txt > "rec/tail-answers-$SHARD.txt" || true
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        if: always()
+        with:
+          name: rec-answers-${{ matrix.shard }}
+          path: |
+            rec/fixtures-*.jsonl.gz
+            rec/models-*.json
+            rec/tail-*.txt
+
+  judge-checker:
+    needs: [plan, answers]
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.plan.outputs.checker_matrix) }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: "3.12"
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          pattern: rec-answers-*
+          path: answers
+          merge-multiple: true
+      - name: Read the judge model tag
+        id: m
+        env:
+          JUDGE: ${{ matrix.judge }}
+        run: echo "tag=$(jq -r --arg j "$JUDGE" '.judges[$j]' record/request.json)" >> "$GITHUB_OUTPUT"
+      - uses: ./.github/actions/ollama
+        with:
+          models: ${{ steps.m.outputs.tag }}
+      - name: Record checker-labeled judging
+        env:
+          SHARD: ${{ matrix.shard }}/${{ needs.plan.outputs.shards_checker }}
+          JUDGE: ${{ matrix.judge }}
+        run: |
+          python -m pip install -e .
+          set -o pipefail
+          calibra audit judge --stage checker --judge "$JUDGE" --shard "$SHARD" --answers answers --out rec 2>&1 | tee rec/log-checker.txt
+      - name: Keep the log tail
+        if: always()
+        env:
+          TAG: ${{ matrix.judge }}-${{ matrix.shard }}
+        run: tail -n 50 rec/log-checker.txt > "rec/tail-checker-$TAG.txt" || true
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        if: always()
+        with:
+          name: rec-checker-${{ matrix.judge }}-${{ matrix.shard }}
+          path: |
+            rec/fixtures-*.jsonl.gz
+            rec/models-*.json
+            rec/tail-*.txt
+
+  judge-human:
+    needs: [plan, prepare]
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.plan.outputs.human_matrix) }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: "3.12"
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: data
+          path: .
+      - name: Read the judge model tag
+        id: m
+        env:
+          JUDGE: ${{ matrix.judge }}
+        run: echo "tag=$(jq -r --arg j "$JUDGE" '.judges[$j]' record/request.json)" >> "$GITHUB_OUTPUT"
+      - uses: ./.github/actions/ollama
+        with:
+          models: ${{ steps.m.outputs.tag }}
+      - name: Record human-pair judging
+        env:
+          SHARD: ${{ matrix.shard }}/${{ needs.plan.outputs.shards_human }}
+          JUDGE: ${{ matrix.judge }}
+        run: |
+          python -m pip install -e .
+          set -o pipefail
+          calibra audit judge --stage human --judge "$JUDGE" --shard "$SHARD" --out rec 2>&1 | tee rec/log-human.txt
+      - name: Keep the log tail
+        if: always()
+        env:
+          TAG: ${{ matrix.judge }}-${{ matrix.shard }}
+        run: tail -n 50 rec/log-human.txt > "rec/tail-human-$TAG.txt" || true
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        if: always()
+        with:
+          name: rec-human-${{ matrix.judge }}-${{ matrix.shard }}
+          path: |
+            rec/fixtures-*.jsonl.gz
+            rec/models-*.json
+            rec/tail-*.txt
+
+  collect:
+    needs: [plan, prepare, answers, judge-checker, judge-human]
+    if: ${{ always() && needs.plan.result == 'success' }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    permissions:
+      contents: write
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
-          python-version: "3.11"
-      - name: Install
-        run: python -m pip install -e .
-      - name: Record the real judge run
+          ref: ${{ github.ref_name }}
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: "3.12"
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          pattern: "{rec-*,data}"
+          path: rec
+          merge-multiple: true
+      - name: Merge, analyze, write the report
         env:
-          LLM_BASE_URL: ${{ vars.LLM_BASE_URL }}
-          LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
-          MODEL: ${{ inputs.model }}
+          RUN_ID: ${{ needs.plan.outputs.run_id }}
+          NEEDS: ${{ toJSON(needs) }}
         run: |
-          sed -i "s|^model = .*|model = \"$MODEL\"|" examples/judge_calibration/suite.real.toml
-          calibra run --record examples/judge_calibration/suite.real.toml
-      - uses: actions/upload-artifact@v4
-        with:
-          name: real-judge-run
-          path: |
-            results/judge_calibration_real.json
-            examples/judge_calibration/fixtures.real.jsonl
+          python -m pip install -e .
+          dir="results/record/$RUN_ID"
+          mkdir -p "$dir" results/real
+          jq -n --argjson n "$NEEDS" '$n | with_entries(.value = .value.result)' > "$dir/jobs.json"
+          jq -n --slurpfile j "$dir/jobs.json" --rawfile t <(tail -qn 50 rec/tail-*.txt 2>/dev/null || true) \
+            '{run_id: "'"$RUN_ID"'", jobs: $j[0], log_tail: ($t | split("\n") | .[-50:])}' > "$dir/status.json"
+          if [ -f rec/data/human_pairs.jsonl ] || [ -f rec/human_pairs.jsonl ]; then
+            cp rec/human_pairs.jsonl data/ 2>/dev/null || cp rec/data/human_pairs.jsonl data/
+            cp rec/human_pairs.meta.json data/ 2>/dev/null || cp rec/data/human_pairs.meta.json data/
+          fi
+          jq -s '{ollama: (.[0].ollama), models: ([.[].models[]] | unique_by(.name))}' rec/models-*.json > "$dir/models.json" || true
+          if ls rec/fixtures-*.jsonl.gz >/dev/null 2>&1; then
+            calibra audit merge --dir rec --out "$dir/fixtures.jsonl.gz"
+            if jq -e '.jobs | to_entries | all(.value == "success")' "$dir/jobs.json" >/dev/null; then
+              calibra audit analyze --cache "$dir/fixtures.jsonl.gz" --models "$dir/models.json" --out results/real/audit.json
+              calibra readme
+            fi
+          fi
+      - name: Commit the results
+        env:
+          RUN_ID: ${{ needs.plan.outputs.run_id }}
+          BRANCH: ${{ github.ref_name }}
+          TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add results data README.md
+          git commit -m "record: $RUN_ID"
+          for i in 1 2 3 4; do
+            git pull --rebase "https://x-access-token:${TOKEN}@github.com/${REPO}.git" "$BRANCH" && \
+              git push "https://x-access-token:${TOKEN}@github.com/${REPO}.git" "HEAD:$BRANCH" && exit 0
+            sleep $((i * 5))
+          done
+          exit 1

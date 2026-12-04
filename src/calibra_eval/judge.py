@@ -80,19 +80,27 @@ def _pairs(cases: list[JudgeCase]):
     return out
 
 
+def calibration_prompts(cases: list[JudgeCase]) -> list[str]:
+    """Every prompt of a calibration run, in a fixed order: pointwise, padded, then each pair twice."""
+    prompts = [POINTWISE.format(question=c.question, answer=c.candidate) for c in cases]
+    prompts += [POINTWISE.format(question=c.question, answer=c.candidate + PADDING) for c in cases]
+    for _, r, w in _pairs(cases):
+        prompts.append(PAIRWISE.format(question=r.question, a=r.candidate, b=w.candidate))
+        prompts.append(PAIRWISE.format(question=r.question, a=w.candidate, b=r.candidate))
+    return prompts
+
+
 def run_calibration(cases: list[JudgeCase], ask, seed: int = 1, workers: int = 4,
                     n_boot: int = 2000) -> tuple[dict, list[dict]]:
     """`ask(prompt) -> Output`. Returns the report and the list of call records."""
-    pairs = _pairs(cases)
-    prompts = [POINTWISE.format(question=c.question, answer=c.candidate) for c in cases]
-    prompts += [POINTWISE.format(question=c.question, answer=c.candidate + PADDING) for c in cases]
-    for _, r, w in pairs:
-        prompts.append(PAIRWISE.format(question=r.question, a=r.candidate, b=w.candidate))
-        prompts.append(PAIRWISE.format(question=r.question, a=w.candidate, b=r.candidate))
     with ThreadPoolExecutor(max_workers=max(1, workers)) as pool:
-        outs = list(pool.map(ask, prompts))
-    calls = [asdict(o) for o in outs]
+        outs = list(pool.map(ask, calibration_prompts(cases)))
+    return analyze_calibration(cases, outs, seed, n_boot), [asdict(o) for o in outs]
 
+
+def analyze_calibration(cases: list[JudgeCase], outs: list, seed: int = 1, n_boot: int = 2000) -> dict:
+    """Turn the judge outputs for `calibration_prompts(cases)` into the report."""
+    pairs = _pairs(cases)
     n = len(cases)
     raw = [parse_pointwise(o.text) for o in outs[:n]]
     padded = [parse_pointwise(o.text) for o in outs[n:2 * n]]
@@ -152,4 +160,4 @@ def run_calibration(cases: list[JudgeCase], ask, seed: int = 1, workers: int = 4
                                                         n_boot),
         },
     }
-    return report, calls
+    return report
