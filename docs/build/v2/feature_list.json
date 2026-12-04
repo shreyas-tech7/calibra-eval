@@ -1,0 +1,179 @@
+[
+  {
+    "id": "S01",
+    "area": "record",
+    "description": "Record workflow ran on 2+ families; results and replay cache committed; README headline uses real numbers, scripted table separate",
+    "steps": [
+      "calibra audit analyze --check",
+      "calibra readme --check"
+    ],
+    "passes": false
+  },
+  {
+    "id": "S02",
+    "area": "outside",
+    "description": "README Outside check section compares judge-vs-human agreement with the MT-Bench paper",
+    "steps": [
+      "pytest tests/test_readme_sync.py"
+    ],
+    "passes": false
+  },
+  {
+    "id": "S03",
+    "area": "docs",
+    "description": "Before and after table in README and BASELINE.md",
+    "steps": [
+      "pytest tests/test_repo_quality.py"
+    ],
+    "passes": false
+  },
+  {
+    "id": "S04",
+    "area": "release",
+    "description": "Version 0.2.0, build+twine check, CI wheel smoke test, release.yml with PUBLISH_PYPI switch",
+    "steps": [
+      "python -m build",
+      "twine check dist/*",
+      "actionlint"
+    ],
+    "passes": false
+  },
+  {
+    "id": "S05",
+    "area": "quality",
+    "description": "Coverage>=85% floor, hypothesis tests, mutmut score in README, mypy --strict clean, CodeQL, Scorecard, Dependabot, SHA pins, zizmor clean",
+    "steps": [
+      "mypy --strict src",
+      "pytest --cov",
+      "zizmor .github/workflows"
+    ],
+    "passes": false
+  },
+  {
+    "id": "S06",
+    "area": "docs",
+    "description": "mkdocs-material Pages site and workflow, DESIGN.md, RUNBOOK.md",
+    "steps": [
+      "mkdocs build --strict"
+    ],
+    "passes": false
+  },
+  {
+    "id": "S07",
+    "area": "docs",
+    "description": "docs/writeup.md 800-1500 words with links to results files",
+    "steps": [
+      "wc -w docs/writeup.md"
+    ],
+    "passes": false
+  },
+  {
+    "id": "S08",
+    "area": "demo",
+    "description": "Terminal recording SVG/GIF from scripts/, near README top",
+    "steps": [
+      "ls docs/demo.svg"
+    ],
+    "passes": false
+  },
+  {
+    "id": "S09",
+    "area": "repo",
+    "description": "Clean root, v1 files in docs/build/v1, README <=250 lines, issues opened or docs/ISSUES.md",
+    "steps": [
+      "pytest tests/test_repo_quality.py"
+    ],
+    "passes": false
+  },
+  {
+    "id": "S10",
+    "area": "docs",
+    "description": "README ends with Part of the Agent Systems Lab line and two lab repo links",
+    "steps": [
+      "grep 'Agent Systems Lab' README.md"
+    ],
+    "passes": false
+  },
+  {
+    "id": "S11",
+    "area": "docs",
+    "description": "WALKTHROUGH and INTERVIEW_QA updated, 5+ new answers",
+    "steps": [
+      "grep -c '^### ' docs/INTERVIEW_QA.md"
+    ],
+    "passes": false
+  },
+  {
+    "id": "S12",
+    "area": "release",
+    "description": "Release check, hand-off, HUMAN_STEPS, COWORK_PROMPT, PR open",
+    "steps": [
+      "gh api repos/shreyas-tech7/calibra-eval/pulls"
+    ],
+    "passes": false
+  },
+  {
+    "id": "P01",
+    "area": "record",
+    "description": "F15 and F16 pass: record runs done, cache committed, CI replays it",
+    "steps": [
+      "calibra audit analyze --check"
+    ],
+    "passes": false
+  },
+  {
+    "id": "P02",
+    "area": "judge",
+    "description": "Real judge table: agreement and kappa vs checker labels per judge with intervals",
+    "steps": [
+      "pytest tests/test_audit.py"
+    ],
+    "passes": false
+  },
+  {
+    "id": "P03",
+    "area": "judge",
+    "description": "Human agreement per judge vs MT-Bench human labels with intervals and paper range",
+    "steps": [
+      "pytest tests/test_audit.py"
+    ],
+    "passes": false
+  },
+  {
+    "id": "P04",
+    "area": "judge",
+    "description": "Bias table: position, verbosity, self-preference with intervals and verdicts",
+    "steps": [
+      "pytest tests/test_audit.py"
+    ],
+    "passes": false
+  },
+  {
+    "id": "P05",
+    "area": "stats",
+    "description": "calibra diff with paired stats, stratified and cluster bootstrap, hypothesis coverage tests",
+    "steps": [
+      "pytest tests/test_diff.py tests/test_coverage_props.py"
+    ],
+    "passes": false
+  },
+  {
+    "id": "P06",
+    "area": "action",
+    "description": "Action replays committed cache and posts a table on this repo's PRs; test PR proves it",
+    "steps": [
+      "actionlint",
+      "gh api repos/shreyas-tech7/calibra-eval/issues"
+    ],
+    "passes": false
+  },
+  {
+    "id": "P07",
+    "area": "demo",
+    "description": "Static judge-audit explorer on the Pages site",
+    "steps": [
+      "ls docs/explorer/index.html"
+    ],
+    "passes": false
+  }
+]
