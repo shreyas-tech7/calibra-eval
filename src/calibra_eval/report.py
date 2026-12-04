@@ -147,7 +147,7 @@ def pr_comment(results: list[dict[str, Any]], audit: dict[str, Any] | None = Non
         body += ("### Real-judge audit, replayed from the committed cache\n\n" + audit_markdown(audit) + "\n\n"
                  "Real open models on a CPU, not frontier models.\n\n### Scripted harness checks\n\n")
     return (body + results_markdown(results) + "\n\n"
-            "Replayed from committed fixtures. Scripted numbers come from fake models and only show the pipeline works.\n")
+            "Replayed from committed fixtures. Scripted numbers come from fake models and are simulated.\n")
 
 
 def html_page(results: list[dict[str, Any]]) -> str:
