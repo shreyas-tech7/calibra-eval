@@ -8,13 +8,14 @@ import sys
 import tempfile
 from dataclasses import dataclass
 from pathlib import Path
+from typing import Any
 
 from .schema import validate
 
 UNITTEST_TIMEOUT_S = 10
 
 
-def clean_env() -> dict:
+def clean_env() -> dict[str, Any]:
     """Model-written code gets PATH and nothing else, so it never sees API keys.
 
     This is not a sandbox. The code can still read files and use the network.
@@ -34,7 +35,7 @@ def extract_code(text: str) -> str:
     return m.group(1) if m else text
 
 
-def extract_json(text: str):
+def extract_json(text: str) -> Any:
     """Parse JSON from a fenced block, the whole text, or the first {...} span."""
     m = re.search(r"```(?:json)?\s*\n(.*?)```", text, re.S)
     candidates = [m.group(1)] if m else []
@@ -50,7 +51,7 @@ def extract_json(text: str):
     raise ValueError("no JSON found in output")
 
 
-def check_exact(checker: dict, output: str, ground_truth=None) -> CheckResult:
+def check_exact(checker: dict[str, Any], output: str, ground_truth: Any=None) -> CheckResult:
     expected = checker.get("expected", ground_truth)
     got = output.strip()
     want = str(expected).strip()
@@ -59,7 +60,7 @@ def check_exact(checker: dict, output: str, ground_truth=None) -> CheckResult:
     return CheckResult(got == want, f"expected {want!r}, got {got!r}")
 
 
-def check_regex(checker: dict, output: str, ground_truth=None) -> CheckResult:
+def check_regex(checker: dict[str, Any], output: str, ground_truth: Any=None) -> CheckResult:
     pattern = checker["pattern"]
     m = re.search(pattern, output, re.S)
     if not m:
@@ -70,7 +71,7 @@ def check_regex(checker: dict, output: str, ground_truth=None) -> CheckResult:
     return CheckResult(True, "matched")
 
 
-def check_json_schema(checker: dict, output: str, ground_truth=None) -> CheckResult:
+def check_json_schema(checker: dict[str, Any], output: str, ground_truth: Any=None) -> CheckResult:
     try:
         data = extract_json(output)
     except ValueError as e:
@@ -83,7 +84,7 @@ def check_json_schema(checker: dict, output: str, ground_truth=None) -> CheckRes
     return CheckResult(True, "valid")
 
 
-def check_unittest(checker: dict, output: str, ground_truth=None) -> CheckResult:
+def check_unittest(checker: dict[str, Any], output: str, ground_truth: Any=None) -> CheckResult:
     """Run the extracted code plus the checker's test code in a fresh, isolated interpreter."""
     code = extract_code(output)
     tests = checker["tests"]
@@ -116,5 +117,5 @@ CHECKERS = {
 }
 
 
-def check(checker: dict, output: str, ground_truth=None) -> CheckResult:
+def check(checker: dict[str, Any], output: str, ground_truth: Any=None) -> CheckResult:
     return CHECKERS[checker["type"]](checker, output, ground_truth)

@@ -2,19 +2,22 @@
 
 import tomllib
 from pathlib import Path
+from typing import Any
 
 import numpy as np
 
 
-def load_prices(path) -> dict:
+def load_prices(path: Any) -> dict[str, Any]:
     """TOML like: [models."llama-3.1-8b-instant"] input_per_million = 0.05, output_per_million = 0.08"""
     if not path:
         return {}
     with open(Path(path), "rb") as f:
-        return tomllib.load(f).get("models", {})
+        models: dict[str, Any] = tomllib.load(f).get("models", {})
+        return models
 
 
-def summarize_calls(calls: list[dict], model: str, n_tasks: int, prices: dict | None = None) -> dict:
+def summarize_calls(calls: list[dict[str, Any]], model: str, n_tasks: int,
+                    prices: dict[str, Any] | None = None) -> dict[str, Any]:
     """calls: dicts with prompt_tokens, completion_tokens, latency_ms, tokens_exact."""
     prompt = sum(c["prompt_tokens"] for c in calls)
     completion = sum(c["completion_tokens"] for c in calls)

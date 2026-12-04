@@ -5,13 +5,14 @@ then take the standard error over questions.
 """
 
 import math
+from typing import Any
 
 import numpy as np
 
 Z95 = 1.959963984540054
 
 
-def mean_se(values) -> tuple[float, float | None]:
+def mean_se(values: Any) -> tuple[float, float | None]:
     """Mean and standard error with the sample standard deviation (ddof=1).
     The standard error is None when there are fewer than 2 values."""
     x = np.asarray(values, dtype=float)
@@ -28,7 +29,7 @@ def normal_ci(mean: float, se: float | None) -> list[float] | None:
     return [mean - Z95 * se, mean + Z95 * se]
 
 
-def bootstrap_ci(data, statistic, n_boot: int = 2000, seed: int = 1, alpha: float = 0.05):
+def bootstrap_ci(data: Any, statistic: Any, n_boot: int = 2000, seed: int = 1, alpha: float = 0.05) -> Any:
     """Percentile bootstrap. `data` is a sequence of rows. Rows are resampled with replacement."""
     rows = np.asarray(data)
     n = len(rows)
@@ -51,8 +52,8 @@ def pass_at_k(n: int, c: int, k: int) -> float:
     return 1.0 - math.comb(n - c, k) / math.comb(n, k)
 
 
-def pass_at_k_summary(counts, k: int, seed: int = 1, n_boot: int = 2000) -> dict:
-    """counts: list of (n, c) per question. Returns the mean pass@k over questions with intervals."""
+def pass_at_k_summary(counts: Any, k: int, seed: int = 1, n_boot: int = 2000) -> dict[str, Any]:
+    """counts: list[Any] of (n, c) per question. Returns the mean pass@k over questions with intervals."""
     per_q = np.array([pass_at_k(n, c, k) for n, c in counts])
     mean, se = mean_se(per_q)
     return {
@@ -65,7 +66,7 @@ def pass_at_k_summary(counts, k: int, seed: int = 1, n_boot: int = 2000) -> dict
     }
 
 
-def paired_difference(a, b, seed: int = 1, n_boot: int = 2000) -> dict:
+def paired_difference(a: Any, b: Any, seed: int = 1, n_boot: int = 2000) -> dict[str, Any]:
     """Mean of a - b over the same questions. The paired SE uses the per-question differences.
     The unpaired SE ignores the pairing, for comparison."""
     a = np.asarray(a, dtype=float)
@@ -76,7 +77,7 @@ def paired_difference(a, b, seed: int = 1, n_boot: int = 2000) -> dict:
     mean, se_paired = mean_se(d)
     _, se_a = mean_se(a)
     _, se_b = mean_se(b)
-    se_unpaired = None if se_a is None else math.sqrt(se_a**2 + se_b**2)
+    se_unpaired = None if se_a is None or se_b is None else math.sqrt(se_a**2 + se_b**2)
     corr = None
     if a.std() > 0 and b.std() > 0:
         corr = float(np.corrcoef(a, b)[0, 1])
@@ -92,12 +93,12 @@ def paired_difference(a, b, seed: int = 1, n_boot: int = 2000) -> dict:
     }
 
 
-def percent_agreement(x, y) -> float:
+def percent_agreement(x: Any, y: Any) -> float:
     x, y = np.asarray(x), np.asarray(y)
     return float(np.mean(x == y))
 
 
-def cohen_kappa(x, y) -> float:
+def cohen_kappa(x: Any, y: Any) -> float:
     """Cohen's kappa: (po - pe) / (1 - pe). When pe is 1, both raters used one label only:
     kappa is 1 if they agree everywhere, else 0."""
     x, y = np.asarray(x), np.asarray(y)
@@ -109,7 +110,7 @@ def cohen_kappa(x, y) -> float:
     return (po - pe) / (1.0 - pe)
 
 
-def agreement_report(judge, truth, seed: int = 1, n_boot: int = 2000) -> dict:
+def agreement_report(judge: Any, truth: Any, seed: int = 1, n_boot: int = 2000) -> dict[str, Any]:
     """Agreement and kappa between judge verdicts and ground truth, each with a bootstrap CI."""
     j = np.asarray(judge, dtype=int)
     t = np.asarray(truth, dtype=int)
@@ -135,7 +136,7 @@ def agreement_report(judge, truth, seed: int = 1, n_boot: int = 2000) -> dict:
     }
 
 
-def proportion_summary(values, seed: int = 1, n_boot: int = 2000) -> dict:
+def proportion_summary(values: Any, seed: int = 1, n_boot: int = 2000) -> dict[str, Any]:
     mean, se = mean_se(values)
     return {
         "value": mean,
@@ -146,17 +147,17 @@ def proportion_summary(values, seed: int = 1, n_boot: int = 2000) -> dict:
     }
 
 
-def _quantile_ci(stats, alpha: float) -> list[float]:
+def _quantile_ci(stats: Any, alpha: float) -> list[float]:
     lo, hi = np.quantile(stats, [alpha / 2, 1 - alpha / 2])
     return [float(lo), float(hi)]
 
 
-def cluster_bootstrap_ci(values, clusters, statistic=np.mean, n_boot: int = 2000, seed: int = 1,
+def cluster_bootstrap_ci(values: Any, clusters: Any, statistic: Any=np.mean, n_boot: int = 2000, seed: int = 1,
                          alpha: float = 0.05) -> list[float]:
     """Percentile bootstrap that resamples whole clusters (for example all samples of one
     question, or all votes on one question). Use it when rows inside a cluster are not independent."""
     x = np.asarray(values, dtype=float)
-    groups: dict = {}
+    groups: dict[str, Any] = {}
     for i, c in enumerate(clusters):
         groups.setdefault(c, []).append(i)
     if len(groups) != len(set(clusters)) or x.size == 0 or len(clusters) != x.size:
@@ -170,14 +171,14 @@ def cluster_bootstrap_ci(values, clusters, statistic=np.mean, n_boot: int = 2000
     return _quantile_ci(stats, alpha)
 
 
-def stratified_bootstrap_ci(values, strata, statistic=np.mean, n_boot: int = 2000, seed: int = 1,
+def stratified_bootstrap_ci(values: Any, strata: Any, statistic: Any=np.mean, n_boot: int = 2000, seed: int = 1,
                             alpha: float = 0.05) -> list[float]:
     """Percentile bootstrap that resamples inside each stratum (for example each task type), so
     every stratum keeps its original size in every resample."""
     x = np.asarray(values, dtype=float)
     if x.size == 0 or len(strata) != x.size:
         raise ValueError("need one stratum label per value")
-    by: dict = {}
+    by: dict[str, Any] = {}
     for i, s in enumerate(strata):
         by.setdefault(s, []).append(i)
     members = [np.asarray(v) for _, v in sorted(by.items(), key=lambda kv: str(kv[0]))]
@@ -188,7 +189,7 @@ def stratified_bootstrap_ci(values, strata, statistic=np.mean, n_boot: int = 200
     return _quantile_ci(stats, alpha)
 
 
-def mcnemar(a_correct, b_correct) -> dict:
+def mcnemar(a_correct: Any, b_correct: Any) -> dict[str, Any]:
     """Exact McNemar test for two systems scored right or wrong on the same items.
     `b` counts items only A got right, `c` items only B got right. Two-sided exact p-value."""
     a = np.asarray(a_correct, dtype=bool)

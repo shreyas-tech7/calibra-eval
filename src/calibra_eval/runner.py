@@ -4,6 +4,7 @@ import json
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import asdict, dataclass
 from pathlib import Path
+from typing import Any
 
 from .adapter import ProviderError
 from .canon import canonical_json, sha256_hex
@@ -29,43 +30,43 @@ class SampleResult:
 class DiskCache:
     """One JSON file per call, keyed by the target's cache key, the input and the sample number."""
 
-    def __init__(self, folder):
+    def __init__(self, folder: Any) -> None:
         self.folder = Path(folder)
 
-    def _path(self, target_id: str, case_input, sample: int) -> Path:
+    def _path(self, target_id: str, case_input: Any, sample: int) -> Path:
         key = sha256_hex(canonical_json({"target": target_id, "input": case_input, "sample": sample}))
         return self.folder / f"{key}.json"
 
-    def get(self, target_id, case_input, sample):
+    def get(self, target_id: str, case_input: Any, sample: int) -> Output | None:
         p = self._path(target_id, case_input, sample)
         return Output(**json.loads(p.read_text(encoding="utf-8"))) if p.exists() else None
 
-    def put(self, target_id, case_input, sample, out: Output) -> None:
+    def put(self, target_id: Any, case_input: Any, sample: Any, out: Output) -> None:
         self.folder.mkdir(parents=True, exist_ok=True)
         self._path(target_id, case_input, sample).write_text(canonical_json(asdict(out)),
                                                              encoding="utf-8")
 
 
-def _call(target, case: Case, sample: int, cache: DiskCache | None) -> Output:
+def _call(target: Any, case: Case, sample: int, cache: DiskCache | None) -> Output:
     # Only Python function targets use the disk cache. Model targets cache through fixtures.
     key = getattr(target, "cache_key", None)
-    use_cache = cache is not None and key is not None
-    if use_cache:
+    if cache is not None and key is not None:
         hit = cache.get(key, case.input, sample)
         if hit is not None:
             return hit
-    out = target(case.input, sample)
-    if use_cache:
+        out: Output = target(case.input, sample)
         cache.put(key, case.input, sample, out)
-    return out
+        return out
+    result: Output = target(case.input, sample)
+    return result
 
 
-def run_cases(cases: list[Case], target, samples: int = 1, workers: int = 4,
+def run_cases(cases: list[Case], target: Any, samples: int = 1, workers: int = 4,
               cache: DiskCache | None = None) -> list[SampleResult]:
     """Results come back in case order, then sample order, whatever the worker count."""
     jobs = [(c, s) for c in cases for s in range(samples)]
 
-    def one(job) -> SampleResult:
+    def one(job: Any) -> SampleResult:
         case, sample = job
         try:
             out = _call(target, case, sample, cache)

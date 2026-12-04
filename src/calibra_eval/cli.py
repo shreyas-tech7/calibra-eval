@@ -4,6 +4,7 @@ import argparse
 import json
 import sys
 from pathlib import Path
+from typing import Any
 
 from . import __version__, audit
 from .adapter import ProviderError
@@ -14,7 +15,7 @@ from .report import html_page, load_results, pr_comment, terminal_report
 from .suite import _round, load_suite, run_suite, write_json
 
 
-def cmd_run(args) -> int:
+def cmd_run(args: Any) -> int:
     mode = "record" if args.record else "replay"
     for suite in args.suites:
         cfg, _ = load_suite(suite)
@@ -27,7 +28,7 @@ def cmd_run(args) -> int:
     return 0
 
 
-def cmd_report(args) -> int:
+def cmd_report(args: Any) -> int:
     results = load_results(args.results)
     print(terminal_report(results))
     if args.html:
@@ -36,7 +37,7 @@ def cmd_report(args) -> int:
     return 0
 
 
-def cmd_readme(args) -> int:
+def cmd_readme(args: Any) -> int:
     same = update(args.readme, args.results, check=args.check)
     if args.check:
         print("README matches the result files" if same else "README is out of date: run `calibra readme`")
@@ -45,7 +46,7 @@ def cmd_readme(args) -> int:
     return 0
 
 
-def cmd_pr_comment(args) -> int:
+def cmd_pr_comment(args: Any) -> int:
     body = pr_comment(load_results(args.results))
     if args.out:
         Path(args.out).write_text(body, encoding="utf-8")
@@ -54,7 +55,7 @@ def cmd_pr_comment(args) -> int:
     return 0
 
 
-def cmd_diff(args) -> int:
+def cmd_diff(args: Any) -> int:
     res = diff_files(args.a, args.b, args.a_target, args.b_target, args.seed, args.n_boot)
     print(json.dumps(res, indent=2, sort_keys=True) if args.json else diff_markdown(res))
     return 0
@@ -65,7 +66,7 @@ def _shard(text: str) -> tuple[int, int]:
     return int(i), int(n)
 
 
-def cmd_audit(args) -> int:
+def cmd_audit(args: Any) -> int:
     req = audit.load_request(args.request)
     out = Path(args.out)
     if args.action in ("answers", "judge"):
@@ -104,7 +105,7 @@ def cmd_audit(args) -> int:
     return 0
 
 
-def main(argv=None) -> int:
+def main(argv: Any=None) -> int:
     p = argparse.ArgumentParser(prog="calibra", description=__doc__)
     p.add_argument("--version", action="version", version=f"calibra-eval {__version__}")
     sub = p.add_subparsers(dest="cmd", required=True)
@@ -162,7 +163,8 @@ def main(argv=None) -> int:
 
     args = p.parse_args(argv)
     try:
-        return args.fn(args)
+        code: int = args.fn(args)
+        return code
     except (MissingFixture, ProviderError, ValueError) as e:  # setup and provider problems
         print(f"error: {e.args[0] if e.args else e}", file=sys.stderr)
         return 2

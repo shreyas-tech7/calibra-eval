@@ -11,6 +11,7 @@ from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import asdict, dataclass
 from pathlib import Path
+from typing import Any
 
 from .stats import agreement_report, paired_difference, proportion_summary
 
@@ -42,7 +43,7 @@ class JudgeCase:
     label: bool
 
 
-def load_judge_cases(path) -> list[JudgeCase]:
+def load_judge_cases(path: Any) -> list[JudgeCase]:
     cases = []
     for line in Path(path).read_text(encoding="utf-8").splitlines():
         if line.strip():
@@ -67,7 +68,7 @@ def parse_pairwise(text: str) -> str | None:
     return m.group(1) if m else None
 
 
-def _pairs(cases: list[JudgeCase]):
+def _pairs(cases: list[JudgeCase]) -> Any:
     groups = defaultdict(list)
     for c in cases:
         groups[c.pair_id].append(c)
@@ -90,15 +91,15 @@ def calibration_prompts(cases: list[JudgeCase]) -> list[str]:
     return prompts
 
 
-def run_calibration(cases: list[JudgeCase], ask, seed: int = 1, workers: int = 4,
-                    n_boot: int = 2000) -> tuple[dict, list[dict]]:
+def run_calibration(cases: list[JudgeCase], ask: Any, seed: int = 1, workers: int = 4,
+                    n_boot: int = 2000) -> tuple[dict[str, Any], list[dict[str, Any]]]:
     """`ask(prompt) -> Output`. Returns the report and the list of call records."""
     with ThreadPoolExecutor(max_workers=max(1, workers)) as pool:
         outs = list(pool.map(ask, calibration_prompts(cases)))
     return analyze_calibration(cases, outs, seed, n_boot), [asdict(o) for o in outs]
 
 
-def analyze_calibration(cases: list[JudgeCase], outs: list, seed: int = 1, n_boot: int = 2000) -> dict:
+def analyze_calibration(cases: list[JudgeCase], outs: list[Any], seed: int = 1, n_boot: int = 2000) -> dict[str, Any]:
     """Turn the judge outputs for `calibration_prompts(cases)` into the report."""
     pairs = _pairs(cases)
     n = len(cases)

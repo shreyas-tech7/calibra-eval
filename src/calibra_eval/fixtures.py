@@ -5,6 +5,7 @@ import json
 import threading
 import time
 from pathlib import Path
+from typing import Any
 
 from .canon import canonical_json, request_key
 
@@ -16,10 +17,10 @@ class MissingFixture(KeyError):
 class FixtureStore:
     """A JSON Lines file of {key, request, response}, written sorted by key."""
 
-    def __init__(self, path):
+    def __init__(self, path: Any) -> None:
         self.path = Path(path)
         self._lock = threading.Lock()
-        self._items: dict[str, dict] = {}
+        self._items: dict[str, dict[str, Any]] = {}
         self.dirty = False
         if self.path.exists():
             self.update_from(self.path)
@@ -30,7 +31,7 @@ class FixtureStore:
             return gzip.decompress(path.read_bytes()).decode("utf-8")
         return path.read_text(encoding="utf-8")
 
-    def update_from(self, path) -> None:
+    def update_from(self, path: Any) -> None:
         """Add every fixture of another file (plain or .gz). Later files win on equal keys."""
         for line in self._read(Path(path)).splitlines():
             if line.strip():
@@ -40,17 +41,18 @@ class FixtureStore:
     def __len__(self) -> int:
         return len(self._items)
 
-    def __contains__(self, request: dict) -> bool:
+    def __contains__(self, request: dict[str, Any]) -> bool:
         return request_key(request) in self._items
 
-    def get(self, request: dict) -> dict:
+    def get(self, request: dict[str, Any]) -> dict[str, Any]:
         key = request_key(request)
         with self._lock:
             if key not in self._items:
                 raise MissingFixture(f"no fixture for request key {key}")
-            return self._items[key]["response"]
+            response: dict[str, Any] = self._items[key]["response"]
+            return response
 
-    def put(self, request: dict, response: dict) -> None:
+    def put(self, request: dict[str, Any], response: dict[str, Any]) -> None:
         key = request_key(request)
         with self._lock:
             self._items[key] = {"key": key, "request": request, "response": response}
@@ -76,7 +78,7 @@ class FixtureStore:
 class CachedModel:
     """Wrap a model client. Replay reads fixtures only. Record calls the client for new requests."""
 
-    def __init__(self, client, store: FixtureStore, mode: str = "replay", recorded_on: str = ""):
+    def __init__(self, client: Any, store: FixtureStore, mode: str = "replay", recorded_on: str = "") -> None:
         if mode not in ("replay", "record"):
             raise ValueError(f"mode must be replay or record, not {mode!r}")
         self.client = client
@@ -84,7 +86,7 @@ class CachedModel:
         self.mode = mode
         self.recorded_on = recorded_on or time.strftime("%Y-%m-%d", time.gmtime())
 
-    def __call__(self, request: dict) -> dict:
+    def __call__(self, request: dict[str, Any]) -> dict[str, Any]:
         if request in self.store:
             return self.store.get(request)
         if self.mode == "replay":

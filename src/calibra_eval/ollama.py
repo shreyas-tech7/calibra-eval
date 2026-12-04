@@ -3,6 +3,7 @@
 import json
 import urllib.error
 import urllib.request
+from typing import Any
 
 
 class OllamaError(RuntimeError):
@@ -12,14 +13,14 @@ class OllamaError(RuntimeError):
 class OllamaClient:
     """Takes the repo's request dict and returns the repo's response dict."""
 
-    def __init__(self, host: str = "http://127.0.0.1:11434", timeout_s: float = 600, opener=None):
+    def __init__(self, host: str = "http://127.0.0.1:11434", timeout_s: float = 600, opener: Any=None) -> None:
         if not host.startswith(("http://", "https://")):
             raise ValueError(f"host must start with http:// or https://, got {host!r}")
         self.url = host.rstrip("/") + "/api/chat"
         self.timeout_s = timeout_s
         self.opener = opener or urllib.request.urlopen
 
-    def __call__(self, request: dict) -> dict:
+    def __call__(self, request: dict[str, Any]) -> dict[str, Any]:
         options = {"temperature": request.get("temperature", 0.0), "seed": request.get("seed", 0),
                    "num_predict": request.get("max_tokens", 256)}
         if "num_ctx" in request:

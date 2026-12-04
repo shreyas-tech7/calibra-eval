@@ -5,6 +5,7 @@ import os
 import time
 import urllib.error
 import urllib.request
+from typing import Any
 
 
 class ProviderError(RuntimeError):
@@ -15,7 +16,7 @@ class OpenAICompatible:
     """POST {base_url}/chat/completions. The key comes from an environment variable, if set."""
 
     def __init__(self, base_url: str, api_key_env: str = "LLM_API_KEY", timeout_s: float = 60,
-                 max_tries: int = 5, first_wait_s: float = 2.0, sleep=time.sleep, opener=None):
+                 max_tries: int = 5, first_wait_s: float = 2.0, sleep: Any=time.sleep, opener: Any=None) -> None:
         if not base_url.startswith(("https://", "http://")):
             raise ValueError(f"base_url must start with https:// or http://, got {base_url!r}")
         self.url = base_url.rstrip("/") + "/chat/completions"
@@ -26,14 +27,14 @@ class OpenAICompatible:
         self.sleep = sleep
         self.opener = opener or urllib.request.urlopen
 
-    def _headers(self) -> dict:
+    def _headers(self) -> dict[str, Any]:
         headers = {"Content-Type": "application/json"}
         key = os.environ.get(self.api_key_env, "")
         if key:
             headers["Authorization"] = f"Bearer {key}"
         return headers
 
-    def __call__(self, request: dict) -> dict:
+    def __call__(self, request: dict[str, Any]) -> dict[str, Any]:
         body = json.dumps(request).encode("utf-8")
         wait = self.first_wait_s
         for attempt in range(1, self.max_tries + 1):

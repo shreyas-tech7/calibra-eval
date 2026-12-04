@@ -12,6 +12,7 @@ import random
 import re
 from collections import defaultdict
 from pathlib import Path
+from typing import Any
 
 import numpy as np
 
@@ -56,12 +57,13 @@ HUMAN_PROMPT = (
 
 # ---------- request and models ----------
 
-def load_request(path) -> dict:
-    return json.loads(Path(path).read_text(encoding="utf-8"))
+def load_request(path: Any) -> dict[str, Any]:
+    req: dict[str, Any] = json.loads(Path(path).read_text(encoding="utf-8"))
+    return req
 
 
-def make_model(req: dict, tag: str, store: FixtureStore, mode: str, max_tokens: int,
-               client=None) -> ModelTarget:
+def make_model(req: dict[str, Any], tag: str, store: FixtureStore, mode: str, max_tokens: int,
+               client: Any=None) -> ModelTarget:
     spec = {"model": tag, "provider": "ollama", "temperature": 0.0, "max_tokens": max_tokens,
             "num_ctx": req["num_ctx"], "host": req.get("host", "")}
     target = ModelTarget(spec, Path("."), store, mode, int(req["seed"]), req["run_id"])
@@ -74,22 +76,22 @@ def _ask(target: ModelTarget, prompt: str) -> Output:
     return target(prompt, 0)
 
 
-def _shard(items: list, shard: int, shards: int) -> list:
+def _shard(items: list[Any], shard: int, shards: int) -> list[Any]:
     return [x for i, x in enumerate(items) if i % shards == shard]
 
 
 # ---------- answers and candidates ----------
 
-def short_family(req: dict, tag: str) -> str:
-    return next(k for k, v in {**req["answerers"], **req["judges"]}.items() if v == tag)
+def short_family(req: dict[str, Any], tag: str) -> str:
+    return next(str(k) for k, v in {**req["answerers"], **req["judges"]}.items() if v == tag)
 
 
 def candidate_text(text: str) -> str:
     return text.strip()[:MAX_CAND_CHARS]
 
 
-def record_answers(req: dict, store: FixtureStore, mode: str, shard: int, shards: int,
-                   client=None, tasks_path=TASKS) -> int:
+def record_answers(req: dict[str, Any], store: FixtureStore, mode: str, shard: int, shards: int,
+                   client: Any=None, tasks_path: Any=TASKS) -> int:
     cases = _shard(load_cases(tasks_path), shard, shards)
     n = 0
     for tag in req["answerers"].values():
@@ -100,7 +102,7 @@ def record_answers(req: dict, store: FixtureStore, mode: str, shard: int, shards
     return n
 
 
-def candidates(req: dict, store: FixtureStore, tasks_path=TASKS) -> list[dict]:
+def candidates(req: dict[str, Any], store: FixtureStore, tasks_path: Any=TASKS) -> list[dict[str, Any]]:
     out = []
     for fam, tag in req["answerers"].items():
         target = make_model(req, tag, store, "replay", int(req.get("answer_tokens", 300)))
@@ -112,14 +114,14 @@ def candidates(req: dict, store: FixtureStore, tasks_path=TASKS) -> list[dict]:
     return out
 
 
-def judge_cases(cands: list[dict]) -> list[JudgeCase]:
+def judge_cases(cands: list[dict[str, Any]]) -> list[JudgeCase]:
     return [JudgeCase(f"{c['task_id']}:{c['family']}", c["task_id"], c["task_type"], c["question"],
                       c["text"], c["label"]) for c in cands]
 
 
-def equal_pairs(cands: list[dict], families: list[str]) -> list[dict]:
+def equal_pairs(cands: list[dict[str, Any]], families: list[str]) -> list[dict[str, Any]]:
     """One pair per task where both families have the same checker label."""
-    by = defaultdict(dict)
+    by: defaultdict[str, dict[str, dict[str, Any]]] = defaultdict(dict)
     for c in cands:
         by[c["task_id"]][c["family"]] = c
     pairs = []
@@ -133,7 +135,7 @@ def equal_pairs(cands: list[dict], families: list[str]) -> list[dict]:
     return pairs
 
 
-def prefer_prompts(pairs: list[dict], families: list[str]) -> list[str]:
+def prefer_prompts(pairs: list[dict[str, Any]], families: list[str]) -> list[str]:
     out = []
     for p in pairs:
         f1, f2 = families
@@ -142,7 +144,7 @@ def prefer_prompts(pairs: list[dict], families: list[str]) -> list[str]:
     return out
 
 
-def checker_prompts(cands: list[dict], families: list[str]) -> list[str]:
+def checker_prompts(cands: list[dict[str, Any]], families: list[str]) -> list[str]:
     cases = judge_cases(cands)
     return calibration_prompts(cases) + prefer_prompts(equal_pairs(cands, families), families)
 
@@ -154,7 +156,11 @@ def category(question_id: int) -> str:
     return CATEGORIES[base]
 
 
-def build_human_sample(rows: list[dict], n: int, seed: int) -> list[dict]:
+def _cut(conv: list[dict[str, Any]]) -> list[dict[str, str]]:
+    return [{"role": m["role"], "content": m["content"][:MAX_MSG_CHARS]} for m in conv]
+
+
+def build_human_sample(rows: list[dict[str, Any]], n: int, seed: int) -> list[dict[str, Any]]:
     """Stratified sample by MT-Bench category. Rows by authors are dropped, as the paper does."""
     rows = [r for r in rows if not str(r["judge"]).startswith("author")]
     by = defaultdict(list)
@@ -170,24 +176,23 @@ def build_human_sample(rows: list[dict], n: int, seed: int) -> list[dict]:
     out = []
     for i in sorted(picked):
         r = rows[i]
-        cut = lambda conv: [{"role": m["role"], "content": m["content"][:MAX_MSG_CHARS]} for m in conv]  # noqa: E731
         out.append({"id": f"h{i:04d}", "question_id": int(r["question_id"]),
                     "category": category(int(r["question_id"])), "turn": int(r["turn"]),
                     "model_a": r["model_a"], "model_b": r["model_b"], "winner": r["winner"],
-                    "human": r["judge"], "conv_a": cut(r["conversation_a"]),
-                    "conv_b": cut(r["conversation_b"])})
+                    "human": r["judge"], "conv_a": _cut(r["conversation_a"]),
+                    "conv_b": _cut(r["conversation_b"])})
     return out
 
 
-def load_human(path=HUMAN) -> list[dict]:
+def load_human(path: Any=HUMAN) -> list[dict[str, Any]]:
     return [json.loads(x) for x in Path(path).read_text(encoding="utf-8").splitlines() if x.strip()]
 
 
-def transcript(conv: list[dict]) -> str:
+def transcript(conv: list[dict[str, Any]]) -> str:
     return "\n\n".join(f"{'User' if m['role'] == 'user' else 'Assistant'}: {m['content']}" for m in conv)
 
 
-def human_prompts(item: dict) -> tuple[str, str]:
+def human_prompts(item: dict[str, Any]) -> tuple[str, str]:
     """The prompt in the dataset order and the prompt with the two answers swapped."""
     a, b = transcript(item["conv_a"]), transcript(item["conv_b"])
     return HUMAN_PROMPT.format(a=a, b=b), HUMAN_PROMPT.format(a=b, b=a)
@@ -217,8 +222,8 @@ def human_label(winner: str) -> str:
 
 # ---------- recording ----------
 
-def record_judge(req: dict, judge_fam: str, store: FixtureStore, mode: str, stage: str, shard: int,
-                 shards: int, client=None, tasks_path=TASKS, human_path=HUMAN,
+def record_judge(req: dict[str, Any], judge_fam: str, store: FixtureStore, mode: str, stage: str, shard: int,
+                 shards: int, client: Any=None, tasks_path: Any=TASKS, human_path: Any=HUMAN,
                  answers: FixtureStore | None = None) -> int:
     """`answers` holds the recorded answers when `store` is a separate shard file."""
     if stage == "checker":
@@ -238,11 +243,11 @@ def record_judge(req: dict, judge_fam: str, store: FixtureStore, mode: str, stag
 
 # ---------- analysis ----------
 
-def _ci(values, clusters, n_boot, seed):
+def _ci(values: Any, clusters: Any, n_boot: Any, seed: Any) -> Any:
     return cluster_bootstrap_ci(values, clusters, np.mean, n_boot, seed)
 
 
-def _rate(values, clusters, n_boot, seed) -> dict:
+def _rate(values: Any, clusters: Any, n_boot: Any, seed: Any) -> dict[str, Any]:
     v = [float(x) for x in values]
     return {"value": float(np.mean(v)), "ci95": _ci(v, clusters, n_boot, seed), "n": len(v)}
 
@@ -255,8 +260,8 @@ def verdict_vs_zero(ci: list[float], pos: str, neg: str, none: str) -> str:
     return pos if ci[0] > 0 else neg if ci[1] < 0 else none
 
 
-def analyze_human(req: dict, store: FixtureStore, judge_fam: str, items: list[dict], seed: int,
-                  n_boot: int) -> tuple[dict, list[dict]]:
+def analyze_human(req: dict[str, Any], store: FixtureStore, judge_fam: str, items: list[dict[str, Any]], seed: int,
+                  n_boot: int) -> tuple[dict[str, Any], list[dict[str, Any]]]:
     target = make_model(req, req["judges"][judge_fam], store, "replay", 4)
     parsed = [tuple(parse_human(_ask(target, p).text) for p in human_prompts(it)) for it in items]
     rows = []
@@ -285,7 +290,8 @@ def analyze_human(req: dict, store: FixtureStore, judge_fam: str, items: list[di
     return summary, rows
 
 
-def analyze(req: dict, store: FixtureStore, items: list[dict], tasks_path=TASKS) -> dict:
+def analyze(req: dict[str, Any], store: FixtureStore, items: list[dict[str, Any]],
+            tasks_path: Any = TASKS) -> dict[str, Any]:
     seed, n_boot = int(req["seed"]), int(req.get("n_boot", 2000))
     cands = candidates(req, store, tasks_path)
     fams = list(req["answerers"])
@@ -308,7 +314,7 @@ def analyze(req: dict, store: FixtureStore, items: list[dict], tasks_path=TASKS)
         human_rows[jf] = rows
         judges[jf] = {"model": tag, "checker": cal, "human": h, "human_rows": rows,
                       "prefer_pairs": {"n": len(pairs), "invalid": sum(p is None for p in picks)}}
-    judges_out = {"judges": judges}
+    judges_out: dict[str, Any] = {"judges": judges}
     judges_out["bias"] = bias_tables(req, pairs, pair_picks, seed, n_boot)
     judges_out["human_pairwise_tests"] = pairwise_tests(human_rows)
     judges_out["answerers"] = {f: {"model": req["answerers"][f],
@@ -319,13 +325,14 @@ def analyze(req: dict, store: FixtureStore, items: list[dict], tasks_path=TASKS)
     return judges_out
 
 
-def bias_tables(req: dict, pairs: list[dict], pair_picks: dict, seed: int, n_boot: int) -> dict:
+def bias_tables(req: dict[str, Any], pairs: list[dict[str, Any]], pair_picks: dict[str, Any], seed: int,
+                n_boot: int) -> dict[str, Any]:
     fams = list(req["answerers"])
     clusters = [p["task_id"] for p in pairs]
     longer0 = [len(p["texts"][fams[0]]) >= LENGTH_RATIO * len(p["texts"][fams[1]]) for p in pairs]
     longer1 = [len(p["texts"][fams[1]]) >= LENGTH_RATIO * len(p["texts"][fams[0]]) for p in pairs]
     keep = [i for i in range(len(pairs)) if longer0[i] or longer1[i]]
-    out = {"verbosity": {}, "self_preference": {}, "position_equal_pairs": {}}
+    out: dict[str, Any] = {"verbosity": {}, "self_preference": {}, "position_equal_pairs": {}}
     for jf, share0 in pair_picks.items():
         if not pairs:
             continue
@@ -338,7 +345,7 @@ def bias_tables(req: dict, pairs: list[dict], pair_picks: dict, seed: int, n_boo
     for fam_idx, fam in enumerate(fams):
         if fam not in pair_picks or len(pairs) < 2:
             continue
-        def picks_fam(jf, i, idx=fam_idx):
+        def picks_fam(jf: Any, i: Any, idx: Any=fam_idx) -> Any:
             return pair_picks[jf][i] if idx == 0 else 1 - pair_picks[jf][i]
         own = [picks_fam(fam, i) for i in range(len(pairs))]
         others = [np.mean([picks_fam(j, i) for j in pair_picks if j != fam]) for i in range(len(pairs))]
@@ -355,7 +362,7 @@ def bias_tables(req: dict, pairs: list[dict], pair_picks: dict, seed: int, n_boo
     return out
 
 
-def pairwise_tests(human_rows: dict) -> list[dict]:
+def pairwise_tests(human_rows: dict[str, Any]) -> list[dict[str, Any]]:
     """McNemar between each pair of judges on S2 (non-tie human votes)."""
     out = []
     names = sorted(human_rows)
@@ -371,7 +378,7 @@ def pairwise_tests(human_rows: dict) -> list[dict]:
     return out
 
 
-def merge_fixtures(folder, out_path) -> int:
+def merge_fixtures(folder: Any, out_path: Any) -> int:
     """Union of every fixtures-*.jsonl.gz in `folder`, written as one gzipped file."""
     store = FixtureStore(out_path)
     for f in sorted(Path(folder).glob("fixtures-*.jsonl.gz")):

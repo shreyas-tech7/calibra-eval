@@ -2,6 +2,7 @@
 
 import json
 from pathlib import Path
+from typing import Any
 
 import numpy as np
 
@@ -15,7 +16,7 @@ from .stats import (
 )
 
 
-def load_scores(path, target: str | None = None) -> tuple[dict[str, tuple[int, int]], dict]:
+def load_scores(path: Any, target: str | None = None) -> tuple[dict[str, tuple[int, int]], dict[str, Any]]:
     """Return {question id: (passes, samples)} for one target of an eval result file."""
     res = json.loads(Path(path).read_text(encoding="utf-8"))
     if res.get("kind") != "eval":
@@ -37,7 +38,7 @@ def stratum(question_id: str) -> str:
     return question_id.split("-")[0]
 
 
-def diff_scores(a: dict, b: dict, seed: int = 1, n_boot: int = 2000) -> dict:
+def diff_scores(a: dict[str, Any], b: dict[str, Any], seed: int = 1, n_boot: int = 2000) -> dict[str, Any]:
     ids = sorted(set(a) & set(b))
     if not ids:
         raise ValueError("the two files share no question ids")
@@ -75,14 +76,15 @@ def diff_scores(a: dict, b: dict, seed: int = 1, n_boot: int = 2000) -> dict:
     }
 
 
-def diff_files(path_a, path_b, a_target=None, b_target=None, seed: int = 1, n_boot: int = 2000) -> dict:
+def diff_files(path_a: Any, path_b: Any, a_target: str | None = None, b_target: str | None = None, seed: int = 1,
+               n_boot: int = 2000) -> dict[str, Any]:
     sa, ia = load_scores(path_a, a_target)
     sb, ib = load_scores(path_b, b_target)
     return {"a": ia, "b": ib, **diff_scores(sa, sb, seed, n_boot)}
 
 
-def diff_markdown(r: dict) -> str:
-    def ci(p):
+def diff_markdown(r: dict[str, Any]) -> str:
+    def ci(p: Any) -> Any:
         return f"[{p[0]:+.3f}, {p[1]:+.3f}]"
 
     lines = [

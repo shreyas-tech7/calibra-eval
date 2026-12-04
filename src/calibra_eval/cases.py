@@ -3,6 +3,7 @@
 import json
 from dataclasses import dataclass, field
 from pathlib import Path
+from typing import Any
 
 CHECKER_TYPES = ("exact", "regex", "json_schema", "unittest")
 
@@ -11,12 +12,12 @@ CHECKER_TYPES = ("exact", "regex", "json_schema", "unittest")
 class Case:
     id: str
     input: str
-    checker: dict
+    checker: dict[str, Any]
     ground_truth: object = None
-    meta: dict = field(default_factory=dict)
+    meta: dict[str, Any] = field(default_factory=dict)
 
 
-def load_cases(path) -> list[Case]:
+def load_cases(path: Any) -> list[Case]:
     """Read one case per line. Blank lines are skipped. Ids must be unique."""
     cases: list[Case] = []
     seen: set[str] = set()
