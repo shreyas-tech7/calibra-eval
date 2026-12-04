@@ -11,3 +11,5 @@ graphify-out/
 dist/
 .env
 rec/
+mutants/
+site/

@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>calibra-eval judge audit explorer</title>
+<style>
+  :root { --fg:#1b1f24; --muted:#59636e; --line:#d0d7de; --bg:#fff; --bad:#b42318; --ok:#067647; --soft:#f6f8fa; }
+  @media (prefers-color-scheme: dark) { :root { --fg:#e6edf3; --muted:#9198a1; --line:#30363d; --bg:#0d1117; --bad:#ff7b72; --ok:#56d364; --soft:#161b22; } }
+  body { font:16px/1.5 system-ui,sans-serif; color:var(--fg); background:var(--bg); max-width:60rem; margin:0 auto; padding:1rem; }
+  h1 { font-size:1.4rem; } label { margin-right:1rem; } select { font:inherit; padding:.2rem; }
+  table { border-collapse:collapse; width:100%; margin:.75rem 0; } th,td { border:1px solid var(--line); padding:.35rem .5rem; text-align:left; vertical-align:top; }
+  th { background:var(--soft); } .muted { color:var(--muted); } .bad { color:var(--bad); font-weight:600; } .ok { color:var(--ok); }
+  pre { white-space:pre-wrap; background:var(--soft); padding:.5rem; border:1px solid var(--line); max-height:14rem; overflow:auto; }
+  button.row { background:none; border:0; color:inherit; font:inherit; cursor:pointer; text-decoration:underline; padding:0; }
+  .grid { display:grid; grid-template-columns:1fr 1fr; gap:.75rem; } @media (max-width:40rem){ .grid { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<h1>Judge audit explorer</h1>
+<p class="muted">Pick a judge and see where it disagrees with public human labels (MT-Bench human judgments, CC-BY-4.0). Everything here is read from the committed results. Small open models on a CPU, not frontier models.</p>
+<p><label>Judge <select id="judge"></select></label>
+<label>Category <select id="cat"></select></label>
+<label>Show <select id="mode"><option value="dis">disagreements</option><option value="all">all items</option></select></label></p>
+<div id="summary" aria-live="polite"></div>
+<div id="table"></div>
+<div id="detail"></div>
+<noscript>This page needs JavaScript to load the results.</noscript>
+<script>
+"use strict";
+const $ = (id) => document.getElementById(id);
+const fmt = (d) => d ? `${d.value.toFixed(3)} [${d.ci95[0].toFixed(3)}, ${d.ci95[1].toFixed(3)}]` : "n/a";
+let audit = null, items = new Map();
+
+function esc(s) { return String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])); }
+
+async function load() {
+  try {
+    const [a, h] = await Promise.all([fetch("data/audit.json"), fetch("data/human_pairs.jsonl")]);
+    if (!a.ok || !h.ok) throw new Error("results files not found");
+    audit = await a.json();
+    (await h.text()).split("\n").filter(Boolean).forEach((l) => { const it = JSON.parse(l); items.set(it.id, it); });
+  } catch (e) {
+    $("summary").textContent = "Could not load the results: " + e.message;
+    return;
+  }
+  const names = Object.keys(audit.judges).sort();
+  $("judge").innerHTML = names.map((n) => `<option value="${esc(n)}">${esc(n)} (${esc(audit.judges[n].model)})</option>`).join("");
+  const cats = [...new Set([...items.values()].map((i) => i.category))].sort();
+  $("cat").innerHTML = '<option value="">all</option>' + cats.map((c) => `<option>${esc(c)}</option>`).join("");
+  ["judge", "cat", "mode"].forEach((id) => $(id).addEventListener("change", render));
+  render();
+}
+
+function render() {
+  const j = audit.judges[$("judge").value], h = j.human;
+  $("detail").innerHTML = "";
+  $("summary").innerHTML = `<table><tr><th>S1 agreement (ties included)</th><th>S2 agreement (non-tie human votes)</th><th>Verdict flips on swap</th><th>Unreadable</th></tr>
+    <tr><td>${fmt(h.s1_agreement)}</td><td>${fmt(h.s2_agreement)}</td><td>${fmt(h.flip_rate_on_swap)}</td><td>${h.invalid_verdicts}</td></tr></table>
+    <p class="muted">Intervals are 95% bootstrap intervals that resample whole questions. Run <code>${esc(audit.run_id)}</code>, recorded ${esc((audit.recorded_on || []).join(", "))}.</p>`;
+  const cat = $("cat").value, onlyDis = $("mode").value === "dis";
+  const rows = j.human_rows.filter((r) => (!cat || r.category === cat) && (!onlyDis || r.verdict !== r.label));
+  const body = rows.slice(0, 200).map((r) => {
+    const it = items.get(r.id);
+    const bad = r.verdict !== r.label;
+    return `<tr><td><button class="row" data-id="${esc(r.id)}">${esc(r.id)}</button></td><td>${esc(r.category)}</td><td>${it ? it.turn : ""}</td>
+      <td>${esc(r.label)}</td><td class="${bad ? "bad" : "ok"}">${esc(r.verdict)}</td></tr>`;
+  }).join("");
+  $("table").innerHTML = `<p>${rows.length} item(s)${rows.length > 200 ? ", first 200 shown" : ""}.</p>
+    <table><tr><th>Item</th><th>Category</th><th>Turn</th><th>Human label</th><th>Judge verdict</th></tr>${body}</table>
+    <p class="muted">Labels: a = the first assistant won, b = the second won, tie = a tie. A judge verdict of tie also covers a split decision between the two answer orders, and invalid means the judge's reply could not be read.</p>`;
+  document.querySelectorAll("button.row").forEach((b) => b.addEventListener("click", () => show(b.dataset.id)));
+}
+
+function transcript(conv) { return conv.map((m) => (m.role === "user" ? "User: " : "Assistant: ") + m.content).join("\n\n"); }
+
+function show(id) {
+  const it = items.get(id);
+  if (!it) { $("detail").textContent = "No text for this item."; return; }
+  const r = audit.judges[$("judge").value].human_rows.find((x) => x.id === id);
+  $("detail").innerHTML = `<h2>${esc(id)}: ${esc(it.category)}, turn ${it.turn}</h2>
+    <p>Human label <b>${esc(r.label)}</b>, judge verdict <b>${esc(r.verdict)}</b>. Assistant a is ${esc(it.model_a)} and assistant b is ${esc(it.model_b)}. Text is cut to 800 characters per message.</p>
+    <div class="grid"><div><h3>Assistant a</h3><pre>${esc(transcript(it.conv_a))}</pre></div><div><h3>Assistant b</h3><pre>${esc(transcript(it.conv_b))}</pre></div></div>`;
+  $("detail").scrollIntoView({ behavior: "smooth" });
+}
+load();
+</script>
+</body>
+</html>

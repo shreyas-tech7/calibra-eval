@@ -66,3 +66,10 @@ show_missing = true
 
 [tool.setuptools.package-data]
 calibra_eval = ["py.typed"]
+
+[tool.mutmut]
+source_paths = ["src/calibra_eval"]
+do_not_mutate = ["*/__init__.py", "*/adapter.py", "*/audit.py", "*/canon.py", "*/cases.py", "*/checkers.py", "*/cli.py", "*/cost.py", "*/diff.py", "*/fake.py", "*/fixtures.py", "*/ollama.py", "*/readme.py", "*/report.py", "*/runner.py", "*/schema.py", "*/suite.py", "*/targets.py"]
+pytest_add_cli_args_test_selection = ["tests/"]
+pytest_add_cli_args = ["-x", "-q", "-p", "no:cacheprovider", "--deselect", "tests/test_repo_quality.py", "--deselect", "tests/test_network_guard.py", "-k", "not covers_the_truth"]
+also_copy = ["examples", "results", "data", "record", "scripts", "docs", "README.md", "AGENTS.md", "action.yml", ".github"]
