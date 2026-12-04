@@ -268,3 +268,57 @@ def audit_markdown(a: dict[str, Any]) -> str:
         parts.append(f"Judge vs judge on S2 (paired): {mc}")
     parts.append(f"Answerer pass rates on checker tasks: {ans}.")
     return "\n\n".join(parts)
+
+
+def _best(js: dict[str, Any], getter: Any) -> tuple[str, Any]:
+    name = max((n for n in js if js[n]["human"]), key=lambda n: getter(js[n])["value"])
+    return name, getter(js[name])
+
+
+def headline_markdown(a: dict[str, Any]) -> str:
+    """Two sentences for the top of the README. Every number comes from audit.json."""
+    js = a["judges"]
+    kn, k = _best(js, lambda j: j["checker"]["calibration"]["kappa"])
+    sn, s2 = _best(js, lambda j: j["human"]["s2_agreement"])
+    lo_n = min((n for n in js if js[n]["human"]), key=lambda n: js[n]["human"]["s2_agreement"]["value"])
+    lo = js[lo_n]["human"]["s2_agreement"]
+    n_votes = js[sn]["human"]["n_items"]
+    models = ", ".join(f"`{js[n]['model']}`" for n in sorted(js))
+    return (f"Three real open models ({models}) judged answers on a CPU. Against checker labels, the best kappa is "
+            f"{val_ci(k['ci95_bootstrap'] and {'value': k['value'], 'ci95_bootstrap': k['ci95_bootstrap']})} ({kn}). "
+            f"Against {n_votes} public human votes (MT-Bench, non-tie), agreement runs from {_p(lo)} ({lo_n}) to "
+            f"{_p(s2)} ({sn}). The paper reports {PAPER_S2['GPT-4 pairwise vs human']:.0%} for GPT-4 and "
+            f"{PAPER_S2['human vs human']:.0%} between two humans.")
+
+
+def outside_markdown(a: dict[str, Any]) -> str:
+    """Judge vs human agreement next to the MT-Bench paper's reported values (setup S2, non-tie votes)."""
+    js = a["judges"]
+    human_pair = PAPER_S2["human vs human"]
+    rows = []
+    for n in sorted(js):
+        h = js[n]["human"]
+        if not h:
+            continue
+        v = h["s2_agreement"]
+        gap = v["value"] - human_pair
+        gpt4 = PAPER_S2["GPT-4 pairwise vs human"]
+        rows.append([f"{n} (`{js[n]['model']}`)", _p(v), f"{human_pair:.0%}", f"{gpt4:.0%}",
+                     f"{PAPER_S2['random']:.0%}", f"{gap * 100:+.1f} points"])
+    return md_table(["Judge", "Agreement with human votes, S2 (95% CI)", "Paper: human vs human",
+                     "Paper: GPT-4 vs human", "Random", "Gap to human vs human"], rows)
+
+
+def quality_markdown(q: dict[str, Any], base: dict[str, Any], a: dict[str, Any] | None) -> str:
+    def mut(d: dict[str, Any]) -> str:
+        m = d.get("mutation") or {}
+        return f"{m['score_pct']}% ({m['mutants_killed']} of {m['mutants_total']} mutants)" if m else "not measured"
+
+    rows = [
+        ["Tests", str(base["tests"]), str(q["tests"])],
+        ["Line coverage on `src/`", f"{base['line_coverage_pct']}%", f"{q['line_coverage_pct']}%"],
+        ["Mutation score, `stats.py` and `judge.py`", mut(base), mut(q)],
+        ["`mypy --strict src` errors", str(base["mypy_strict_errors"]), str(q["mypy_strict_errors"])],
+        ["Judge numbers", "simulated by a fake judge", "three real open models" if a else "not yet"],
+    ]
+    return md_table(["Measure", f"v{base['version']}", "v0.2.0"], rows)

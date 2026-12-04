@@ -1,0 +1,9 @@
+{
+  "measured_on": "2026-12-04",
+  "version": "0.1.0-rc1",
+  "tests": 92,
+  "line_coverage_pct": 92.9,
+  "mypy_strict_errors": 141,
+  "mutation": {},
+  "note": "Measured on the v0.1.0-rc1 code before the v2 run. See docs/build/v2/BASELINE.md."
+}
