@@ -22,7 +22,7 @@ def run(cmd: list[str], timeout: int) -> subprocess.CompletedProcess[str]:
 
 def tests_and_coverage() -> dict[str, float | int]:
     cov = ROOT / ".coverage-snapshot.json"
-    p = run([PY, "-m", "pytest", "--cov", f"--cov-report=json:{cov}", "-q", "-p", "no:cacheprovider"], 900)
+    p = run([PY, "-m", "pytest", "--cov", f"--cov-report=json:{cov}", "-o", "addopts=", "-p", "no:cacheprovider"], 900)
     m = re.search(r"(\d+) passed", p.stdout)
     if p.returncode != 0 or not m:
         raise SystemExit(f"pytest failed:\n{p.stdout[-1500:]}")
