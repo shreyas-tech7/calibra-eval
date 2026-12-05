@@ -34,9 +34,9 @@ def test_required_files_exist():
     assert not missing
 
 
-def test_license_is_mit_for_shreyas():
+def test_license_is_mit_with_holder_line():
     text = (ROOT / "LICENSE").read_text()
-    assert text.startswith("MIT License") and "Copyright (c) 2026 Shreyas" in text
+    assert text.startswith("MIT License") and text.splitlines()[2].startswith("Copyright (c) 2026 ")
 
 
 def test_social_preview_size():

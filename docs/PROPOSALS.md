@@ -1,13 +1,14 @@
 # Proposals
 
-Ideas that the brief does not list. Shreyas picks what gets built.
+Ideas that the brief does not list. The owner picks what gets built.
 
 - Self-enhancement bias probe: judge answers from two model families with each family as judge.
 - OpenTelemetry GenAI trace export (the brief's stretch item). Pin the semantic conventions
   version, because they are still marked as in development.
-- A `calibra diff` command that compares two results files with paired statistics.
-- Stratified bootstrap by task type, so math and code keep their share in every resample.
-- Cluster bootstrap for suites with several samples per question.
+
+Built in v0.2.0: the `calibra diff` command, the stratified bootstrap by task type and the cluster bootstrap for repeated samples.
+
+Open as issues: OpenTelemetry export (#4), judge prompt sensitivity (#5), dead code (#6, good first issue), reference-guided math judging (#7).
 
 ## Small fixes left from the release check
 

@@ -1,6 +1,6 @@
 # Human steps
 
-Steps that only Shreyas can do, in order. The build session had no working GitHub token and no
+Steps that only the owner can do, in order. The build session had no working GitHub token and no
 reachable model provider, so several usual steps moved here.
 
 Release commit SHA: 1129e348b2925e8540d600a6e0ad90685049e291

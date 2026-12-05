@@ -93,7 +93,7 @@ judge is right.
 - `DEMO.md` is a real terminal transcript.
 - `PLAN.md` is the build plan. `ENVIRONMENT.md` records the build machine.
 - `INTERVIEW_QA.md` has questions and answers about the design.
-- `HUMAN_STEPS.md` lists what only Shreyas can do.
+- `HUMAN_STEPS.md` lists what only the owner can do.
 - `build/BUILD_PROMPT.md` is the prompt that drove the build.
 - `GITHUB_ABOUT.md` has the repo description and topics.
 
