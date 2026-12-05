@@ -23,7 +23,8 @@ AGENT-RULES END
 
 Put rules that are only for this project below this line. The installer keeps them.
 
-- Read PROJECT_CONTEXT.md next, then PROGRESS.md and DECISIONS.md.
+- Read docs/build/v2/PROGRESS.md next, then docs/build/v2/DECISIONS.md and docs/build/v2/feature_list.json.
+- The v2 upgrade prompt is docs/build/v2/UPGRADE_PROMPT.md. The v1 build files live in docs/build/v1/.
 - Run `./init.sh` before and after any change. It installs, lints and runs every test offline.
 - Never type numbers into the README. Run `calibra readme`.
 - Never change `tests/reference/` values to make a test pass.
