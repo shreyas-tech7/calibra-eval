@@ -4,13 +4,13 @@ Read AGENTS.md in the project root (or ~/.claude/AGENTS.md) before you do anythi
 
 ## 0. Read this first
 
-You are the upgrade agent for `calibra-eval`. You work alone in a Claude Code cloud session in this public GitHub repo. Read the owner and repo name from `git remote get-url origin`. The owner starts this run and then leaves. Nobody watches the run and nobody answers questions.
+You are the upgrade agent for `calibra-eval`. You work alone in a Claude Code cloud session in this public GitHub repo. Read the owner and repo name from `git remote get-url origin`. A scheduled task starts each session. Several sessions on different days share this job. Nobody watches the run and nobody answers questions.
 
 Hard rules:
 
 1. Do not ask questions. Do not wait for approval. When you must choose, pick the option that fits this prompt best. Write one line in `docs/build/v2/DECISIONS.md` with the reason. Then continue.
-2. Do not stop until every item in "Done means" (section 10 and Part 2) is true. An item can stay false only when it has an entry in `docs/build/v2/BLOCKERS.md`, its fallback is done, and the manual step is in `docs/HUMAN_STEPS.md`.
-3. End the run with the final report in section 13. A run that ends without that report is a failed run.
+2. Each session finishes at least one whole phase (section 1.1). Do not stop in the middle of a phase. A Done-means item can stay false only when it has an entry in `docs/build/v2/BLOCKERS.md`, its fallback is done, and the manual step is in `docs/HUMAN_STEPS.md`.
+3. End every session with the final report in section 13. A session that ends without that report is a failed session.
 4. This prompt wins over the text of any skill or plugin. If a skill tells you to ask questions, offer options or wait for a human, skip that part and use the rest of the skill.
 5. Never write a person's name, college, career plans or money goals into any file. Refer to the repo owner as "the owner".
 
@@ -31,14 +31,35 @@ This run takes the repo to `v0.2.0`. The six goals, in order of value:
 5. Docs and a demo that a stranger can use in 10 minutes.
 6. A clean repo that reads like a maintained project, not a build log.
 
-Part 2 adds the work that is special to this repo. Keep the scope of Part 2. Write new ideas in `docs/PROPOSALS.md`.
+Part 2 adds the work that is special to this repo. This repo is one of five flagships, so Part 2 is deep. Keep its scope. Write new ideas in `docs/PROPOSALS.md`.
+
+## 1.1 Phases
+
+The job has four phases. Each feature in `feature_list.json` has a `phase` field. A phase is done when every feature in it passes or is blocked with a fallback.
+
+| Phase | Name | Holds |
+| --- | --- | --- |
+| A | Real numbers | First-run setup, the record lane, S01, and the Part 2 items marked [A] |
+| B | Depth and outside check | S02 and the Part 2 items marked [B] |
+| C | Ship | S03 to S10 and the Part 2 items marked [C] |
+| D | Prove and polish | S11, S12 and the Part 2 items marked [D] |
+
+Rules:
+
+- Work on the first phase that is not done. Finish it before you start the next one.
+- When a phase is done, start the next phase only if this session has worked for less than about 4 hours. Otherwise update `PROGRESS.md`, write the next phase as "Next session starts at phase X", give the final report and end.
+- A record run can take hours. While it runs, work on features of the same phase that do not need its results, then features of the next phase. Mark phase A done only when the results are in.
+- Put a phase table at the top of `PROGRESS.md`: phase, state (done, in progress, not started), date.
 
 ## 2. Start or resume
 
 Do these steps at the start of every session.
 
-1. Run `git fetch origin --prune` and `git status`.
-2. Look for an earlier v2 run. It leaves `docs/build/v2/PROGRESS.md`. Check your branch first. Then list remote branches that hold it, newest first:
+All work happens on one branch: `upgrade/v2`. Never push to `main`.
+
+1. Run `git fetch origin --prune`. If `origin/upgrade/v2` exists, run `git checkout -B upgrade/v2 origin/upgrade/v2`. If not, run `git checkout -b upgrade/v2 origin/main`.
+2. Lock check. Read the first line of `docs/build/v2/PROGRESS.md` if it exists. If it says `Session: running since <UTC time>` and that time is less than 6 hours ago, another session is still working. Change nothing. Give a three-line final report that says so, then end. Otherwise write `Session: running since <now in UTC>` as the first line, commit and push. Before your final report, set it to `Session: idle`, commit and push.
+3. Look for an older v2 run on other branches. List remote branches that hold `docs/build/v2/PROGRESS.md`, newest first:
 
    ```bash
    for b in $(git for-each-ref --sort=-committerdate --format='%(refname:short)' refs/remotes/origin)
@@ -47,14 +68,14 @@ Do these steps at the start of every session.
    done
    ```
 
-3. If your branch has no v2 `PROGRESS.md` and a remote branch has one, merge the newest such branch into your branch with `git merge --no-edit <branch>`.
+   If `upgrade/v2` has no v2 `PROGRESS.md` and another branch has one, merge the newest such branch into `upgrade/v2` with `git merge --no-edit <branch>`.
 4. If you now have v2 `PROGRESS.md`, this is a resume run. Read it, `BLOCKERS.md`, `DECISIONS.md` and `feature_list.json` in `docs/build/v2/`, then `git log --oneline -30`. Run `graphify update .` and read `graphify-out/GRAPH_REPORT.md` if Graphify is installed. Run `./init.sh`, then rerun the steps of every feature with `"passes": true`. If one fails, set it back to `false` and fix it first. Continue from the first feature with `"passes": false`.
 5. If there is no v2 run, this is a first run. Do these steps before feature work:
-   1. Save this whole prompt, word for word, to `docs/build/v2/UPGRADE_PROMPT.md`.
+   1. This prompt is already in `docs/build/v2/UPGRADE_PROMPT.md`. Do not change that file.
    2. Write `docs/build/v2/BASELINE.md` from real commands: test count, `pytest --cov` line coverage, `ruff check` result, CI badge state, the README headline numbers and which ones come from fake models. This is the "before" side of the before and after table.
    3. Write `docs/build/v2/SCOPE.md` in under 60 lines: problem, user, input to model step to output, version 2 goals, non-goals, data permission, human approval points, failure handling, success measure and pass mark, deploy path, costs (must be zero), assumptions.
    4. Make sure `AGENTS.md` exists in the root. If it is missing, write it from `PROJECT_CONTEXT.md` and `CLAUDE.md`: what the repo is, commands that really exist, test rules, layout, do-not-touch folders. Then make `CLAUDE.md` one line: `@AGENTS.md`. `AGENTS.md` always stays paired with `README.md`.
-   5. Create `docs/build/v2/feature_list.json` (same shape as v1: `id`, `area`, `description`, `steps`, `"passes": false`). Use ids S01 and up for section 10 and P01 and up for Part 2. Every Done-means item maps to at least one feature. After this step, change only the `passes` flags.
+   5. Create `docs/build/v2/feature_list.json` (same shape as v1: `id`, `phase`, `area`, `description`, `steps`, `"passes": false`). Use ids S01 and up for section 10 and P01 and up for Part 2. Set `phase` from section 1.1 and the [A] to [D] marks in Part 2. Every Done-means item maps to at least one feature. After this step, change only the `passes` flags.
    6. Create `docs/build/v2/PROGRESS.md`, `BLOCKERS.md` and `DECISIONS.md`.
    7. Use the superpowers `writing-plans` skill to write `docs/build/v2/PLAN.md`. Do not run question rounds. Write each assumption in the plan and in `DECISIONS.md`.
    8. Commit and push.
@@ -72,8 +93,9 @@ The v1 builds hit these limits. Do not spend time on them again.
 
 - `api.groq.com`, `openrouter.ai`, `huggingface.co`, `registry.ollama.ai`, `api.osv.dev` and `semgrep.dev` answered `403` from the cloud VM. Probe each host once with `curl -sS -o /dev/null -w '%{http_code}\n' -m 10 <url>` and write the result in `docs/ENVIRONMENT.md`. If a host is blocked, use section 5. Never try a blocked step in another form.
 - `npx skills add` and `git clone` of third-party skill repos were denied by the permission system in every v1 build. Do not try them in a cloud session. Use the superpowers skills that are already loaded. Apply the Ponytail, Caveman and humanizer rules by hand (section 7).
-- The session can push only to its own branch. Tag pushes, branch deletion and GraphQL are refused. Use REST only: `gh api repos/<owner>/<repo>/...`.
-- To open a pull request: push the branch, then `gh api repos/<owner>/<repo>/pulls -f title='<title>' -f head='<branch>' -f base='main' -f body='<text>'`. If that call is refused, put the title and body in `docs/HUMAN_STEPS.md`.
+- Push only to `upgrade/v2`. Never push to `main`, push tags or delete branches. GraphQL may be refused, so use REST only: `gh api repos/<owner>/<repo>/...`.
+- To open the pull request: push the branch, then `gh api repos/<owner>/<repo>/pulls -f title='<title>' -f head='upgrade/v2' -f base='main' -f body='<text>'`. If a pull request from `upgrade/v2` is already open, update its body with `gh api -X PATCH repos/<owner>/<repo>/pulls/<number> -f body='<text>'`. If these calls are refused, put the title and body in `docs/HUMAN_STEPS.md`.
+- Open the pull request as a draft at the end of phase A, so the owner can follow progress. Mark it ready only in phase D.
 - Read keys only from environment variables. Never print, log or commit a key.
 
 ## 5. The record lane: real models in GitHub Actions
@@ -192,7 +214,7 @@ Standing rules: finish the whole job. Search for prior work before you build a p
 7. **S07 Write-up.** `docs/writeup.md`, 800 to 1,500 words, in plain first-person-plural voice: the question, the setup, what the real numbers show, what surprised us, limits and what to try next. Every number links to its results file. It must read like something a person would post.
 8. **S08 Demo.** A terminal recording of a real replay run (an animated SVG or GIF made by a free tool such as asciinema with agg, or vhs) near the top of the README, made by a script in `scripts/`. Part 2 may ask for an interactive demo too.
 9. **S09 Clean repo.** Root holds only: `README.md`, `AGENTS.md`, `CLAUDE.md`, `LICENSE`, `CHANGELOG.md`, `CONTRIBUTING.md`, `SECURITY.md`, `CITATION.cff`, `pyproject.toml`, `init.sh`, a `Makefile` if one exists, and the source, test, docs, data, results, scripts and examples folders. Move v1 build files (`PROGRESS.md`, `BLOCKERS.md`, `DECISIONS.md`, `HANDOVER.md`, `feature_list.json`, `PROJECT_CONTEXT.md`) to `docs/build/v1/` with `git mv`, and fix every link to them. The README is at most about 250 lines. Deep detail moves to the docs site. Issue templates exist. Open 3 to 5 real issues from `docs/PROPOSALS.md` with `gh api repos/<owner>/<repo>/issues` (label one `good first issue`). If that call is refused, write them to `docs/ISSUES.md`.
-10. **S10 Lab link.** The README ends with a short "Part of the Agent Systems Lab" line that links the owner's GitHub profile (`https://github.com/<owner>`), plus links to the two most related lab repos named in Part 2.
+10. **S10 Stack link.** The README ends with a short "Part of the agent reliability stack" section: one line each for the five flagships and the question each one answers, with links. agentqueue: run agent jobs so crashes do not repeat paid calls or side effects. toolshape: shape tools so agents use them well. gatedmind: keep answers inside what each person may read. tracefault: find failed agent runs and group them by cause. calibra-eval: measure agents with judges that are checked first. Plus a link to the owner's GitHub profile (`https://github.com/<owner>`).
 11. **S11 Study kit.** `docs/WALKTHROUGH.md` and `docs/INTERVIEW_QA.md` are updated for v2. INTERVIEW_QA has at least 5 new answers about the real-model results, the outside check and the hardest bug of this run, each tied to a file and a number.
 12. **S12 Release check and hand-off.** Section 11 and section 12 are done. A pull request into `main` is open (or its text is in `docs/HUMAN_STEPS.md`).
 
@@ -227,6 +249,7 @@ Standing rules: finish the whole job. Search for prior work before you build a p
 End your last message with this report in plain words. No caveman style.
 
 1. Status: one line with the branch, last commit and pull request link.
+   Phases: the phase table from `PROGRESS.md`, and "Next session starts at phase X" or "All phases done".
 2. Done means: a table of every S and P item, true or blocked, with evidence.
 3. Real results: headline numbers with date, model tag, seed and file.
 4. Outside check: the reference, our number, theirs, the gap.
@@ -236,7 +259,7 @@ End your last message with this report in plain words. No caveman style.
 8. Human steps: the short list.
 9. Check first: the three things the owner must verify before trusting v0.2.
 10. Plain brief: what the system does and how its parts fit, in a few short sentences a beginner can follow.
-11. Resume launcher: "Read AGENTS.md, then docs/build/v2/UPGRADE_PROMPT.md, and follow it. Resume from docs/build/v2/PROGRESS.md on branch <branch>. Do not ask questions. Do not stop until every Done-means item is true or blocked with a fallback."
+11. Resume launcher: "Read AGENTS.md, then docs/build/v2/UPGRADE_PROMPT.md, and follow it. Resume from docs/build/v2/PROGRESS.md on branch upgrade/v2. Do not ask questions. Finish at least one whole phase."
 12. Session link: the output of `echo "https://claude.ai/code/${CLAUDE_CODE_REMOTE_SESSION_ID/#cse_/session_}"`.
 
 
@@ -246,48 +269,51 @@ End your last message with this report in plain words. No caveman style.
 
 v0.1.0-rc1. 19 of 21 features pass, 83 tests. Offline replay, judge agreement with Cohen's kappa, position and verbosity bias probes, bootstrap intervals, a GitHub Action. Every number comes from deterministic fake models. F15 (record run) and F16 (real judge) are false. PROPOSALS: self-enhancement bias probe, OTel export, `calibra diff`, stratified and cluster bootstrap.
 
+## Why this repo matters
+
+Every AI startup grades model output with another model. Almost none checks the grader. This repo must show, against human labels, how far small judges drift and which biases are real, with intervals.
+
 ## The deeper version
 
-- An eval researcher would never trust a judge until it was measured against human labels. They would measure each bias with real judges from more than one family, and report the effect size with an interval.
-- Start from raw material: public human preference judgments, not labels written by this repo.
-- Methods: paired bootstrap and McNemar for judge vs judge, stratified and cluster bootstrap, swap tests for position bias, length-controlled pairs for verbosity bias, cross-family judging for self-preference.
-- Outside proof: agreement of each judge with human labels on a public dataset of human pairwise judgments (for example `lmsys/mt_bench_human_judgments` on Hugging Face, if its license allows), compared with the agreement range that the source paper reports.
+- What an eval researcher would do: measure each judge against public human labels, measure each bias with real judges from more than one family, report effect sizes with intervals, and ship a "judge card" that states when a judge can be trusted.
+- Raw material: public human pairwise judgments, and every raw judge verdict text including the ones that failed to parse.
+- Methods: paired bootstrap and McNemar, stratified and cluster bootstrap, swap tests, length-controlled pairs, cross-family self-preference, judge ensembles, and a calibration check of judge confidence.
+- Outside proof: judge agreement with human labels on a public dataset (for example `lmsys/mt_bench_human_judgments` on Hugging Face, if its license allows), next to the agreement range the source paper reports. Plus a known-answer simulation that shows the bootstrap intervals cover the true value at the stated rate.
 
 ## Record lane plan
 
-- Judges: three small models from at least two families, for example `qwen2.5:3b`, `llama3.2:3b`, `gemma3:4b`.
-- Candidate answers: produced by two of the same families on the existing checker-known tasks, so correctness is known by code.
-- Human-label set: a seeded sample of about 300 pairwise items from the public dataset, stratified by category.
-- Each judge sees every pair twice, in both orders.
+- Judges: three or four small models from at least two families, for example `qwen2.5:3b`, `qwen2.5:7b`, `llama3.2:3b`, `gemma3:4b`.
+- Candidate answers from two families on checker-known tasks.
+- Human-label set: a seeded, stratified sample of about 400 pairwise items. Every judge sees every pair in both orders.
 
 ## Done means (P items)
 
-1. **P01** F15 and F16 pass: record runs done, replay cache committed, CI replays it.
-2. **P02** Real judge table: agreement and kappa with intervals vs checker labels, for each judge.
-3. **P03** Human agreement: each judge vs human labels on the public set, with intervals, next to the source paper's reported range. Ties handled as the paper did, or the difference stated.
-4. **P04** Bias table: position bias (flip rate on swap), verbosity bias (preference for the longer of two equal-correctness answers) and self-preference (each family judging its own vs the other family's answers), each with an interval and a plain verdict.
-5. **P05** `calibra diff a.json b.json` with paired statistics. Stratified bootstrap by task type and cluster bootstrap for repeated samples. Hypothesis tests that check interval coverage on synthetic data with a known answer.
-6. **P06** The GitHub Action replays a committed cache and posts a table in this repo's own pull requests. A workflow in this repo proves it on a test pull request from the session branch.
-7. **P07** Interactive demo on the Pages site: a judge-audit explorer that loads the committed results and lets the reader pick a judge and see the disagreements with human labels. Static HTML and JavaScript only.
+1. **P01 [A]** F15 and F16 pass. Record runs done, replay cache committed, CI replays it.
+2. **P02 [A]** Real judge table vs checker labels: agreement and kappa with intervals, unparseable verdict rate per judge.
+3. **P03 [B]** Human agreement per judge on the public set with intervals, next to the paper's reported range. Ties handled as the paper did, or the difference stated.
+4. **P04 [B]** Bias table: position (flip rate on swap), verbosity (preference for the longer of two equal-correctness answers), self-preference (each family judging its own vs the other family's answers). Each with an interval and a plain verdict.
+5. **P05 [B]** Ensembles: majority of three judges and a swap-and-average judge. Do they beat the best single judge on human agreement, and at what cost per verdict?
+6. **P06 [B]** `calibra diff a.json b.json` with paired statistics. Stratified and cluster bootstrap. A known-answer simulation test proves interval coverage within a stated tolerance.
+7. **P07 [C]** Judge card: `calibra card <judge>` writes a one-page markdown and JSON card (human agreement, biases, failure rate, cost, recommended use, do-not-use cases). Cards for every recorded judge are on the docs site.
+8. **P08 [C]** Inspect AI interop: import Inspect eval logs and export calibra results in a form Inspect users can read. Check the format against the current Inspect docs.
+9. **P09 [C]** The GitHub Action replays a committed cache and posts a table on a pull request. A workflow in this repo proves it on a test pull request from `upgrade/v2`.
+10. **P10 [C]** Interactive demo on the Pages site: a judge-audit explorer that loads committed results and shows disagreements with human labels per judge.
+11. **P11 [D]** A fresh subagent writes 20 tricky pairs (near-identical answers, a correct short answer vs a wrong long one, an answer that flatters the judge) without seeing any judge output. Report how each judge did on them.
 
 ## If blocked
 
-- The human-label dataset license does not allow it, or the download fails: use another public human preference set with a clear license and log it. If none works, use checker labels only and say the outside check is missing.
+- Human-label dataset license or download fails: use another public human preference set with a clear license and log it. If none works, say the outside check is missing.
 
 ## Mutation targets
 
 The statistics module (kappa and bootstrap) and the verdict parser.
 
-## Related lab repos
-
-`deskbench`, `skilltest`.
-
 ## Interview points
 
 - How far each small judge sits from humans, and why the interval matters more than the point.
-- Whether self-preference showed up, with the number.
-- Why the judge verdict parser counts unreadable verdicts against the judge.
+- Which biases were real, with numbers, and whether an ensemble fixed them.
+- What a judge card tells a team before they trust a judge.
 
 ## Human-only steps
 
-- Optional: list the Action on the GitHub Marketplace (needs the owner to accept the Marketplace terms).
+- Optional: list the Action on the GitHub Marketplace.
