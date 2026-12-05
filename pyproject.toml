@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=68"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -7,7 +7,8 @@ name = "calibra-eval"
 version = "0.2.0"
 description = "Offline agent evals that also measure how far their own LLM judges can be trusted."
 readme = "README.md"
-license = { text = "MIT" }
+license = "MIT"
+license-files = ["LICENSE"]
 authors = [{ name = "calibra-eval maintainers" }]
 requires-python = ">=3.11"
 dependencies = ["numpy>=1.26"]
@@ -18,7 +19,6 @@ classifiers = [
   "Programming Language :: Python :: 3.11",
   "Programming Language :: Python :: 3.12",
   "Programming Language :: Python :: 3.13",
-  "License :: OSI Approved :: MIT License",
   "Topic :: Scientific/Engineering :: Artificial Intelligence",
 ]
 
@@ -45,6 +45,18 @@ calibra = "calibra_eval.cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.coverage.run]
+source = ["calibra_eval"]
+branch = false
+
+[tool.coverage.report]
+fail_under = 85
+show_missing = true
+
+[tool.mypy]
+python_version = "3.11"
+files = ["src"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

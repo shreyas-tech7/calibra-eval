@@ -16,3 +16,9 @@ node_modules/
 settings.local.json
 *.pem
 *.key
+.coverage
+.coverage.*
+htmlcov/
+.mutmut-cache
+mutants/
+site/
