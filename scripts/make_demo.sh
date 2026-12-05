@@ -39,3 +39,15 @@ run() {
   run "cp -r examples/json_extract $TMP/je && : > $TMP/je/fixtures.jsonl && (.venv/bin/calibra run --out $TMP $TMP/je/suite.toml 2>&1 | tail -1) || true"
 } > "$OUT"
 echo "wrote $OUT"
+
+# Animated recording for the README: asciinema records scripts/demo_session.sh, agg turns it into a GIF.
+# Needs asciinema (uv tool install asciinema) and agg (https://github.com/asciinema/agg/releases).
+if command -v asciinema >/dev/null && command -v agg >/dev/null; then
+  CAST="$TMP/demo.cast"
+  PATH="$PWD/.venv/bin:$PATH" asciinema rec --quiet --overwrite --cols 110 --rows 34 \
+    -c "bash scripts/demo_session.sh" "$CAST"
+  agg --font-size 14 --idle-time-limit 2 --last-frame-duration 4 "$CAST" docs/demo.gif
+  echo "wrote docs/demo.gif"
+else
+  echo "asciinema or agg not found, skipped docs/demo.gif"
+fi

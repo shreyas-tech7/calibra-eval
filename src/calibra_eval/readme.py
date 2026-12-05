@@ -3,6 +3,16 @@
 from pathlib import Path
 from typing import Any
 
+from .realreport import (
+    answers_markdown,
+    bias_table,
+    headline,
+    human_table,
+    judge_table,
+    judge_vs_judge,
+    judges_of,
+    load_reference,
+)
 from .report import cost_markdown, errors_markdown, load_results, results_markdown
 
 
@@ -10,9 +20,25 @@ def _marker(name: str, end: bool = False) -> str:
     return f"<!-- calibra:{name}:{'end' if end else 'start'} -->"
 
 
-def blocks(results: list[dict[str, Any]], seed2: list[dict[str, Any]]) -> dict[str, str]:
+def real_blocks(real: list[dict[str, Any]]) -> dict[str, str]:
+    ref = load_reference()
+    judges = judges_of(real)
+    human = human_table(judges, ref)
+    pair = judge_vs_judge(judges)
+    return {
+        "real-headline": headline(real, ref),
+        "real-human": human + ("\n\n" + pair if pair else ""),
+        "real-judges": judge_table(judges) if judges else "No real judge results yet.",
+        "real-bias": bias_table(judges) if judges else "No real judge results yet.",
+        "real-answers": answers_markdown(real),
+    }
+
+
+def blocks(results: list[dict[str, Any]], seed2: list[dict[str, Any]],
+           real: list[dict[str, Any]] | None = None) -> dict[str, str]:
     judge = [r for r in results if r["kind"] == "judge"]
     return {
+        **real_blocks(real or []),
         "results": results_markdown(results),
         "cost": cost_markdown(results),
         "judge-errors": errors_markdown(judge[0]) if judge else "No judge results yet.",
@@ -20,9 +46,10 @@ def blocks(results: list[dict[str, Any]], seed2: list[dict[str, Any]]) -> dict[s
     }
 
 
-def render(readme_text: str, results: list[dict[str, Any]], seed2: list[dict[str, Any]] | None = None) -> str:
+def render(readme_text: str, results: list[dict[str, Any]], seed2: list[dict[str, Any]] | None = None,
+           real: list[dict[str, Any]] | None = None) -> str:
     out = readme_text
-    for name, body in blocks(results, seed2 or []).items():
+    for name, body in blocks(results, seed2 or [], real).items():
         start, end = _marker(name), _marker(name, True)
         if start not in out or end not in out:
             raise ValueError(f"README is missing the {start} ... {end} markers")
@@ -39,7 +66,9 @@ def update(readme_path: str | Path = "README.md", results_dir: str | Path = "res
     old = path.read_text(encoding="utf-8")
     seed2_dir = Path(results_dir) / "seed2"
     seed2 = load_results(seed2_dir) if seed2_dir.is_dir() else []
-    new = render(old, load_results(results_dir), seed2)
+    real_dir = Path(results_dir) / "real"
+    real = load_results(real_dir) if real_dir.is_dir() else []
+    new = render(old, load_results(results_dir), seed2, real)
     if not check and new != old:
         path.write_text(new, encoding="utf-8")
     return new == old

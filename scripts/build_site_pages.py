@@ -13,6 +13,7 @@ import argparse
 import contextlib
 import io
 import json
+import re
 import sys
 from pathlib import Path
 from typing import Any
@@ -21,8 +22,10 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
 
 from calibra_eval import cli  # noqa: E402
+from calibra_eval.realreport import load_reference, real_markdown  # noqa: E402
 from calibra_eval.report import load_results, results_markdown  # noqa: E402
 
+BLOB = "https://github.com/shreyas-tech7/calibra-eval/blob/main/"
 SNIPPET = 1200  # characters of each answer kept for the explorer
 
 
@@ -32,15 +35,12 @@ def results_page(root: Path = ROOT) -> str:
              "these numbers. Intervals are 95% bootstrap intervals unless a row says otherwise.", ""]
     real_dir = root / "results/real"
     if real_dir.is_dir() and any(real_dir.glob("*.json")):
-        try:
-            from calibra_eval.realreport import real_markdown  # noqa: PLC0415
-        except ImportError:  # pragma: no cover - older trees
-            real_markdown = None
         parts += ["## Real models", "",
                   "Recorded by the record lane with Ollama on GitHub's runners. Replay with "
                   "`calibra run --out results/real examples/real/*.toml`.", ""]
-        real = load_results(real_dir)
-        parts += [real_markdown(real) if real_markdown else results_markdown(real), ""]
+        body = real_markdown(load_results(real_dir), load_reference())
+        body = re.sub(r"^## ", "### ", body, flags=re.M)
+        parts += [body.replace("](results/", "](" + BLOB + "results/"), ""]
     parts += ["## Scripted harness checks", "",
               "Every model named `fake:...` is a deterministic simulator. These numbers show the "
               "pipeline works. They say nothing about any real model.", "",
