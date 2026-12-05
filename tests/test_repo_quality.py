@@ -72,3 +72,10 @@ def test_link_checker_passes():
     proc = subprocess.run([sys.executable, str(ROOT / "scripts/check_links.py")], capture_output=True,
                           text=True, timeout=60)
     assert proc.returncode == 0, proc.stdout[-2000:]
+
+
+def test_writeup_length_and_number_links():
+    text = (ROOT / "docs" / "writeup.md").read_text(encoding="utf-8")
+    words = len(text.split())
+    assert 800 <= words <= 1500, words
+    assert text.count("results/real/") >= 10

@@ -187,7 +187,8 @@ Write your own suite: one JSON object per line in `cases.jsonl` with `id`, `inpu
 
 - The judges are small models on CPU. Read them as the cheap end of the range, not as what a frontier judge would do.
 - The human sample covers first turns only, a few hundred votes. The question-level interval is the number to read, not the point.
-- Self-preference is tested for the two families that also wrote answers. The third judge has no answers from its own family.
+- Self-preference is tested for the two families that also wrote answers. The answer models made almost no mistakes (llama 0 and qwen 3 wrong of 96), so the bonus is only measured on right answers, where every judge accepted everything. That is a ceiling, not proof of fairness. The third judge has no answers from its own family.
+- The judge is part of the prompt. `llama3.2:3b` answered the tie option on 532 of its 533 distinct MT-Bench prompts, yet gave real verdicts on the checker-labelled answers. See the [write-up](docs/writeup.md).
 - The checker-labelled set is small, so its intervals are wide.
 - Code checkers run candidate code in a subprocess with a timeout and an empty environment. That is not a security sandbox.
 
