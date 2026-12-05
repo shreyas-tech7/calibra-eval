@@ -1,0 +1,27 @@
+# Real answer models on the 80 math questions, recorded by the record workflow with Ollama.
+# Replay: calibra run --out results/real examples/real/math.toml
+name = "math_real"
+description = "80 arithmetic questions graded by their final line, answered by two open model families on CPU."
+cases = "math_cases.jsonl"
+fixtures = "../../results/record/answers_math.jsonl.gz"
+models = "../../results/record/models.json"
+samples = 1
+k = [1]
+seed = 1
+workers = 2
+
+[[targets]]
+name = "qwen2.5-3b"
+type = "model"
+model = "qwen2.5:3b"
+system = "You are a careful math tutor."
+temperature = 0.0
+max_tokens = 300
+
+[[targets]]
+name = "llama3.2-3b"
+type = "model"
+model = "llama3.2:3b"
+system = "You are a careful math tutor."
+temperature = 0.0
+max_tokens = 300

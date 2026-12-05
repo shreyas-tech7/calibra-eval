@@ -1,39 +1,246 @@
-name: Record (manual)
+name: Record
 
-# Heavy or paid-risk work runs only by hand. Uses a free OpenAI-compatible provider.
+# Real-model record lane. Free: small open models run in Ollama on GitHub's own runners. No keys.
+# Start a run: commit a new run_id in record/request.json and push. It also runs by hand.
+# It never runs on pull requests, so a fork can never trigger it.
 on:
+  push:
+    paths:
+      - "record/request.json"
   workflow_dispatch:
-    inputs:
-      model:
-        description: "Free judge model id at the provider"
-        required: true
-        default: "llama-3.1-8b-instant"
 
-permissions:
-  contents: read
+permissions: {}
+
+concurrency:
+  group: record-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  LLM_BASE_URL: "http://127.0.0.1:11434/v1"
+  OLLAMA_CONTEXT_LENGTH: "8192"
+  CALIBRA_TIMEOUT_S: "900"
 
 jobs:
-  record:
+  plan:
+    if: github.repository == 'shreyas-tech7/calibra-eval'
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    outputs:
+      run_id: ${{ steps.plan.outputs.run_id }}
+      matrix: ${{ steps.plan.outputs.matrix }}
+      answer_models: ${{ steps.plan.outputs.answer_models }}
+      hf_revision: ${{ steps.plan.outputs.hf_revision }}
+      sample_size: ${{ steps.plan.outputs.sample_size }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: "3.11"
+      - id: plan
+        run: python scripts/record_ci.py plan record/request.json
+
+  prepare:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: "3.11"
+      - name: Sample public human votes (MT-Bench human judgments)
+        env:
+          HF_REVISION: ${{ needs.plan.outputs.hf_revision }}
+          SAMPLE_SIZE: ${{ needs.plan.outputs.sample_size }}
+        run: |
+          mkdir -p out
+          set +e
+          (
+            set -e
+            python -m venv /tmp/prep
+            /tmp/prep/bin/python -m pip install -q pyarrow==18.1.0
+            /tmp/prep/bin/python scripts/prepare_mt_bench.py --revision "$HF_REVISION" --n "$SAMPLE_SIZE" --out out/mt_bench_human
+          ) > out/prepare.log 2>&1
+          rc=$?
+          cat out/prepare.log
+          state=success; [ "$rc" -eq 0 ] || state=failure
+          python scripts/record_ci.py status out/status-prepare.json prepare "$state" out/prepare.log
+          exit "$rc"
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: rec-prepare
+          path: out/
+          retention-days: 7
+
+  answers:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
         with:
           python-version: "3.11"
       - name: Install
-        run: python -m pip install -e .
-      - name: Record the real judge run
+        run: python -m pip install -q -c constraints.txt -e .
+      - name: Start Ollama and pull the answer models
         env:
-          LLM_BASE_URL: ${{ vars.LLM_BASE_URL }}
-          LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
-          MODEL: ${{ inputs.model }}
+          MODELS: ${{ needs.plan.outputs.answer_models }}
         run: |
-          sed -i "s|^model = .*|model = \"$MODEL\"|" examples/judge_calibration/suite.real.toml
-          calibra run --record examples/judge_calibration/suite.real.toml
-      - uses: actions/upload-artifact@v4
+          # shellcheck disable=SC2086
+          bash scripts/ollama_up.sh $MODELS
+      - name: Record answers (code tasks and math)
+        env:
+          MODELS: ${{ needs.plan.outputs.answer_models }}
+        run: |
+          mkdir -p out/results/record
+          set +e
+          calibra run --record --out /tmp/answers examples/real/code_tasks.toml examples/real/math.toml > out/answers.log 2>&1
+          rc=$?
+          tail -n 40 out/answers.log
+          cp results/record/answers_*.jsonl.gz out/results/record/ 2>/dev/null
+          # shellcheck disable=SC2086
+          python scripts/record_ci.py model-info out/models-answers.json $MODELS
+          state=success; [ "$rc" -eq 0 ] || state=failure
+          python scripts/record_ci.py status out/status-answers.json answers "$state" out/answers.log
+          exit "$rc"
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
-          name: real-judge-run
-          path: |
-            results/judge_calibration_real.json
-            examples/judge_calibration/fixtures.real.jsonl
+          name: rec-answers
+          path: out/
+          retention-days: 7
+
+  judge:
+    needs: [plan, prepare, answers]
+    if: always() && needs.plan.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: "3.11"
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          pattern: rec-*
+          path: inputs
+      - name: Put the human votes and answers in place
+        run: |
+          if [ -f inputs/rec-prepare/mt_bench_human/sample.jsonl ]; then
+            mkdir -p data/mt_bench_human
+            cp inputs/rec-prepare/mt_bench_human/* data/mt_bench_human/
+          fi
+          mkdir -p results/record
+          cp inputs/rec-answers/results/record/*.jsonl.gz results/record/ 2>/dev/null || true
+          ls -la data/mt_bench_human results/record || true
+      - name: Install
+        run: python -m pip install -q -c constraints.txt -e .
+      - name: Start Ollama and pull the judge
+        env:
+          MODEL: ${{ matrix.model }}
+        run: bash scripts/ollama_up.sh "$MODEL"
+      - name: Record this shard of the judge run
+        env:
+          MODEL: ${{ matrix.model }}
+          SLUG: ${{ matrix.slug }}
+          CALIBRA_SHARD: ${{ matrix.shard }}/${{ matrix.shards }}
+          JOB_NAME: judge-${{ matrix.slug }}-${{ matrix.shard }}
+        run: |
+          mkdir -p out/results/record
+          set +e
+          calibra run --record --out /tmp/judge "examples/real/judge_${SLUG}.toml" > out/judge.log 2>&1
+          rc=$?
+          tail -n 40 out/judge.log
+          cp "results/record/judge_${SLUG}.jsonl.gz" out/results/record/ 2>/dev/null
+          python scripts/record_ci.py model-info "out/models-${JOB_NAME}.json" "$MODEL"
+          state=success; [ "$rc" -eq 0 ] || state=failure
+          python scripts/record_ci.py status "out/status-${JOB_NAME}.json" "$JOB_NAME" "$state" out/judge.log
+          exit "$rc"
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: rec-judge-${{ matrix.slug }}-${{ matrix.shard }}
+          path: out/
+          retention-days: 7
+
+  collect:
+    needs: [plan, prepare, answers, judge]
+    if: always() && needs.plan.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2 # zizmor: ignore[artipacked] the token is needed to push the record commit
+        with:
+          ref: ${{ github.ref_name }}
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: "3.11"
+      - name: Install
+        run: python -m pip install -q -c constraints.txt -e .
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          pattern: rec-*
+          path: /tmp/artifacts
+      - name: Merge fixtures, then replay and rebuild the README
+        id: collect
+        env:
+          RUN_ID: ${{ needs.plan.outputs.run_id }}
+        run: |
+          set +e
+          python scripts/record_ci.py collect /tmp/artifacts "$RUN_ID"
+          rc=$?
+          echo "collect_rc=$rc" >> "$GITHUB_OUTPUT"
+          if [ "$rc" -eq 0 ]; then
+            { calibra run --out results/real examples/real/*.toml && calibra readme; } > "results/record/$RUN_ID/replay.log" 2>&1
+            rc=$?
+            cat "results/record/$RUN_ID/replay.log"
+            echo "replay_rc=$rc" >> "$GITHUB_OUTPUT"
+          fi
+          exit 0
+      - name: Commit the recording (kept even when a job failed, so a re-run only fills the gaps)
+        env:
+          RUN_ID: ${{ needs.plan.outputs.run_id }}
+          BRANCH: ${{ github.ref_name }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for f in results/record data/mt_bench_human results/real README.md docs/index.html; do
+            if [ -e "$f" ]; then git add "$f"; fi
+          done
+          if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
+          git commit -q -m "record: $RUN_ID"
+          for i in 1 2 3 4 5; do
+            git pull -q --rebase origin "$BRANCH" && git push -q origin "HEAD:$BRANCH" && exit 0
+            sleep $((i * 10))
+          done
+          exit 1
+      - name: Fail if any job or the replay failed
+        env:
+          COLLECT_RC: ${{ steps.collect.outputs.collect_rc }}
+          REPLAY_RC: ${{ steps.collect.outputs.replay_rc }}
+        run: |
+          echo "collect=$COLLECT_RC replay=${REPLAY_RC:-not run}"
+          [ "$COLLECT_RC" = "0" ] && [ "${REPLAY_RC:-1}" = "0" ]
