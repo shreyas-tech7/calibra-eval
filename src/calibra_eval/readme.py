@@ -1,5 +1,6 @@
 """Write the README tables from the result files. Nobody types the numbers."""
 
+import json
 from pathlib import Path
 from typing import Any
 
@@ -13,11 +14,22 @@ from .realreport import (
     judges_of,
     load_reference,
 )
-from .report import cost_markdown, errors_markdown, load_results, results_markdown
+from .report import cost_markdown, errors_markdown, load_results, md_table, results_markdown
 
 
 def _marker(name: str, end: bool = False) -> str:
     return f"<!-- calibra:{name}:{'end' if end else 'start'} -->"
+
+
+# Blocks the README may leave out. The docs site results page shows them in full.
+OPTIONAL = {"judge-errors", "seed2", "real-answers"}
+
+
+def before_after(path: Path) -> str:
+    if not path.is_file():
+        return "Not measured yet. Run `scripts/measure_engineering.py`."
+    rows = json.loads(path.read_text(encoding="utf-8"))["rows"]
+    return md_table(["Measure", "v0.1", "v0.2"], [[r["measure"], r["v0.1"], r["v0.2"]] for r in rows])
 
 
 def real_blocks(real: list[dict[str, Any]]) -> dict[str, str]:
@@ -47,10 +59,12 @@ def blocks(results: list[dict[str, Any]], seed2: list[dict[str, Any]],
 
 
 def render(readme_text: str, results: list[dict[str, Any]], seed2: list[dict[str, Any]] | None = None,
-           real: list[dict[str, Any]] | None = None) -> str:
+           real: list[dict[str, Any]] | None = None, extra: dict[str, str] | None = None) -> str:
     out = readme_text
-    for name, body in blocks(results, seed2 or [], real).items():
+    for name, body in {**blocks(results, seed2 or [], real), **(extra or {})}.items():
         start, end = _marker(name), _marker(name, True)
+        if name in OPTIONAL and start not in out and end not in out:
+            continue
         if start not in out or end not in out:
             raise ValueError(f"README is missing the {start} ... {end} markers")
         head, rest = out.split(start, 1)
@@ -68,7 +82,8 @@ def update(readme_path: str | Path = "README.md", results_dir: str | Path = "res
     seed2 = load_results(seed2_dir) if seed2_dir.is_dir() else []
     real_dir = Path(results_dir) / "real"
     real = load_results(real_dir) if real_dir.is_dir() else []
-    new = render(old, load_results(results_dir), seed2, real)
+    ba = before_after(path.resolve().parent / "docs/build/v2/before_after.json")
+    new = render(old, load_results(results_dir), seed2, real, {"before-after": ba})
     if not check and new != old:
         path.write_text(new, encoding="utf-8")
     return new == old

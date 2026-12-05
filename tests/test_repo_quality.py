@@ -8,9 +8,11 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 
-README_PARTS = ["**Status:**", "## The problem", "```mermaid", "## Results", "## Cost per task",
+README_PARTS = ["**Status:**", "docs/demo.gif", "## The problem", "```mermaid", "## Results",
+                "### Real judges against checker labels", "### Bias table", "## Outside check",
+                "## Scripted harness checks", "## Before and after", "## Cost per task",
                 "## Run it in 10 minutes", "## Limits", "## Glossary", "## Related work",
-                "## How this was built"]
+                "## How this was built", "Part of the Agent Systems Lab"]
 
 REQUIRED = ["LICENSE", "CHANGELOG.md", "CONTRIBUTING.md", ".github/ISSUE_TEMPLATE/bug_report.md",
             ".github/ISSUE_TEMPLATE/feature_request.md", ".github/workflows/ci.yml", "action.yml",
