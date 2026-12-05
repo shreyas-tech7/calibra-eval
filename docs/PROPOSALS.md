@@ -1,13 +1,19 @@
 # Proposals
 
-Ideas that the brief does not list. Shreyas picks what gets built.
+Ideas that the brief does not list. The owner picks what gets built.
 
-- Self-enhancement bias probe: judge answers from two model families with each family as judge.
+- Harder answer set for self-preference. The v0.2 probe exists, but the answer models made almost no
+  mistakes (llama 0, qwen 3 wrong of 96), so the bonus within wrong answers is empty. Harder math
+  (multi-step word problems) or harder code tasks would give both families wrong answers to compare.
+- A 7B or 8B judge in the record workflow, to see how agreement with humans grows with size.
+- A judge prompt that asks for one short reason before the verdict, to test whether it helps arithmetic,
+  where all three 3B judges sat near chance.
 - OpenTelemetry GenAI trace export (the brief's stretch item). Pin the semantic conventions
   version, because they are still marked as in development.
-- A `calibra diff` command that compares two results files with paired statistics.
-- Stratified bootstrap by task type, so math and code keep their share in every resample.
-- Cluster bootstrap for suites with several samples per question.
+
+Built in v0.2.0: the self-preference probe across two families, the `calibra diff` command, the stratified bootstrap by task type and the cluster bootstrap for repeated samples.
+
+Open as issues: OpenTelemetry export (#4), judge prompt sensitivity (#5), dead code (#6, good first issue), reference-guided math judging (#7).
 
 ## Small fixes left from the release check
 
@@ -22,3 +28,5 @@ The reviewer flagged these. None of them changes a committed number.
 - Say "and N more" when the judge error list is cut at 12 rows.
 - Check the `record.yml` model input against a regex before `sed` writes it into TOML.
 - Replace the wall-clock assert in `test_runner.py` and tighten the kappa CI test.
+- Mark a shard result as partial when some of its requests failed, so `calibra diff` never compares a half run.
+- Let `calibra diff` take a single file and print its summary instead of failing.

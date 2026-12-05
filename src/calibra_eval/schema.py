@@ -1,5 +1,7 @@
 """A small JSON schema checker: type, required, properties, items and enum only."""
 
+from typing import Any
+
 _TYPES = {
     "object": dict,
     "array": list,
@@ -9,7 +11,7 @@ _TYPES = {
 }
 
 
-def _is_type(value, name: str) -> bool:
+def _is_type(value: Any, name: str) -> bool:
     if name == "integer":
         return isinstance(value, int) and not isinstance(value, bool)
     if name == "number":
@@ -19,7 +21,7 @@ def _is_type(value, name: str) -> bool:
     return isinstance(value, _TYPES[name])
 
 
-def validate(instance, schema: dict, path: str = "$") -> list[str]:
+def validate(instance: Any, schema: dict[str, Any], path: str = "$") -> list[str]:
     """Return a list of error strings. An empty list means the instance is valid."""
     errors: list[str] = []
     if "type" in schema:

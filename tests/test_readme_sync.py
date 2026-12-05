@@ -4,8 +4,7 @@ import os
 import re
 from pathlib import Path
 
-from calibra_eval.readme import render
-from calibra_eval.report import load_results
+from calibra_eval.readme import update
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -15,8 +14,7 @@ def test_readme_tables_match_results():
     cwd = os.getcwd()
     os.chdir(ROOT)
     try:
-        readme = Path("README.md").read_text()
-        assert render(readme, load_results("results"), load_results("results/seed2")) == readme
+        assert update("README.md", "results", check=True), "README drifted: run `calibra readme`"
     finally:
         os.chdir(cwd)
 

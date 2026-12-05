@@ -5,9 +5,16 @@ import html
 import json
 import os
 from pathlib import Path
+from typing import Any
 
 
-def load_results(folder) -> list[dict]:
+def shown_path(path: str) -> str:
+    """Repo-relative paths as they are. A results folder outside the repo (a temp folder in the
+    pull request comment) shows only the file name, since the full path means nothing to a reader."""
+    return Path(path).name if Path(path).is_absolute() else path
+
+
+def load_results(folder: str | Path) -> list[dict[str, Any]]:
     files = sorted(Path(folder).glob("*.json"))
     out = []
     for f in files:
@@ -19,28 +26,28 @@ def load_results(folder) -> list[dict]:
     return out
 
 
-def f3(x) -> str:
+def f3(x: float | None) -> str:
     return "n/a" if x is None else f"{x:.3f}"
 
 
-def ci(pair) -> str:
+def ci(pair: list[float] | None) -> str:
     return "n/a" if not pair else f"[{pair[0]:.3f}, {pair[1]:.3f}]"
 
 
-def val_ci(d: dict, key: str = "ci95_bootstrap") -> str:
+def val_ci(d: dict[str, Any], key: str = "ci95_bootstrap") -> str:
     return f"{f3(d['value'])} {ci(d.get(key))}"
 
 
-def diff_ci(d: dict) -> str:
+def diff_ci(d: dict[str, Any]) -> str:
     return f"{d['mean_diff']:+.3f} {ci(d['ci95_paired'])} (normal CI)"
 
 
-def label(res: dict) -> str:
+def label(res: dict[str, Any]) -> str:
     dates = ", ".join(res["recorded_on"]) or "unknown date"
     return f"seed {res['seed']}, recorded {dates}, {res['mode']} mode"
 
 
-def eval_rows(res: dict) -> tuple[list[str], list[list[str]]]:
+def eval_rows(res: dict[str, Any]) -> tuple[list[str], list[list[str]]]:
     ks = [p["k"] for p in res["targets"][0]["pass_at_k"]]
     head = ["Target", "Model", "Pass rate (95% CI)"] + [f"pass@{k} (95% CI)" for k in ks]
     rows = []
@@ -50,7 +57,7 @@ def eval_rows(res: dict) -> tuple[list[str], list[list[str]]]:
     return head, rows
 
 
-def judge_rows(res: dict) -> tuple[list[str], list[list[str]]]:
+def judge_rows(res: dict[str, Any]) -> tuple[list[str], list[list[str]]]:
     cal, pos, verb = res["calibration"], res["position_probe"], res["verbosity_probe"]
     head = ["Measure", "Value (95% CI)"]
     rows = [
@@ -83,13 +90,14 @@ def text_table(head: list[str], rows: list[list[str]]) -> str:
     return "\n".join([fmt.format(*head), sep] + [fmt.format(*r) for r in rows])
 
 
-def results_markdown(results: list[dict]) -> str:
+def results_markdown(results: list[dict[str, Any]]) -> str:
     parts = []
     for res in results:
         if res["kind"] == "eval":
             head, rows = eval_rows(res)
             parts.append(f"**{res['suite']}**: {res['n_cases']} cases, {res['samples']} samples "
-                         f"each, {label(res)}. Source: `{res['_file']}`.\n\n" + md_table(head, rows))
+                         f"each, {label(res)}. Source: `{shown_path(res['_file'])}`.\n\n"
+                         + md_table(head, rows))
             if res.get("paired"):
                 p = res["paired"]
                 parts.append(
@@ -101,11 +109,11 @@ def results_markdown(results: list[dict]) -> str:
             head, rows = judge_rows(res)
             j = res["judge"]
             parts.append(f"**{res['suite']}**: judge `{j['model']}` ({j['kind']}), {label(res)}. "
-                         f"Source: `{res['_file']}`.\n\n" + md_table(head, rows))
+                         f"Source: `{shown_path(res['_file'])}`.\n\n" + md_table(head, rows))
     return "\n\n".join(parts)
 
 
-def cost_markdown(results: list[dict]) -> str:
+def cost_markdown(results: list[dict[str, Any]]) -> str:
     head = ["Suite", "Model", "Calls", "Tokens per task", "Exact tokens", "Latency p50 ms",
             "Cost per task (USD)"]
     rows = []
@@ -121,12 +129,12 @@ def cost_markdown(results: list[dict]) -> str:
     return md_table(head, rows)
 
 
-def errors_markdown(res: dict, limit: int = 12) -> str:
+def errors_markdown(res: dict[str, Any], limit: int = 12) -> str:
     rows = [[e["id"], e["task_type"], e["truth"], e["judge"]] for e in res["errors"][:limit]]
     return md_table(["Case", "Task", "Ground truth", "Judge said"], rows)
 
 
-def terminal_report(results: list[dict]) -> str:
+def terminal_report(results: list[dict[str, Any]]) -> str:
     out = []
     for res in results:
         out.append(f"== {res['suite']} ({label(res)})")
@@ -140,13 +148,13 @@ def terminal_report(results: list[dict]) -> str:
     return "\n".join(out)
 
 
-def pr_comment(results: list[dict]) -> str:
+def pr_comment(results: list[dict[str, Any]]) -> str:
     return ("## calibra-eval results\n\n" + results_markdown(results) + "\n\n"
             "Replayed from committed fixtures. Numbers from fake models are simulated.\n")
 
 
-def html_page(results: list[dict]) -> str:
-    def table(head, rows):
+def html_page(results: list[dict[str, Any]]) -> str:
+    def table(head: list[str], rows: list[list[Any]]) -> str:
         th = "".join(f"<th>{html.escape(h)}</th>" for h in head)
         trs = "".join("<tr>" + "".join(f"<td>{html.escape(c)}</td>" for c in r) + "</tr>"
                       for r in rows)
@@ -201,7 +209,7 @@ numbers are simulated.</p>
 """
 
 
-def _cost_rows(results):
+def _cost_rows(results: list[dict[str, Any]]) -> tuple[list[str], list[list[str]]]:
     md = cost_markdown(results).splitlines()
     head = [c.strip() for c in md[0].strip("|").split("|")]
     rows = [[c.strip() for c in ln.strip("|").split("|")] for ln in md[2:]]

@@ -1,0 +1,113 @@
+{
+  "run_id": "v2-1",
+  "jobs": [
+    {
+      "job": "answers",
+      "status": "success",
+      "log_tail": []
+    },
+    {
+      "job": "judge-gemma3-4b-0",
+      "status": "success",
+      "log_tail": []
+    },
+    {
+      "job": "judge-gemma3-4b-1",
+      "status": "success",
+      "log_tail": []
+    },
+    {
+      "job": "judge-gemma3-4b-2",
+      "status": "success",
+      "log_tail": []
+    },
+    {
+      "job": "judge-gemma3-4b-3",
+      "status": "success",
+      "log_tail": []
+    },
+    {
+      "job": "judge-gemma3-4b-4",
+      "status": "success",
+      "log_tail": []
+    },
+    {
+      "job": "judge-gemma3-4b-5",
+      "status": "success",
+      "log_tail": []
+    },
+    {
+      "job": "judge-llama3.2-3b-0",
+      "status": "success",
+      "log_tail": []
+    },
+    {
+      "job": "judge-llama3.2-3b-1",
+      "status": "success",
+      "log_tail": []
+    },
+    {
+      "job": "judge-llama3.2-3b-2",
+      "status": "success",
+      "log_tail": []
+    },
+    {
+      "job": "judge-llama3.2-3b-3",
+      "status": "success",
+      "log_tail": []
+    },
+    {
+      "job": "judge-llama3.2-3b-4",
+      "status": "success",
+      "log_tail": []
+    },
+    {
+      "job": "judge-llama3.2-3b-5",
+      "status": "success",
+      "log_tail": []
+    },
+    {
+      "job": "judge-qwen2.5-3b-0",
+      "status": "success",
+      "log_tail": []
+    },
+    {
+      "job": "judge-qwen2.5-3b-1",
+      "status": "success",
+      "log_tail": []
+    },
+    {
+      "job": "judge-qwen2.5-3b-2",
+      "status": "success",
+      "log_tail": []
+    },
+    {
+      "job": "judge-qwen2.5-3b-3",
+      "status": "success",
+      "log_tail": []
+    },
+    {
+      "job": "judge-qwen2.5-3b-4",
+      "status": "success",
+      "log_tail": []
+    },
+    {
+      "job": "judge-qwen2.5-3b-5",
+      "status": "success",
+      "log_tail": []
+    },
+    {
+      "job": "prepare",
+      "status": "success",
+      "log_tail": []
+    }
+  ],
+  "failed": [],
+  "fixture_files": {
+    "answers_code.jsonl.gz": 32,
+    "answers_math.jsonl.gz": 160,
+    "judge_gemma3-4b.jsonl.gz": 1076,
+    "judge_llama3.2-3b.jsonl.gz": 1076,
+    "judge_qwen2.5-3b.jsonl.gz": 1076
+  }
+}

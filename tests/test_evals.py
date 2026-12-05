@@ -1,4 +1,4 @@
-"""Every case in evals/cases.jsonl gets the verdict the case names from the checkers."""
+"""Every case in tests/evals/cases.jsonl gets the verdict the case names from the checkers."""
 
 import json
 from pathlib import Path
@@ -8,7 +8,7 @@ import pytest
 from calibra_eval.checkers import check
 
 ROOT = Path(__file__).resolve().parents[1]
-CASES = [json.loads(line) for line in (ROOT / "evals" / "cases.jsonl").read_text().splitlines()
+CASES = [json.loads(line) for line in (ROOT / "tests" / "evals" / "cases.jsonl").read_text().splitlines()
          if line.strip()]
 
 

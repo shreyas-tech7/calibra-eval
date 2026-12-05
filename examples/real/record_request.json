@@ -1,0 +1,9 @@
+{
+  "run_id": "v2-1",
+  "judges": ["qwen2.5:3b", "llama3.2:3b", "gemma3:4b"],
+  "answer_models": ["qwen2.5:3b", "llama3.2:3b"],
+  "shards": 6,
+  "sample_size": 300,
+  "hf_revision": "main",
+  "note": "Commit a new run_id to start a new run. Settings: temperature 0, seed 1000 per request, num_ctx 8192."
+}

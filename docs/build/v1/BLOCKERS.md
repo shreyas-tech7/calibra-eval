@@ -2,7 +2,7 @@
 
 What failed, the exact error, and what was done instead.
 
-## B1. No free provider is reachable (open)
+## B1. No free provider is reachable (closed 2026-12-05 by v2 run `v2-1`: Ollama in GitHub Actions, see docs/build/v2/PROGRESS.md)
 - 2026-11-20: `curl https://api.groq.com/openai/v1/models` and `curl https://openrouter.ai/api/v1/models` both fail with `curl: (56) CONNECT tunnel failed, response 403`. No `GROQ_API_KEY`, `OPENROUTER_API_KEY` or `LLM_API_KEY` variable exists.
 - Instead: every run uses the deterministic fake model in `src/calibra_eval/fake.py`. F15 (record run on a free provider) and F16 (real judge model) stay `"passes": false`.
 - Manual step: docs/HUMAN_STEPS.md, "Record mode on a free provider".
