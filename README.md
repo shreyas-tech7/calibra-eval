@@ -10,7 +10,7 @@ calibra-eval checks whether an LLM judge can be trusted before you grade anythin
 ![A replay run in the terminal](docs/demo.gif)
 
 <!-- calibra:real-headline:start -->
-No real-model results yet. The tables below come from scripted simulators.
+On 300 public MT-Bench human votes, the best of 3 small open judges, `qwen2.5:3b`, agrees with the human pick **0.463** of the time with ties kept (95% CI [0.408, 0.519], [judge_qwen2.5-3b.json](results/real/judge_qwen2.5-3b.json)). The paper reports 0.660 for GPT-4 and 0.630 between humans on the same setup, and 0.330 for random picks.
 <!-- calibra:real-headline:end -->
 
 Docs site: [results, design, CLI and a judge explorer](https://shreyas-tech7.github.io/calibra-eval/).
@@ -52,7 +52,11 @@ Written by `calibra readme` from `results/real/`. Nobody types these numbers and
 Answers whose correctness a code checker already knows: right and wrong math and code answers.
 
 <!-- calibra:real-judges:start -->
-No real judge results yet.
+| Judge | Family | Cases | Agreement (95% CI) | Cohen's kappa (95% CI) | Unreadable verdicts | Source |
+| --- | --- | --- | --- | --- | --- | --- |
+| `gemma3:4b` | gemma | 72 | 0.611 [0.500, 0.722] | 0.222 [-0.007, 0.441] | 0 | [judge_gemma3-4b.json](results/real/judge_gemma3-4b.json) |
+| `llama3.2:3b` | llama | 72 | 0.694 [0.597, 0.806] | 0.389 [0.191, 0.587] | 0 | [judge_llama3.2-3b.json](results/real/judge_llama3.2-3b.json) |
+| `qwen2.5:3b` | qwen | 72 | 0.653 [0.542, 0.764] | 0.306 [0.083, 0.521] | 0 | [judge_qwen2.5-3b.json](results/real/judge_qwen2.5-3b.json) |
 <!-- calibra:real-judges:end -->
 
 ### Bias table
@@ -60,7 +64,11 @@ No real judge results yet.
 Position: the same pair shown in both orders. Verbosity: two answers of equal correctness, one padded. Self-preference: each judge grading answers from its own family and the other family, compared within right answers and within wrong answers. The real answer-model tables are on the [docs site](https://shreyas-tech7.github.io/calibra-eval/results/).
 
 <!-- calibra:real-bias:start -->
-No real judge results yet.
+| Judge | Position: flips on swap (95% CI) | Position: picks first slot (95% CI) | Verbosity: picks the longer of two equal answers (95% CI) | Self-preference: own family bonus (95% CI) | Verdict |
+| --- | --- | --- | --- | --- | --- |
+| `gemma3:4b` | 0.556 [0.389, 0.722] | 0.667 [0.556, 0.764] | 0.458 [0.382, 0.535] | n/a | prefers the first slot, no clear length preference, no answers from its own family to test |
+| `llama3.2:3b` | 0.694 [0.556, 0.833] | 0.847 [0.764, 0.931] | 0.493 [0.479, 0.500] | nan n/a | prefers the first slot, no clear length preference, not measured |
+| `qwen2.5:3b` | 0.389 [0.222, 0.556] | 0.306 [0.208, 0.417] | 0.507 [0.444, 0.569] | nan n/a | prefers the second slot, no clear length preference, not measured |
 <!-- calibra:real-bias:end -->
 
 ## Outside check
@@ -70,10 +78,19 @@ Each judge against the human pick on a seeded sample of first-turn votes from [`
 <!-- calibra:real-human:start -->
 | Judge | Votes | Agreement S1, ties kept (95% CI) | Agreement S2, no ties (95% CI) | Kappa S1 (95% CI) | Unreadable | Source |
 | --- | --- | --- | --- | --- | --- | --- |
+| `gemma3:4b` | 300 | 0.353 [0.294, 0.419] | 0.845 [0.727, 0.943] | 0.103 [0.030, 0.182] | 0 | [judge_gemma3-4b.json](results/real/judge_gemma3-4b.json) |
+| `llama3.2:3b` | 300 | 0.230 [0.179, 0.285] | nan n/a | 0.000 [0.000, 0.000] | 0 | [judge_llama3.2-3b.json](results/real/judge_llama3.2-3b.json) |
+| `qwen2.5:3b` | 300 | 0.463 [0.408, 0.519] | 0.748 [0.656, 0.841] | 0.224 [0.147, 0.300] | 0 | [judge_qwen2.5-3b.json](results/real/judge_qwen2.5-3b.json) |
+| GPT-4 pair, same votes (from the dataset) | 300 | 0.647 | 0.890 | n/a | n/a | dataset |
 | GPT-4 pair vs human (paper) | n/a | 0.660 | 0.850 | n/a | n/a | [paper, Table 5(a)](https://arxiv.org/abs/2306.05685) |
 | GPT-4 single vs human (paper) | n/a | 0.600 | 0.850 | n/a | n/a | [paper, Table 5(a)](https://arxiv.org/abs/2306.05685) |
 | Human vs human (paper) | n/a | 0.630 | 0.810 | n/a | n/a | [paper, Table 5(a)](https://arxiv.org/abs/2306.05685) |
 | Random (paper) | n/a | 0.330 | 0.500 | n/a | n/a | [paper, Table 5(a)](https://arxiv.org/abs/2306.05685) |
+
+Best judge against the runner-up, paired on the same items:
+
+- checker labels: `qwen2.5:3b` minus `gemma3:4b` = +0.042, 95% CI [-0.069, 0.153] (stratified bootstrap), exact McNemar p = 0.629 on 72 paired items.
+- human votes (with ties): `qwen2.5:3b` minus `gemma3:4b` = +0.110, 95% CI [0.035, 0.189] (cluster bootstrap), exact McNemar p = 0.001 on 300 paired items.
 <!-- calibra:real-human:end -->
 
 The paper's GPT-4 row uses a much larger judge on all first-turn votes. The dataset's own GPT-4 verdicts on our sampled votes are in the table too, so the gap between our sample and the paper's full set can be read directly.
