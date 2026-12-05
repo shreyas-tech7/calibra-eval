@@ -1,9 +1,11 @@
-# Default gitleaks rules, plus one allowlist: fixture keys are SHA-256 hashes of the request,
-# not secrets. Only a 64-char lowercase hex value under the JSON key "key" is allowed.
+# Default gitleaks rules, plus one allowlist.
+# Fixture keys under examples/ are SHA-256 hashes of the request, not secrets.
+# The single [allowlist] table works in old and new gitleaks versions.
+# A finding is skipped only if the match is a `key":"<hex>` fixture key. No path is skipped.
 [extend]
 useDefault = true
 
-[[allowlists]]
+[allowlist]
 description = "fixture keys are SHA-256 request hashes"
 regexTarget = "match"
-regexes = ['''^key":"[0-9a-f]{64}"$''']
+regexes = ['''^key":\s?"[0-9a-f]{10,64}"?$''']

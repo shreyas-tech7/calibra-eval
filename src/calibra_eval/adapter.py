@@ -11,6 +11,16 @@ class ProviderError(RuntimeError):
     pass
 
 
+class _NoRedirect(urllib.request.HTTPRedirectHandler):
+    """Refuse redirects. urllib would copy the Authorization header to the new host."""
+
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        return None
+
+
+_OPENER = urllib.request.build_opener(_NoRedirect())
+
+
 class OpenAICompatible:
     """POST {base_url}/chat/completions. The key comes from an environment variable, if set."""
 
@@ -24,7 +34,7 @@ class OpenAICompatible:
         self.max_tries = max_tries
         self.first_wait_s = first_wait_s
         self.sleep = sleep
-        self.opener = opener or urllib.request.urlopen
+        self.opener = opener or _OPENER.open
 
     def _headers(self) -> dict:
         headers = {"Content-Type": "application/json"}

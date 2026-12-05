@@ -46,5 +46,13 @@ Python 3.11+, standard library, numpy, pytest, ruff. TOML via tomllib. urllib fo
 superpowers test-driven-development, systematic-debugging, verification-before-completion,
 requesting-code-review.
 
+## Next work
+- Record one real judge run with the manual Record workflow.
+- Send the API key only over https, as askledger and agentqueue do.
+- Tag v0.1.0 after the human steps pass.
+
+## Agent rules
+See AGENTS.md.
+
 ## Do not read
 `.venv/`, `examples/*/fixtures.jsonl` (large, machine written), `logs/`, `graphify-out/`.
