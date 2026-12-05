@@ -1,11 +1,11 @@
 {
  "judge.py and human.py (verdict parsers)": {
-  "caught": 259,
+  "caught": 261,
   "counts": {
-   "bad_survived": 84,
-   "ok_killed": 259
+   "bad_survived": 82,
+   "ok_killed": 261
   },
-  "score": 0.7551,
+  "score": 0.7609,
   "survivors": [
    {
     "code": "\"Please act as an impartial judge and evaluate the quality of the responses provided by two AI \"",
@@ -51,16 +51,6 @@
     "code": "back = {\"A\": \"B\", \"B\": \"A\", \"C\": \"C\"}[swapped]",
     "file": "src/calibra_eval/human.py",
     "line": 52
-   },
-   {
-    "code": "keep = [(j, h) for j, h in zip(judge, human, strict=True)",
-    "file": "src/calibra_eval/human.py",
-    "line": 63
-   },
-   {
-    "code": "if with_ties or (h != \"tie\" and j != \"tie\")]",
-    "file": "src/calibra_eval/human.py",
-    "line": 64
    },
    {
     "code": "def run_human_pairs(votes: list[dict[str, Any]], ask: Callable[[str], Any], seed: int = 1, workers: int = 4,",
@@ -431,84 +421,17 @@
   "total": 343
  },
  "stats.py (kappa and bootstrap)": {
-  "caught": 173,
+  "caught": 225,
   "counts": {
-   "bad_survived": 62,
-   "bad_timeout": 2,
-   "ok_killed": 171,
-   "ok_suspicious": 2
+   "bad_survived": 12,
+   "ok_killed": 225
   },
-  "score": 0.73,
+  "score": 0.9494,
   "survivors": [
    {
-    "code": "if x.size == 0:",
-    "file": "src/calibra_eval/stats.py",
-    "line": 20
-   },
-   {
-    "code": "raise ValueError(\"no values\")",
-    "file": "src/calibra_eval/stats.py",
-    "line": 21
-   },
-   {
-    "code": "if x.size < 2:",
-    "file": "src/calibra_eval/stats.py",
-    "line": 22
-   },
-   {
-    "code": "if x.size < 2:",
-    "file": "src/calibra_eval/stats.py",
-    "line": 22
-   },
-   {
-    "code": "return [mean - Z95 * se, mean + Z95 * se]",
-    "file": "src/calibra_eval/stats.py",
-    "line": 30
-   },
-   {
     "code": "def bootstrap_ci(data: Any, statistic: Callable[[Any], Any], n_boot: int = 2000, seed: int = 1,",
     "file": "src/calibra_eval/stats.py",
     "line": 33
-   },
-   {
-    "code": "def bootstrap_ci(data: Any, statistic: Callable[[Any], Any], n_boot: int = 2000, seed: int = 1,",
-    "file": "src/calibra_eval/stats.py",
-    "line": 33
-   },
-   {
-    "code": "if n == 0:",
-    "file": "src/calibra_eval/stats.py",
-    "line": 38
-   },
-   {
-    "code": "raise ValueError(\"no data\")",
-    "file": "src/calibra_eval/stats.py",
-    "line": 39
-   },
-   {
-    "code": "stats[i] = statistic(rows[rng.integers(0, n, n)])",
-    "file": "src/calibra_eval/stats.py",
-    "line": 43
-   },
-   {
-    "code": "lo, hi = np.quantile(stats, [alpha / 2, 1 - alpha / 2])",
-    "file": "src/calibra_eval/stats.py",
-    "line": 44
-   },
-   {
-    "code": "lo, hi = np.quantile(stats, [alpha / 2, 1 - alpha / 2])",
-    "file": "src/calibra_eval/stats.py",
-    "line": 44
-   },
-   {
-    "code": "lo, hi = np.quantile(stats, [alpha / 2, 1 - alpha / 2])",
-    "file": "src/calibra_eval/stats.py",
-    "line": 44
-   },
-   {
-    "code": "raise ValueError(f\"need 0 <= c <= n and 1 <= k <= n, got n={n} c={c} k={k}\")",
-    "file": "src/calibra_eval/stats.py",
-    "line": 51
    },
    {
     "code": "if n - c < k:",
@@ -526,109 +449,14 @@
     "line": 57
    },
    {
-    "code": "\"k\": k,",
-    "file": "src/calibra_eval/stats.py",
-    "line": 62
-   },
-   {
-    "code": "\"se\": se,",
-    "file": "src/calibra_eval/stats.py",
-    "line": 64
-   },
-   {
-    "code": "\"ci95_normal\": normal_ci(mean, se),",
-    "file": "src/calibra_eval/stats.py",
-    "line": 65
-   },
-   {
-    "code": "\"ci95_bootstrap\": bootstrap_ci(per_q, np.mean, n_boot, seed),",
-    "file": "src/calibra_eval/stats.py",
-    "line": 66
-   },
-   {
     "code": "def paired_difference(a: Any, b: Any, seed: int = 1, n_boot: int = 2000) -> dict[str, Any]:",
     "file": "src/calibra_eval/stats.py",
     "line": 71
-   },
-   {
-    "code": "def paired_difference(a: Any, b: Any, seed: int = 1, n_boot: int = 2000) -> dict[str, Any]:",
-    "file": "src/calibra_eval/stats.py",
-    "line": 71
-   },
-   {
-    "code": "raise ValueError(\"a and b must score the same questions\")",
-    "file": "src/calibra_eval/stats.py",
-    "line": 77
    },
    {
     "code": "se_unpaired = None if se_a is None or se_b is None else math.sqrt(se_a**2 + se_b**2)",
     "file": "src/calibra_eval/stats.py",
     "line": 82
-   },
-   {
-    "code": "corr = None",
-    "file": "src/calibra_eval/stats.py",
-    "line": 83
-   },
-   {
-    "code": "if a.std() > 0 and b.std() > 0:",
-    "file": "src/calibra_eval/stats.py",
-    "line": 84
-   },
-   {
-    "code": "if a.std() > 0 and b.std() > 0:",
-    "file": "src/calibra_eval/stats.py",
-    "line": 84
-   },
-   {
-    "code": "if a.std() > 0 and b.std() > 0:",
-    "file": "src/calibra_eval/stats.py",
-    "line": 84
-   },
-   {
-    "code": "if a.std() > 0 and b.std() > 0:",
-    "file": "src/calibra_eval/stats.py",
-    "line": 84
-   },
-   {
-    "code": "if a.std() > 0 and b.std() > 0:",
-    "file": "src/calibra_eval/stats.py",
-    "line": 84
-   },
-   {
-    "code": "corr = float(np.corrcoef(a, b)[0, 1])",
-    "file": "src/calibra_eval/stats.py",
-    "line": 85
-   },
-   {
-    "code": "corr = float(np.corrcoef(a, b)[0, 1])",
-    "file": "src/calibra_eval/stats.py",
-    "line": 85
-   },
-   {
-    "code": "\"ci95_paired\": normal_ci(mean, se_paired),",
-    "file": "src/calibra_eval/stats.py",
-    "line": 90
-   },
-   {
-    "code": "\"ci95_unpaired\": normal_ci(mean, se_unpaired),",
-    "file": "src/calibra_eval/stats.py",
-    "line": 91
-   },
-   {
-    "code": "\"ci95_bootstrap\": bootstrap_ci(d, np.mean, n_boot, seed),",
-    "file": "src/calibra_eval/stats.py",
-    "line": 92
-   },
-   {
-    "code": "\"correlation\": corr,",
-    "file": "src/calibra_eval/stats.py",
-    "line": 93
-   },
-   {
-    "code": "\"n_questions\": int(d.size),",
-    "file": "src/calibra_eval/stats.py",
-    "line": 94
    },
    {
     "code": "return 1.0 if po == 1.0 else 0.0",
@@ -646,104 +474,14 @@
     "line": 115
    },
    {
-    "code": "\"n\": int(len(j)),",
-    "file": "src/calibra_eval/stats.py",
-    "line": 121
-   },
-   {
-    "code": "\"ci95_bootstrap\": bootstrap_ci(pairs, lambda r: percent_agreement(r[:, 0], r[:, 1]),",
-    "file": "src/calibra_eval/stats.py",
-    "line": 124
-   },
-   {
-    "code": "\"ci95_bootstrap\": bootstrap_ci(pairs, lambda r: percent_agreement(r[:, 0], r[:, 1]),",
-    "file": "src/calibra_eval/stats.py",
-    "line": 124
-   },
-   {
-    "code": "\"ci95_bootstrap\": bootstrap_ci(pairs, lambda r: percent_agreement(r[:, 0], r[:, 1]),",
-    "file": "src/calibra_eval/stats.py",
-    "line": 124
-   },
-   {
     "code": "def proportion_summary(values: Any, seed: int = 1, n_boot: int = 2000) -> dict[str, Any]:",
     "file": "src/calibra_eval/stats.py",
     "line": 141
-   },
-   {
-    "code": "def proportion_summary(values: Any, seed: int = 1, n_boot: int = 2000) -> dict[str, Any]:",
-    "file": "src/calibra_eval/stats.py",
-    "line": 141
-   },
-   {
-    "code": "\"se\": se,",
-    "file": "src/calibra_eval/stats.py",
-    "line": 145
-   },
-   {
-    "code": "\"ci95_normal\": normal_ci(mean, se),",
-    "file": "src/calibra_eval/stats.py",
-    "line": 146
-   },
-   {
-    "code": "\"ci95_bootstrap\": bootstrap_ci(np.asarray(values, dtype=float), np.mean, n_boot, seed),",
-    "file": "src/calibra_eval/stats.py",
-    "line": 147
-   },
-   {
-    "code": "lo, hi = np.quantile(s, [alpha / 2, 1 - alpha / 2])",
-    "file": "src/calibra_eval/stats.py",
-    "line": 157
-   },
-   {
-    "code": "lo, hi = np.quantile(s, [alpha / 2, 1 - alpha / 2])",
-    "file": "src/calibra_eval/stats.py",
-    "line": 157
-   },
-   {
-    "code": "def cluster_bootstrap_ci(clusters: Any, statistic: Callable[[Any], float], n_boot: int = 2000,",
-    "file": "src/calibra_eval/stats.py",
-    "line": 161
-   },
-   {
-    "code": "seed: int = 1, alpha: float = 0.05) -> list[float] | None:",
-    "file": "src/calibra_eval/stats.py",
-    "line": 162
-   },
-   {
-    "code": "raise ValueError(\"no data\")",
-    "file": "src/calibra_eval/stats.py",
-    "line": 167
    },
    {
     "code": "def stratified_bootstrap_ci(strata: Any, statistic: Callable[[Any], float], n_boot: int = 2000,",
     "file": "src/calibra_eval/stats.py",
     "line": 177
-   },
-   {
-    "code": "seed: int = 1, alpha: float = 0.05) -> list[float] | None:",
-    "file": "src/calibra_eval/stats.py",
-    "line": 178
-   },
-   {
-    "code": "if labels.size == 0:",
-    "file": "src/calibra_eval/stats.py",
-    "line": 182
-   },
-   {
-    "code": "raise ValueError(\"no data\")",
-    "file": "src/calibra_eval/stats.py",
-    "line": 183
-   },
-   {
-    "code": "raise ValueError(\"a and b must score the same items\")",
-    "file": "src/calibra_eval/stats.py",
-    "line": 198
-   },
-   {
-    "code": "p = 1.0 if n == 0 else min(1.0, 2 * sum(math.comb(n, i) for i in range(k + 1)) / 2**n)",
-    "file": "src/calibra_eval/stats.py",
-    "line": 203
    },
    {
     "code": "p = 1.0 if n == 0 else min(1.0, 2 * sum(math.comb(n, i) for i in range(k + 1)) / 2**n)",
