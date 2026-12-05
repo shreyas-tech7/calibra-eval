@@ -30,8 +30,10 @@ Nothing keeps running. Each command exits when it is done.
 The record lane is `.github/workflows/record.yml`. It runs Ollama on GitHub's free runners. It
 needs no key and costs nothing.
 
-1. Edit `examples/real/record_request.json`. Give it a new `run_id` (for example `v2-2`). Change
-   the judges, answer models, shard count or sample size there if needed.
+1. Edit `examples/real/record_request.json`. Give it a new `run_id` (for example `v2-2`). The `plan`
+   job refuses a `run_id` that already has a `status.json`, so an old run is never overwritten. Set
+   `hf_revision` to `f7d2896d2cc5d80f8b55c2bbc722613555233c25` to reuse the votes of run `v2-1`.
+   Change the judges, answer models, shard count or sample size there if needed.
 2. Commit and push to any branch. The push starts the workflow. It also runs by hand from the
    Actions tab.
 3. The jobs: `plan` reads the request, `prepare` samples the human votes, `answers` records the two
@@ -39,7 +41,8 @@ needs no key and costs nothing.
    rebuilds the README and commits `record: <run_id>` to the same branch.
 4. Pull the branch. `results/record/<run_id>/status.json` lists every job and its log tail.
 
-A rerun only calls the model for requests that are not in the committed cache.
+A rerun only calls the model for requests that are not in the committed cache. The Ollama server
+image is pinned by digest in `scripts/ollama_up.sh` (0.40.21, the version run `v2-1` used).
 
 ## Recover
 

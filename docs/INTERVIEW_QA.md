@@ -139,3 +139,11 @@ Pair them on the same items. `calibra diff` gives the paired difference with a s
 bootstrap for checker labels and a cluster bootstrap for human votes, plus an exact McNemar test.
 qwen beats gemma on human votes by 0.110 [0.035, 0.189], p = 0.001, but on 72 checker-labelled
 items the gap is 0.042 [-0.069, 0.153], p = 0.629 (README "Outside check").
+
+**24. Why does the pairwise length test only count order-consistent pairs?**
+Each padded pair is shown in both orders and averaged. A judge that always picks slot A then scores
+exactly 0.5 and looks free of length bias. The release check caught this: llama's raw share was
+0.493 while it picked the first slot 0.847 of the time. Counting only pairs where the pick held in
+both orders leaves llama with 1 pair, too few to say anything, and qwen with 21 pairs at 0.524
+(`order_consistent` in `results/real/judge_*.json`). Graded one at a time, padding did raise qwen's
+accept rate on wrong answers by +0.167 [+0.056, +0.306] (`verbosity_probe`).

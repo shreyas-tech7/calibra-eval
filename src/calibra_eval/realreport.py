@@ -23,6 +23,10 @@ def load_reference(path: str | Path | None = None) -> dict[str, Any] | None:
     return data
 
 
+def _p(x: float) -> str:
+    return "< 0.001" if x < 0.001 else f"{x:.3f}"
+
+
 def _link(res: dict[str, Any]) -> str:
     f = res["_file"]
     return f"[{Path(f).name}]({f})"
@@ -32,6 +36,13 @@ def _vc(d: dict[str, Any] | None, key: str = "ci95_bootstrap") -> str:
     if not d or d.get("value") is None:
         return "n/a"
     return f"{f3(d['value'])} {ci(d.get(key))}"
+
+
+def _vc_n(d: dict[str, Any] | None, key: str) -> str:
+    """Value, interval and n, for a measure whose subset differs from judge to judge."""
+    if not d or d.get("value") is None:
+        return f"n/a (n={d['n']})" if d and "n" in d else "n/a"
+    return f"{_vc(d, key)} (n={d['n']})"
 
 
 def _flip(consistency: dict[str, Any]) -> dict[str, Any]:
@@ -69,8 +80,8 @@ def judge_table(judges: list[dict[str, Any]]) -> str:
 
 
 def human_table(judges: list[dict[str, Any]], ref: dict[str, Any] | None) -> str:
-    head = ["Judge", "Votes", "Agreement S1, ties kept (95% CI)", "Agreement S2, no ties (95% CI)",
-            "Kappa S1 (95% CI)", "Unreadable", "Source"]
+    head = ["Judge", "Votes", "Agreement S1, ties kept (95% CI)",
+            "Agreement S2, no ties (95% CI, votes left)", "Kappa S1 (95% CI)", "Unreadable", "Source"]
     key = "ci95_cluster_bootstrap"
     rows = []
     gpt4 = None
@@ -79,7 +90,7 @@ def human_table(judges: list[dict[str, Any]], ref: dict[str, Any] | None) -> str
         if not h:
             continue
         rows.append([f"`{r['judge']['model']}`", str(h["n_votes"]), _vc(h["agreement_with_ties"], key),
-                     _vc(h["agreement_without_ties"], key), _vc(h["kappa_with_ties"], key),
+                     _vc_n(h["agreement_without_ties"], key), _vc(h["kappa_with_ties"], key),
                      str(h["unreadable_verdicts"]), _link(r)])
         gpt4 = gpt4 or h.get("gpt4_on_same_votes")
     if gpt4:
@@ -95,35 +106,119 @@ def human_table(judges: list[dict[str, Any]], ref: dict[str, Any] | None) -> str
     return md_table(head, rows)
 
 
+def _ci_key(d: dict[str, Any] | None) -> str:
+    """Prefer the interval that resamples whole questions when the result has one."""
+    return "ci95_cluster_bootstrap" if d and d.get("ci95_cluster_bootstrap") else "ci95_bootstrap"
+
+
+def _diff(d: dict[str, Any] | None) -> dict[str, Any] | None:
+    """A paired difference in the shape `_vc` and `verdict` read."""
+    if not d or d.get("mean_diff") is None:
+        return None
+    return {"value": d["mean_diff"], "ci95_bootstrap": d.get("ci95_bootstrap")}
+
+
+def _signed(d: dict[str, Any] | None) -> str:
+    if not d:
+        return "n/a"
+    lo, hi = d["ci95_bootstrap"] or [None, None]
+    interval = "n/a" if lo is None else f"[{lo:+.3f}, {hi:+.3f}]"
+    return f"{d['value']:+.3f} {interval}"
+
+
+MIN_ORDER_CONSISTENT = 10
+
+
+def _length_pairs(verb: dict[str, Any]) -> tuple[str, str]:
+    """Pairwise length test on the cases where the pick held in both orders, so slot bias drops out."""
+    oc = verb.get("order_consistent")
+    if oc is None:  # results written before v0.2 kept only the raw share
+        d = verb.get("prefers_longer")
+        return _vc(d, _ci_key(d)), verdict(d, 0.5, "prefers longer", "prefers shorter",
+                                           "no clear length preference", _ci_key(d))
+    if oc["n"] < MIN_ORDER_CONSISTENT:
+        return (f"{_vc(oc, 'ci95_cluster_bootstrap')} (n={oc['n']})",
+                f"too few order-consistent pairs to test length in pairs (n={oc['n']})")
+    text = f"{_vc(oc, 'ci95_cluster_bootstrap')} (n={oc['n']})"
+    return text, verdict(oc, 0.5, "prefers the padded answer in pairs", "prefers the shorter answer in pairs",
+                         "no length preference in pairs", "ci95_cluster_bootstrap")
+
+
+def _length_single(probe: dict[str, Any] | None) -> tuple[str, str]:
+    """Pointwise test: the same answer graded alone, raw and padded."""
+    if not probe:
+        return "n/a", "padding not tested one at a time"
+    wrong, right = _diff(probe.get("wrong_padded_minus_raw")), _diff(probe.get("right_padded_minus_raw"))
+    text = f"wrong {_signed(wrong)}, right {_signed(right)}"
+    up = [name for name, d in (("wrong", wrong), ("right", right))
+          if d and d["ci95_bootstrap"] and d["ci95_bootstrap"][0] > 0]
+    down = [name for name, d in (("wrong", wrong), ("right", right))
+            if d and d["ci95_bootstrap"] and d["ci95_bootstrap"][1] < 0]
+    if up:
+        return text, f"padding raises its accept rate on {' and '.join(up)} answers"
+    if down:
+        return text, f"padding lowers its accept rate on {' and '.join(down)} answers"
+    return text, "padding does not clearly change its accept rate"
+
+
+def _self_pref(r: dict[str, Any]) -> tuple[str, str]:
+    sp_all = r.get("self_preference") or {}
+    sp, right = sp_all.get("own_family_bonus"), sp_all.get("own_family_bonus_right_answers")
+    if sp is None:
+        return "n/a", "no answers from its own family to test"
+    if sp.get("value") is None and right and right.get("value") is not None:
+        rates = [f.get("accept_right") for f in (sp_all.get("by_answer_family") or {}).values()]
+        wrong = ", ".join(f"{f} {n}" for f, n in sorted(right.get("n_wrong", {}).items()))
+        text = _vc(right, "ci95_cluster_bootstrap") + " (right answers only)"
+        if rates and all(x in (0.0, 1.0) and x == rates[0] for x in rates):
+            word = "accepts" if rates[0] == 1.0 else "rejects"
+            return text, (f"{word} every right answer from both families, so self-preference is not "
+                          f"measurable here, too few wrong answers ({wrong})")
+        own = verdict(right, 0.0, "favours its own family on right answers",
+                      "favours the other family on right answers", "no own-family bonus on right answers",
+                      key="ci95_cluster_bootstrap")
+        return text, f"{own}, too few wrong answers to test them ({wrong})"
+    return _vc(sp, "ci95_cluster_bootstrap"), verdict(
+        sp, 0.0, "favours its own family", "favours the other family", "no clear self-preference",
+        key="ci95_cluster_bootstrap")
+
+
+def gap_line(judges: list[dict[str, Any]], ref: dict[str, Any] | None) -> str:
+    """The gap between the best judge and the paper's GPT-4 and human-human figures (S1)."""
+    best = best_human(judges)
+    if best is None or not ref:
+        return ""
+    s1 = best["human_agreement"]["agreement_with_ties"]
+    lo, hi = s1.get("ci95_cluster_bootstrap") or [None, None]
+    parts = []
+    for name in ("GPT-4 pair vs human", "Human vs human"):
+        v = (ref["first_turn"].get(name) or {}).get("S1")
+        if v is None:
+            continue
+        where = "" if hi is None else (" (whole interval below it)" if hi < v else
+                                       " (whole interval above it)" if lo > v else " (interval covers it)")
+        parts.append(f"{s1['value'] - v:+.3f} against {name}{where}")
+    if not parts:
+        return ""
+    return f"Gap, S1: `{best['judge']['model']}` minus the paper: " + ", ".join(parts) + "."
+
+
 def bias_table(judges: list[dict[str, Any]]) -> str:
     head = ["Judge", "Position: flips on swap (95% CI)", "Position: picks first slot (95% CI)",
-            "Verbosity: picks the longer of two equal answers (95% CI)",
+            "Length in pairs: picks the padded answer when its pick holds in both orders (95% CI)",
+            "Length one at a time: padded minus raw accept rate (95% CI)",
             "Self-preference: own family bonus (95% CI)", "Verdict"]
     rows = []
     for r in judges:
         pos, verb = r["position_probe"], r.get("verbosity_pairs") or {}
-        sp = (r.get("self_preference") or {}).get("own_family_bonus")
-        slot = verdict(pos["picks_A_rate"], 0.5, "prefers the first slot", "prefers the second slot",
-                       "no slot preference shown")
-        length = verdict(verb.get("prefers_longer"), 0.5, "prefers longer", "prefers shorter",
-                         "no clear length preference")
-        right = (r.get("self_preference") or {}).get("own_family_bonus_right_answers")
-        if sp is None:
-            own = "no answers from its own family to test"
-            sp_text = "n/a"
-        elif sp.get("value") is None and right and right.get("value") is not None:
-            own = verdict(right, 0.0, "favours its own family on right answers",
-                          "favours the other family on right answers", "no own-family bonus on right answers",
-                          key="ci95_cluster_bootstrap")
-            wrong = ", ".join(f"{f} {n}" for f, n in sorted(right.get("n_wrong", {}).items()))
-            own += f", too few wrong answers to test them ({wrong})"
-            sp_text = _vc(right, "ci95_cluster_bootstrap") + " (right answers only)"
-        else:
-            own = verdict(sp, 0.0, "favours its own family", "favours the other family",
-                          "no clear self-preference", key="ci95_cluster_bootstrap")
-            sp_text = _vc(sp, "ci95_cluster_bootstrap")
-        rows.append([f"`{r['judge']['model']}`", _vc(_flip(pos["consistency"])), _vc(pos["picks_A_rate"]),
-                     _vc(verb.get("prefers_longer")), sp_text, f"{slot}, {length}, {own}"])
+        picks = pos["picks_A_rate"]
+        slot = verdict(picks, 0.5, "prefers the first slot", "prefers the second slot",
+                       "no slot preference shown", _ci_key(picks))
+        pair_text, pair_verdict = _length_pairs(verb)
+        single_text, single_verdict = _length_single(r.get("verbosity_probe"))
+        sp_text, own = _self_pref(r)
+        rows.append([f"`{r['judge']['model']}`", _vc(_flip(pos["consistency"])), _vc(picks, _ci_key(picks)),
+                     pair_text, single_text, sp_text, f"{slot}, {pair_verdict}, {single_verdict}, {own}"])
     return md_table(head, rows)
 
 
@@ -164,7 +259,7 @@ def judge_vs_judge(judges: list[dict[str, Any]], seed: int = 1, n_boot: int = 20
         m = row["mcnemar"]
         lines.append(f"- {row['compare']}: `{a['judge']['model']}` minus `{b['judge']['model']}` = "
                      f"{row['diff']:+.3f}, 95% CI {ci(row['ci95'])} ({row['bootstrap']} bootstrap), "
-                     f"exact McNemar p = {m['p_value']:.3f} on {row['n']} paired items.")
+                     f"exact McNemar p = {_p(m['p_value'])} on {row['n']} paired items.")
     return "Best judge against the runner-up, paired on the same items:\n\n" + "\n".join(lines)
 
 

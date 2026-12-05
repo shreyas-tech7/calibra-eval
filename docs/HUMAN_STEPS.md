@@ -1,115 +1,102 @@
-# Human steps
+# Human steps for v0.2.0
 
-Steps that only the owner can do, in order. The build session had no working GitHub token and no
-reachable model provider, so several usual steps moved here.
+These steps need the owner. Do them in order. Each one is free unless it says so.
+Steps 2, 3, 8 and 9 are also in `docs/handoff/COWORK_PROMPT.md`, so Claude Cowork can check them for you.
 
-Release commit SHA: 1129e348b2925e8540d600a6e0ad90685049e291
+## 1. Review and merge the pull request
 
-Commits after it on the branch only record this SHA and the hand-off notes. Tag this one.
+Open https://github.com/shreyas-tech7/calibra-eval/pull/8. It is a draft.
 
-## 1. Create the GitHub repo and push the code
+- Read the "What changed" list and the before and after table.
+- Check that the CI, docs and Eval comment checks are green on the last commit.
+- Click "Ready for review", then merge. A merge commit keeps the `record: v2-1` commit on `main`. A squash merge folds it in.
 
-The build pushed to a local Git remote. A bundle of every branch is in the project files at
-`portfolio/bundles/calibra-eval.bundle`.
+## 2. Set the Pages source to GitHub Actions
 
-1. On GitHub, create a new repo named `calibra-eval` under `shreyas-tech7`. Add no README.
-2. Download `calibra-eval.bundle`, then run:
+Open https://github.com/shreyas-tech7/calibra-eval/settings/pages. Under "Build and deployment", set "Source" to "GitHub Actions".
+v0.1 deployed from the `main` branch and `/docs`. v0.2 builds the site with MkDocs in `.github/workflows/docs.yml`, so the old setting would show raw Markdown.
+After the merge, the docs workflow deploys to https://shreyas-tech7.github.io/calibra-eval/. Open it and check that the Results and Judge explorer pages load.
 
-   ```bash
-   git clone calibra-eval.bundle calibra-eval
-   cd calibra-eval
-   git remote set-url origin https://github.com/shreyas-tech7/calibra-eval.git
-   git push origin --all
-   ```
+## 3. Check the first CodeQL, Scorecard, docs and record runs
 
-## 2. Check that CI runs
+Open https://github.com/shreyas-tech7/calibra-eval/actions after the merge.
 
-Open the Actions tab of the repo. The `CI` workflow should run on the push of
-`claude/build-calibra-eval` and finish green in under 5 minutes. The build session ran the same
-steps locally (`./init.sh`, `calibra readme --check`, `scripts/replay_twice.sh`) and all passed.
+- **CodeQL** and **Scorecard** have not run on `main` yet. Both start on the push to `main` and then weekly. Check that both are green.
+- **docs** should deploy the site (step 2).
+- **record** ran once on the branch as run `v2-1` (see `results/record/v2-1/status.json`). It does not run again on merge. It only starts when `examples/real/record_request.json` changes or when you start it by hand.
 
-## 3. Open and merge the pull request
+## 4. Spot-check 20 labeled cases
 
-1. Open a pull request from `claude/build-calibra-eval` into `main`.
-2. Read the diff. The `Eval comment` workflow should post the results table on the pull request.
-3. Merge with a merge commit (not squash), so the release commit stays in the history of `main`.
-
-## 4. Tag the release candidate
+The gold labels come from code (math answers) and from public human votes (MT-Bench). No person checked them. Print 20 at random from the repo root:
 
 ```bash
-git fetch origin
-git tag -a v0.1.0-rc1 1129e348b2925e8540d600a6e0ad90685049e291 -m "Release candidate 1"
-git push origin v0.1.0-rc1
+python - <<'PY'
+import json, random
+rng = random.Random(20)
+math = [json.loads(l) for l in open("examples/real/math_cases.jsonl")]
+votes = [json.loads(l) for l in open("data/mt_bench_human/sample.jsonl")]
+for c in rng.sample(math, 10):
+    print("MATH", c["id"], "|", c["input"].splitlines()[1], "| gold:", c["ground_truth"])
+for v in rng.sample(votes, 10):
+    print("VOTE", v["id"], v["category"], "| human winner:", v["winner"])
+    print("  Q:", v["question"][:200])
+PY
 ```
 
-Or create a pre-release with that tag on GitHub.
+For the math lines, work out each expression and check the gold answer. For the votes, read the question and both answers in `data/mt_bench_human/sample.jsonl` and see whether the human winner looks reasonable (ties are allowed). Note what you found in `docs/build/v2/DECISIONS.md` or an issue.
 
-## 5. Run the secret scan once more
+## 5. Publish the GitHub release v0.2.0 from main
+
+Do this after step 1, and after step 6 if you want the PyPI upload too.
+
+Open https://github.com/shreyas-tech7/calibra-eval/releases/new. Set the tag to `v0.2.0`, target `main`, title `v0.2.0`, and paste the `0.2.0` section of `CHANGELOG.md` as the notes. Publish.
+`.github/workflows/release.yml` then builds the wheel and sdist, checks them, and attaches them to the release.
+
+## 6. Optional: publish to PyPI
+
+This is free, but a version number on PyPI can never be reused, even after you delete it.
+
+1. Sign in at https://pypi.org and open https://pypi.org/manage/account/publishing/.
+2. Add a pending publisher: PyPI project name `calibra-eval`, owner `shreyas-tech7`, repository `calibra-eval`, workflow `release.yml`, environment `pypi`.
+3. Open https://github.com/shreyas-tech7/calibra-eval/settings/variables/actions and add the repository variable `PUBLISH_PYPI` with the value `true`.
+4. Then do step 5. The `pypi` job in `release.yml` uploads with a short-lived token and no stored secret.
+
+## 7. Delete the merged branches
+
+After step 1, delete the old work branches. Check that each one is merged or no longer needed first.
 
 ```bash
-gitleaks git -v .
+for b in claude/v2-upgrade claude/build-calibra-eval claude/nifty-allen-pvo91j claude/project-thread-57d8sh cleanup/2026-12; do
+  gh api -X DELETE "repos/shreyas-tech7/calibra-eval/git/refs/heads/$b"
+done
 ```
 
-The build ran it on the full history with no findings. `.gitleaks.toml` allows only the
-SHA-256 fixture keys.
+Or use the trash icon on https://github.com/shreyas-tech7/calibra-eval/branches.
 
-## 6. Record mode on a free provider
+## 8. Upload the social preview and set the About box
 
-This is the step that turns simulated numbers into real ones (features F15 and F16).
+- Open https://github.com/shreyas-tech7/calibra-eval/settings, then "Social preview". Upload `docs/social-preview.png` (1280 x 640).
+- Set the description, website and topics from `docs/GITHUB_ABOUT.md`. That file has the `gh api` commands too.
 
-1. Create a free key at a provider with an OpenAI-compatible endpoint, for example Groq
-   (https://console.groq.com/keys) or OpenRouter (https://openrouter.ai/keys). Check the free
-   limits first. Send only synthetic or public text, because some free tiers can train on prompts.
-2. Pick a free judge model and put its id in `examples/judge_calibration/suite.real.toml`.
-3. Run locally:
+## 9. Check the Security and Insights tabs
 
-   ```bash
-   ./init.sh
-   export LLM_BASE_URL=https://api.groq.com/openai/v1
-   export LLM_API_KEY=your-key            # never commit it
-   .venv/bin/calibra run --record examples/judge_calibration/suite.real.toml
-   ```
+- https://github.com/shreyas-tech7/calibra-eval/security: open CodeQL and Dependabot alerts, and the Scorecard result after its first run.
+- https://github.com/shreyas-tech7/calibra-eval/graphs/traffic: views and clones.
 
-   That makes `results/judge_calibration_real.json` and
-   `examples/judge_calibration/fixtures.real.jsonl` (216 calls). On HTTP 429, a server error or a
-   dropped connection, the adapter waits and doubles the wait, up to 5 tries. If the run still
-   stops, the calls recorded so far are saved, so the next run picks up where it stopped. If the provider keeps refusing, cut the judge cases to 30 and
-   record over several sessions, then state the sample size.
+## 10. Optional: free provider keys
 
-4. Or run the `Record (manual)` workflow from the Actions tab after you add the secret
-   `LLM_API_KEY` and the variable `LLM_BASE_URL` in the repo settings.
-5. Run `calibra readme`, then `./init.sh`, commit the new fixtures and results, and push. The
-   README picks up the real judge table on its own.
-6. Set F15 and F16 to `"passes": true` in `feature_list.json` once their steps pass.
+The record lane uses Ollama on the runner and needs no key. No workflow reads a provider key today.
+To try a hosted OpenAI-compatible judge on your own machine, set `LLM_BASE_URL` to the provider's `/v1` address and the key in `LLM_API_KEY` in your shell, then run a suite with a real target. Never commit a key. If a later run adds a provider lane to `record.yml`, add the key as a repository secret at https://github.com/shreyas-tech7/calibra-eval/settings/secrets/actions.
 
-## 7. Make the repo public
+## 11. Optional: list the Action on the GitHub Marketplace
 
-Done 2026-11-26: the repo is public. `docs/build/BUILD_PROMPT.md`, the full prompt that drove
-the build, stays in the repo.
+`action.yml` makes the repo usable as a GitHub Action. Listing it needs you to accept the Marketplace terms: on the release form from step 5, tick "Publish this Action to the GitHub Marketplace" and follow the steps.
 
-## 8. Fill in the About box and upload the social preview
+## 12. Optional: a second record run
 
-The values and `gh api` commands are in `docs/GITHUB_ABOUT.md`. Upload `docs/social-preview.png`
-under Settings, General, Social preview.
+To record again (a new model, a bigger sample, a pinned dataset revision, or a harder answer set so self-preference can be measured, see blocker B1 in `docs/build/v2/BLOCKERS.md`), edit `examples/real/record_request.json`:
 
-## 9. Pages
+- Set a new `run_id`, for example `v2-2`. The workflow refuses a `run_id` that already has results.
+- Set `hf_revision` to `f7d2896d2cc5d80f8b55c2bbc722613555233c25`, the commit run `v2-1` used, unless you want newer votes.
 
-The results page `docs/index.html` opens from disk. To serve it, turn on Pages under Settings,
-Pages, with source "Deploy from a branch", branch `main`, folder `/docs`.
-
-## 10. Pin the repo
-
-Pin it on your profile or list it in your profile README.
-
-## 11. Publish to PyPI (optional)
-
-The name `calibra-eval` was free on PyPI on 2026-11-20. Use trusted publishing: add a publisher
-for `shreyas-tech7/calibra-eval` on PyPI, then add a release workflow. Check the name again first.
-
-## 12. Human checks still open
-
-The README lists these as "not done yet". Update it after you do them.
-
-- Read the diff.
-- Check the hand-computed values in `tests/reference/HAND_CALCULATIONS.md`.
-- Look at the first real judge run.
+Commit the change on a branch. The push starts `record.yml`. See `docs/RUNBOOK.md` for the full steps.

@@ -8,6 +8,12 @@ from pathlib import Path
 from typing import Any
 
 
+def shown_path(path: str) -> str:
+    """Repo-relative paths as they are. A results folder outside the repo (a temp folder in the
+    pull request comment) shows only the file name, since the full path means nothing to a reader."""
+    return Path(path).name if Path(path).is_absolute() else path
+
+
 def load_results(folder: str | Path) -> list[dict[str, Any]]:
     files = sorted(Path(folder).glob("*.json"))
     out = []
@@ -90,7 +96,8 @@ def results_markdown(results: list[dict[str, Any]]) -> str:
         if res["kind"] == "eval":
             head, rows = eval_rows(res)
             parts.append(f"**{res['suite']}**: {res['n_cases']} cases, {res['samples']} samples "
-                         f"each, {label(res)}. Source: `{res['_file']}`.\n\n" + md_table(head, rows))
+                         f"each, {label(res)}. Source: `{shown_path(res['_file'])}`.\n\n"
+                         + md_table(head, rows))
             if res.get("paired"):
                 p = res["paired"]
                 parts.append(
@@ -102,7 +109,7 @@ def results_markdown(results: list[dict[str, Any]]) -> str:
             head, rows = judge_rows(res)
             j = res["judge"]
             parts.append(f"**{res['suite']}**: judge `{j['model']}` ({j['kind']}), {label(res)}. "
-                         f"Source: `{res['_file']}`.\n\n" + md_table(head, rows))
+                         f"Source: `{shown_path(res['_file'])}`.\n\n" + md_table(head, rows))
     return "\n\n".join(parts)
 
 

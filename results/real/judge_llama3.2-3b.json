@@ -2468,6 +2468,10 @@
         0.763889,
         0.930556
       ],
+      "ci95_cluster_bootstrap": [
+        0.777778,
+        0.916667
+      ],
       "ci95_normal": [
         0.763537,
         0.930907
@@ -2520,9 +2524,21 @@
   },
   "suite": "judge_llama3.2-3b",
   "verbosity_pairs": {
+    "order_consistent": {
+      "ci95_cluster_bootstrap": [
+        0.0,
+        0.0
+      ],
+      "n": 1,
+      "value": 0.0
+    },
     "pad_chars": 307,
     "prefers_longer": {
       "ci95_bootstrap": [
+        0.479167,
+        0.5
+      ],
+      "ci95_cluster_bootstrap": [
         0.479167,
         0.5
       ],

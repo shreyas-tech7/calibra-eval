@@ -8,6 +8,7 @@
 
 import json
 import os
+import re
 import shutil
 import sys
 import urllib.request
@@ -25,15 +26,21 @@ def slug(model: str) -> str:
     return model.replace(":", "-").replace("/", "-")
 
 
-def plan(request_path: str) -> dict:
+def plan(request_path: str, results_root: Path = ROOT) -> dict:
     req = json.loads(Path(request_path).read_text(encoding="utf-8"))
+    run_id = str(req["run_id"])
+    if not re.fullmatch(r"[\w.-]+", run_id):
+        raise SystemExit(f"run_id {run_id!r} may hold only letters, digits, '.', '_' and '-'")
+    if (results_root / "results/record" / run_id / "status.json").exists():
+        # Editing the request with an old run_id would record again and overwrite committed results.
+        raise SystemExit(f"run {run_id} is already recorded; set a new run_id to start a new run")
     shards = int(req.get("shards", 1))
     for m in req["judges"]:
         if not (ROOT / f"examples/real/judge_{slug(m)}.toml").exists():
             raise SystemExit(f"no suite examples/real/judge_{slug(m)}.toml for judge {m}")
     matrix = {"include": [{"model": m, "slug": slug(m), "shard": i, "shards": shards}
                           for m in req["judges"] for i in range(shards)]}
-    out = {"run_id": str(req["run_id"]), "matrix": json.dumps(matrix),
+    out = {"run_id": run_id, "matrix": json.dumps(matrix),
            "answer_models": " ".join(req["answer_models"]),
            "hf_revision": str(req.get("hf_revision", "main")),
            "sample_size": str(req.get("sample_size", 300))}

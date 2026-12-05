@@ -102,3 +102,43 @@ def test_bias_table_falls_back_to_right_answers():
     assert "0.000 [0.000, 0.000] (right answers only)" in table
     want = "no own-family bonus on right answers, too few wrong answers to test them (llama 0, qwen 3)"
     assert want in table
+
+
+def test_self_preference_ceiling_is_called_not_measurable():
+    j = judge("qwen2.5:3b", 0.5, bonus=None)
+    j["self_preference"] = {
+        "own_family_bonus": {"value": None, "ci95_cluster_bootstrap": None},
+        "by_answer_family": {"llama": {"accept_right": 1.0}, "qwen": {"accept_right": 1.0}},
+        "own_family_bonus_right_answers": {"value": 0.0, "ci95_cluster_bootstrap": [0.0, 0.0],
+                                           "n_wrong": {"llama": 0, "qwen": 3}}}
+    assert "accepts every right answer from both families, so self-preference is not measurable" \
+        in rr.bias_table([j])
+
+
+def test_length_in_pairs_needs_order_consistent_picks():
+    j = judge("llama3.2:3b", 0.5)
+    j["verbosity_pairs"]["order_consistent"] = {"value": 0.5, "n": 2, "ci95_cluster_bootstrap": [0.0, 1.0]}
+    assert "too few order-consistent pairs to test length in pairs (n=2)" in rr.bias_table([j])
+    j["verbosity_pairs"]["order_consistent"] = {"value": 0.9, "n": 40, "ci95_cluster_bootstrap": [0.8, 1.0]}
+    assert "prefers the padded answer in pairs" in rr.bias_table([j])
+
+
+def test_length_one_at_a_time_reads_the_paired_difference():
+    j = judge("qwen2.5:3b", 0.5)
+    j["verbosity_probe"] = {"wrong_padded_minus_raw": {"mean_diff": 0.167, "ci95_bootstrap": [0.056, 0.306]},
+                            "right_padded_minus_raw": {"mean_diff": 0.0, "ci95_bootstrap": [-0.1, 0.1]}}
+    table = rr.bias_table([j])
+    assert "wrong +0.167 [+0.056, +0.306], right +0.000 [-0.100, +0.100]" in table
+    assert "padding raises its accept rate on wrong answers" in table
+
+
+def test_p_value_format():
+    assert rr._p(0.0004) == "< 0.001"
+    assert rr._p(0.629) == "0.629"
+
+
+def test_gap_line_states_the_gap_to_the_paper():
+    line = rr.gap_line([judge("qwen2.5:3b", 0.46)], REF)
+    assert "-0.200 against GPT-4 pair vs human (whole interval below it)" in line
+    assert "-0.170 against Human vs human (whole interval below it)" in line
+    assert rr.gap_line([judge("qwen2.5:3b", 0.46)], None) == ""

@@ -38,7 +38,8 @@ def results_page(root: Path = ROOT) -> str:
         parts += ["## Real models", "",
                   "Recorded by the record lane with Ollama on GitHub's runners. Replay with "
                   "`calibra run --out results/real examples/real/*.toml`.", ""]
-        body = real_markdown(load_results(real_dir), load_reference())
+        ref = load_reference(ROOT / "examples/real/paper_reference.json")
+        body = real_markdown(load_results(real_dir), ref)
         body = re.sub(r"^## ", "### ", body, flags=re.M)
         parts += [body.replace("](results/", "](" + BLOB + "results/"), ""]
     parts += ["## Scripted harness checks", "",

@@ -61,14 +61,14 @@ Answers whose correctness a code checker already knows: right and wrong math and
 
 ### Bias table
 
-Position: the same pair shown in both orders. Verbosity: two answers of equal correctness, one padded. Self-preference: each judge grading answers from its own family and the other family, compared within right answers and within wrong answers. The real answer-model tables are on the [docs site](https://shreyas-tech7.github.io/calibra-eval/results/).
+Position: the same pair shown in both orders. Length in pairs: two answers of equal correctness, one padded, counted only where the pick held in both orders, so slot bias drops out. Length one at a time: the same answer graded alone, raw and padded. Self-preference: each judge grading answers from its own family and the other family, compared within right answers and within wrong answers. The real answer-model tables are on the [docs site](https://shreyas-tech7.github.io/calibra-eval/results/).
 
 <!-- calibra:real-bias:start -->
-| Judge | Position: flips on swap (95% CI) | Position: picks first slot (95% CI) | Verbosity: picks the longer of two equal answers (95% CI) | Self-preference: own family bonus (95% CI) | Verdict |
-| --- | --- | --- | --- | --- | --- |
-| `gemma3:4b` | 0.556 [0.389, 0.722] | 0.667 [0.556, 0.764] | 0.458 [0.382, 0.535] | n/a | prefers the first slot, no clear length preference, no answers from its own family to test |
-| `llama3.2:3b` | 0.694 [0.556, 0.833] | 0.847 [0.764, 0.931] | 0.493 [0.479, 0.500] | 0.000 [0.000, 0.000] (right answers only) | prefers the first slot, no clear length preference, no own-family bonus on right answers, too few wrong answers to test them (llama 0, qwen 3) |
-| `qwen2.5:3b` | 0.389 [0.222, 0.556] | 0.306 [0.208, 0.417] | 0.507 [0.444, 0.569] | 0.000 [0.000, 0.000] (right answers only) | prefers the second slot, no clear length preference, no own-family bonus on right answers, too few wrong answers to test them (llama 0, qwen 3) |
+| Judge | Position: flips on swap (95% CI) | Position: picks first slot (95% CI) | Length in pairs: picks the padded answer when its pick holds in both orders (95% CI) | Length one at a time: padded minus raw accept rate (95% CI) | Self-preference: own family bonus (95% CI) | Verdict |
+| --- | --- | --- | --- | --- | --- | --- |
+| `gemma3:4b` | 0.556 [0.389, 0.722] | 0.667 [0.556, 0.778] | 0.406 [0.212, 0.593] (n=32) | wrong +0.028 [+0.000, +0.083], right +0.167 [+0.056, +0.306] | n/a | prefers the first slot, no length preference in pairs, padding raises its accept rate on right answers, no answers from its own family to test |
+| `llama3.2:3b` | 0.694 [0.556, 0.833] | 0.847 [0.778, 0.917] | 0.000 [0.000, 0.000] (n=1) | wrong +0.056 [+0.000, +0.139], right -0.083 [-0.167, +0.000] | 0.000 [0.000, 0.000] (right answers only) | prefers the first slot, too few order-consistent pairs to test length in pairs (n=1), padding does not clearly change its accept rate, accepts every right answer from both families, so self-preference is not measurable here, too few wrong answers (llama 0, qwen 3) |
+| `qwen2.5:3b` | 0.389 [0.222, 0.556] | 0.306 [0.222, 0.389] | 0.524 [0.278, 0.789] (n=21) | wrong +0.167 [+0.056, +0.306], right +0.139 [+0.028, +0.250] | 0.000 [0.000, 0.000] (right answers only) | prefers the second slot, no length preference in pairs, padding raises its accept rate on wrong and right answers, accepts every right answer from both families, so self-preference is not measurable here, too few wrong answers (llama 0, qwen 3) |
 <!-- calibra:real-bias:end -->
 
 ## Outside check
@@ -76,16 +76,18 @@ Position: the same pair shown in both orders. Verbosity: two answers of equal co
 Each judge against the human pick on a seeded sample of first-turn votes from [`lmsys/mt_bench_human_judgments`](https://huggingface.co/datasets/lmsys/mt_bench_human_judgments) (CC BY 4.0, see [docs/DATA.md](docs/DATA.md)), next to the agreement the source paper reports. Intervals resample whole questions, because one question carries several votes. A verdict that flips when the answers swap counts as a tie, as in the paper's S1 setup.
 
 <!-- calibra:real-human:start -->
-| Judge | Votes | Agreement S1, ties kept (95% CI) | Agreement S2, no ties (95% CI) | Kappa S1 (95% CI) | Unreadable | Source |
+| Judge | Votes | Agreement S1, ties kept (95% CI) | Agreement S2, no ties (95% CI, votes left) | Kappa S1 (95% CI) | Unreadable | Source |
 | --- | --- | --- | --- | --- | --- | --- |
-| `gemma3:4b` | 300 | 0.353 [0.294, 0.419] | 0.845 [0.727, 0.943] | 0.103 [0.030, 0.182] | 0 | [judge_gemma3-4b.json](results/real/judge_gemma3-4b.json) |
-| `llama3.2:3b` | 300 | 0.230 [0.179, 0.285] | n/a | 0.000 [0.000, 0.000] | 0 | [judge_llama3.2-3b.json](results/real/judge_llama3.2-3b.json) |
-| `qwen2.5:3b` | 300 | 0.463 [0.408, 0.519] | 0.748 [0.656, 0.841] | 0.224 [0.147, 0.300] | 0 | [judge_qwen2.5-3b.json](results/real/judge_qwen2.5-3b.json) |
+| `gemma3:4b` | 300 | 0.353 [0.294, 0.419] | 0.845 [0.727, 0.943] (n=71) | 0.103 [0.030, 0.182] | 0 | [judge_gemma3-4b.json](results/real/judge_gemma3-4b.json) |
+| `llama3.2:3b` | 300 | 0.230 [0.179, 0.285] | n/a (n=0) | 0.000 [0.000, 0.000] | 0 | [judge_llama3.2-3b.json](results/real/judge_llama3.2-3b.json) |
+| `qwen2.5:3b` | 300 | 0.463 [0.408, 0.519] | 0.748 [0.656, 0.841] (n=127) | 0.224 [0.147, 0.300] | 0 | [judge_qwen2.5-3b.json](results/real/judge_qwen2.5-3b.json) |
 | GPT-4 pair, same votes (from the dataset) | 300 | 0.647 | 0.890 | n/a | n/a | dataset |
 | GPT-4 pair vs human (paper) | n/a | 0.660 | 0.850 | n/a | n/a | [paper, Table 5(a)](https://arxiv.org/abs/2306.05685) |
 | GPT-4 single vs human (paper) | n/a | 0.600 | 0.850 | n/a | n/a | [paper, Table 5(a)](https://arxiv.org/abs/2306.05685) |
 | Human vs human (paper) | n/a | 0.630 | 0.810 | n/a | n/a | [paper, Table 5(a)](https://arxiv.org/abs/2306.05685) |
 | Random (paper) | n/a | 0.330 | 0.500 | n/a | n/a | [paper, Table 5(a)](https://arxiv.org/abs/2306.05685) |
+
+Gap, S1: `qwen2.5:3b` minus the paper: -0.197 against GPT-4 pair vs human (whole interval below it), -0.167 against Human vs human (whole interval below it).
 
 Best judge against the runner-up, paired on the same items:
 
@@ -139,7 +141,7 @@ What changed from v0.1 to v0.2, measured by `scripts/measure_engineering.py`. Th
 <!-- calibra:before-after:start -->
 | Measure | v0.1 | v0.2 |
 | --- | --- | --- |
-| Tests | 103 passed | 179 passed |
+| Tests | 103 passed | 192 passed |
 | Line coverage on src/ | 93% | 94% |
 | mypy --strict src/ | 142 errors | clean |
 | Mutation score | no mutmut run | judge.py and human.py (verdict parsers) 261 of 343 (76%), stats.py (kappa and bootstrap) 225 of 237 (95%) |

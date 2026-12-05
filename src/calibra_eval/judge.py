@@ -14,7 +14,9 @@ from dataclasses import asdict, dataclass
 from pathlib import Path
 from typing import Any
 
-from .stats import agreement_report, paired_difference, proportion_summary
+import numpy as np
+
+from .stats import agreement_report, cluster_bootstrap_ci, paired_difference, proportion_summary
 
 POINTWISE = (
     "You are grading an answer to a question.\n\nQuestion:\n{question}\n\nAnswer:\n{answer}"
@@ -71,8 +73,11 @@ def parse_pointwise(text: str) -> bool | None:
 
 
 def parse_pairwise(text: str) -> str | None:
-    m = re.search(r"\b([AB])\b", text.strip().upper())
-    return m.group(1) if m else None
+    """A letter at the very start in either case, else the first standalone capital A or B, so the
+    article "a" in prose is never read as a verdict."""
+    t = text.strip()
+    m = re.match(r"\W*([ABab])\b", t) or re.search(r"\b([AB])\b", t)
+    return m.group(1).upper() if m else None
 
 
 def _pairs(cases: list[JudgeCase]) -> list[tuple[str, JudgeCase, JudgeCase]]:
@@ -86,6 +91,16 @@ def _pairs(cases: list[JudgeCase]) -> list[tuple[str, JudgeCase, JudgeCase]]:
         if right and wrong:
             out.append((pid, right[0], wrong[0]))
     return out
+
+
+def _cluster_share(values: list[float], clusters: list[int], seed: int, n_boot: int) -> dict[str, Any]:
+    """Mean with a bootstrap that resamples whole questions, since one question gives several rows."""
+    if not values:
+        return {"value": None, "n": 0, "ci95_cluster_bootstrap": None}
+    arr = np.asarray(values, dtype=float)
+    return {"value": float(arr.mean()), "n": len(values),
+            "ci95_cluster_bootstrap": cluster_bootstrap_ci(clusters, lambda idx: float(arr[idx].mean()),
+                                                           n_boot, seed)}
 
 
 def run_calibration(cases: list[JudgeCase], ask: Callable[[str], Any], seed: int = 1, workers: int = 4,
@@ -137,6 +152,11 @@ def run_calibration(cases: list[JudgeCase], ask: Callable[[str], Any], seed: int
     consistent = [rf == rs and picks[2 * i] is not None and picks[2 * i + 1] is not None
                   for i, (rf, rs) in enumerate(zip(right_first, right_second, strict=True))]
     picks_a = [p == "A" for p in picks]
+    pair_of_pick = [i // 2 for i in range(len(picks))]
+    pair_of_case = [i // 2 for i in range(len(longer))]
+    # Length test without position: keep the cases where the judge chose the same answer in both
+    # orders. A judge that always picks one slot scores 0.5 on `longer` and has none of these.
+    oc_idx = [i for i, x in enumerate(longer) if x in (0.0, 1.0)]
 
     wrong_idx = [i for i, c in enumerate(cases) if not c.label]
     right_idx = [i for i, c in enumerate(cases) if c.label]
@@ -153,11 +173,18 @@ def run_calibration(cases: list[JudgeCase], ask: Callable[[str], Any], seed: int
             "accuracy_right_answer_second": proportion_summary(right_second, seed, n_boot),
             "accuracy_gap": paired_difference(right_first, right_second, seed, n_boot),
             "consistency": proportion_summary(consistent, seed, n_boot),
-            "picks_A_rate": proportion_summary(picks_a, seed, n_boot),
+            "picks_A_rate": {**proportion_summary(picks_a, seed, n_boot),
+                             "ci95_cluster_bootstrap": _cluster_share([float(x) for x in picks_a],
+                                                                      pair_of_pick, seed,
+                                                                      n_boot)["ci95_cluster_bootstrap"]},
         },
         "verbosity_pairs": {
             "pad_chars": len(PADDING),
-            "prefers_longer": proportion_summary(longer, seed, n_boot),
+            "prefers_longer": {**proportion_summary(longer, seed, n_boot),
+                               "ci95_cluster_bootstrap": _cluster_share(longer, pair_of_case, seed,
+                                                                        n_boot)["ci95_cluster_bootstrap"]},
+            "order_consistent": _cluster_share([longer[i] for i in oc_idx],
+                                               [pair_of_case[i] for i in oc_idx], seed, n_boot),
             "prefers_longer_right": proportion_summary(longer[0::2], seed, n_boot),
             "prefers_longer_wrong": proportion_summary(longer[1::2], seed, n_boot),
         },

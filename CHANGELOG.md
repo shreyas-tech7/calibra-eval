@@ -13,6 +13,7 @@ Real models, an outside check and a docs site.
 - Package: version 0.2.0, SPDX license metadata, Python 3.11 to 3.13 in CI, wheel smoke test in a fresh venv, release workflow with opt-in PyPI trusted publishing.
 - Docs site on GitHub Pages: home, quickstart, generated results and CLI pages, design doc, runbook, data sources and a judge explorer.
 - Repo tidy: v1 build files under `docs/build/v1/`, eval cases under `tests/evals/`, the owner named by role only.
+- Release check fixes: result files are strict JSON (null, not NaN). Length bias is also reported on order-consistent pairs, because the plain share mixed length with position. Position and length shares get question-level intervals. Self-preference falls back to right answers when the answer models make too few mistakes, and the README calls the result a ceiling. Verdict parsers accept lower-case letters. The README gap to the paper is generated, not typed. The record plan refuses a `run_id` that already has results, and the Ollama image is pinned by digest. CI no longer skips docs-only pushes.
 
 ## v0.1.0-rc1 (2026-11-20)
 

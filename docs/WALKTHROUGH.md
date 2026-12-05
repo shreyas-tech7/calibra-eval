@@ -113,11 +113,12 @@ saved answers back to the repo, so anyone can replay the real results with no ke
 - `check_links.py` checks links in Markdown and HTML files.
 - `make_social_preview.py` draws `docs/social-preview.png`.
 - `make_demo.sh` writes `docs/DEMO.md` and records `docs/demo.gif` with asciinema and agg.
-- `record_ci.py` plans the record run's job matrix and collects the shards into the repo.
-- `ollama_up.sh` starts Ollama in Docker on the runner and pulls the models.
+- `record_ci.py` plans the record run's job matrix and collects the shards into the repo. It refuses a `run_id` that already has results.
+- `ollama_up.sh` starts Ollama in Docker on the runner, from an image pinned by digest, and pulls the models.
 - `prepare_mt_bench.py` downloads the human votes at a pinned revision and draws the sample.
 - `replay_real.sh` replays the real suites and checks the bytes match `results/real/`.
 - `build_site_pages.py` writes the docs site's results, CLI and explorer data pages.
+- `check_explorer.js` runs the judge explorer's script against the built data with a small DOM stand-in, so the docs workflow catches a broken explorer.
 - `measure_engineering.py` measures tests, coverage, types and mutation score for the README.
 - `mutmut_report.py` turns a mutmut cache into `docs/build/v2/mutmut.md`.
 

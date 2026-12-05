@@ -2507,6 +2507,10 @@
         0.555556,
         0.763889
       ],
+      "ci95_cluster_bootstrap": [
+        0.555556,
+        0.777778
+      ],
       "ci95_normal": [
         0.557016,
         0.776318
@@ -2543,10 +2547,22 @@
   },
   "suite": "judge_gemma3-4b",
   "verbosity_pairs": {
+    "order_consistent": {
+      "ci95_cluster_bootstrap": [
+        0.212121,
+        0.592622
+      ],
+      "n": 32,
+      "value": 0.40625
+    },
     "pad_chars": 307,
     "prefers_longer": {
       "ci95_bootstrap": [
         0.381771,
+        0.534722
+      ],
+      "ci95_cluster_bootstrap": [
+        0.375,
         0.534722
       ],
       "ci95_normal": [

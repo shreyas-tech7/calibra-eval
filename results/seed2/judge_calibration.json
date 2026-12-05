@@ -262,6 +262,10 @@
         0.555556,
         0.777778
       ],
+      "ci95_cluster_bootstrap": [
+        0.555556,
+        0.763889
+      ],
       "ci95_normal": [
         0.557016,
         0.776318
@@ -277,9 +281,18 @@
   "seed": 2,
   "suite": "judge_calibration",
   "verbosity_pairs": {
+    "order_consistent": {
+      "ci95_cluster_bootstrap": null,
+      "n": 0,
+      "value": null
+    },
     "pad_chars": 307,
     "prefers_longer": {
       "ci95_bootstrap": [
+        0.5,
+        0.5
+      ],
+      "ci95_cluster_bootstrap": [
         0.5,
         0.5
       ],

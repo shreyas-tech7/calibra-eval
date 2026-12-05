@@ -2489,6 +2489,10 @@
         0.208333,
         0.416667
       ],
+      "ci95_cluster_bootstrap": [
+        0.222222,
+        0.388889
+      ],
       "ci95_normal": [
         0.198408,
         0.412703
@@ -2541,11 +2545,23 @@
   },
   "suite": "judge_qwen2.5-3b",
   "verbosity_pairs": {
+    "order_consistent": {
+      "ci95_cluster_bootstrap": [
+        0.277652,
+        0.789474
+      ],
+      "n": 21,
+      "value": 0.52381
+    },
     "pad_chars": 307,
     "prefers_longer": {
       "ci95_bootstrap": [
         0.444444,
         0.569444
+      ],
+      "ci95_cluster_bootstrap": [
+        0.4375,
+        0.576389
       ],
       "ci95_normal": [
         0.444155,

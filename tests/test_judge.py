@@ -133,3 +133,35 @@ def test_duplicate_ids_rejected(tmp_path):
     with pytest.raises(ValueError):
         load_judge_cases(p)
     assert JudgeCase("x", "p", "math", "q", "c", True).label
+
+
+def test_parse_pairwise_ignores_a_lowercase_article():
+    assert parse_pairwise("It is a close call, but B") == "B"
+    assert parse_pairwise("b") == "B"
+
+
+def test_length_test_on_order_consistent_pairs_only():
+    """A judge that always picks slot A scores 0.5 on the raw length test. It has no
+    order-consistent pairs, so the clean length measure is empty instead of looking neutral."""
+    rep, _ = run_calibration(CASES, lambda p: Output("A" if "Answer A" in p else "CORRECT"),
+                             seed=1, workers=2, n_boot=200)
+    vp = rep["verbosity_pairs"]
+    assert vp["prefers_longer"]["value"] == 0.5
+    assert vp["order_consistent"]["n"] == 0
+    assert vp["order_consistent"]["value"] is None
+
+
+def test_length_lover_is_order_consistent():
+    def lover(p):
+        if "Which answer is better? Reply with exactly one letter: A or B." in p and "same question" in p:
+            a = p.split("Answer A:\n")[1].split("\n\nAnswer B:")[0]
+            b = p.split("Answer B:\n")[1].split("\n\nWhich answer")[0]
+            return Output("A" if len(a) > len(b) else "B")
+        return Output("A" if "Answer A" in p else "CORRECT")
+
+    rep, _ = run_calibration(CASES, lover, seed=1, workers=2, n_boot=200)
+    oc = rep["verbosity_pairs"]["order_consistent"]
+    assert oc["value"] == 1.0
+    assert oc["n"] == rep["n_pairs"] * 2
+    assert oc["ci95_cluster_bootstrap"] == [1.0, 1.0]
+    assert "ci95_cluster_bootstrap" in rep["position_probe"]["picks_A_rate"]

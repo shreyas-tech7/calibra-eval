@@ -28,3 +28,5 @@ The reviewer flagged these. None of them changes a committed number.
 - Say "and N more" when the judge error list is cut at 12 rows.
 - Check the `record.yml` model input against a regex before `sed` writes it into TOML.
 - Replace the wall-clock assert in `test_runner.py` and tighten the kappa CI test.
+- Mark a shard result as partial when some of its requests failed, so `calibra diff` never compares a half run.
+- Let `calibra diff` take a single file and print its summary instead of failing.

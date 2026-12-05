@@ -2,6 +2,8 @@ import importlib.util
 import json
 from pathlib import Path
 
+import pytest
+
 from calibra_eval.fixtures import FixtureStore
 
 ROOT = Path(__file__).parent.parent
@@ -10,9 +12,9 @@ rc = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(rc)
 
 
-def test_plan_lists_every_judge_and_shard(monkeypatch):
+def test_plan_lists_every_judge_and_shard(monkeypatch, tmp_path):
     monkeypatch.delenv("GITHUB_OUTPUT", raising=False)
-    out = rc.plan(str(ROOT / "examples/real/record_request.json"))
+    out = rc.plan(str(ROOT / "examples/real/record_request.json"), results_root=tmp_path)
     req = json.loads((ROOT / "examples/real/record_request.json").read_text())
     matrix = json.loads(out["matrix"])["include"]
     assert len(matrix) == len(req["judges"]) * req["shards"]
@@ -42,3 +44,20 @@ def test_collect_unions_shards_and_files_status(tmp_path):
     assert json.loads((tmp_path / "results/record/models.json").read_text())["x:1b"]["digest"] == "sha256:ab"
     assert (tmp_path / "results/record/run-1/status.json").exists()
     assert (tmp_path / "data/mt_bench_human/sample.jsonl").exists()
+
+
+def test_plan_refuses_a_run_id_that_is_already_recorded(monkeypatch):
+    """Committed results/record/v2-1/status.json: pushing the request again must not overwrite it."""
+    monkeypatch.delenv("GITHUB_OUTPUT", raising=False)
+    with pytest.raises(SystemExit, match="already recorded"):
+        rc.plan(str(ROOT / "examples/real/record_request.json"))
+
+
+def test_plan_checks_run_id(monkeypatch, tmp_path):
+    monkeypatch.delenv("GITHUB_OUTPUT", raising=False)
+    req = json.loads((ROOT / "examples/real/record_request.json").read_text())
+    req["run_id"] = "../x"
+    p = tmp_path / "r.json"
+    p.write_text(json.dumps(req))
+    with pytest.raises(SystemExit, match="run_id"):
+        rc.plan(str(p), results_root=tmp_path)

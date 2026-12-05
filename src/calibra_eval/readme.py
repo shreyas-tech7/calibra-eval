@@ -7,6 +7,7 @@ from typing import Any
 from .realreport import (
     answers_markdown,
     bias_table,
+    gap_line,
     headline,
     human_table,
     judge_table,
@@ -32,10 +33,12 @@ def before_after(path: Path) -> str:
     return md_table(["Measure", "v0.1", "v0.2"], [[r["measure"], r["v0.1"], r["v0.2"]] for r in rows])
 
 
-def real_blocks(real: list[dict[str, Any]]) -> dict[str, str]:
-    ref = load_reference()
+def real_blocks(real: list[dict[str, Any]], ref_path: str | Path | None = None) -> dict[str, str]:
+    ref = load_reference(ref_path)
     judges = judges_of(real)
     human = human_table(judges, ref)
+    gap = gap_line(judges, ref)
+    human += "\n\n" + gap if gap else ""
     pair = judge_vs_judge(judges)
     return {
         "real-headline": headline(real, ref),
@@ -47,10 +50,10 @@ def real_blocks(real: list[dict[str, Any]]) -> dict[str, str]:
 
 
 def blocks(results: list[dict[str, Any]], seed2: list[dict[str, Any]],
-           real: list[dict[str, Any]] | None = None) -> dict[str, str]:
+           real: list[dict[str, Any]] | None = None, ref_path: str | Path | None = None) -> dict[str, str]:
     judge = [r for r in results if r["kind"] == "judge"]
     return {
-        **real_blocks(real or []),
+        **real_blocks(real or [], ref_path),
         "results": results_markdown(results),
         "cost": cost_markdown(results),
         "judge-errors": errors_markdown(judge[0]) if judge else "No judge results yet.",
@@ -59,9 +62,10 @@ def blocks(results: list[dict[str, Any]], seed2: list[dict[str, Any]],
 
 
 def render(readme_text: str, results: list[dict[str, Any]], seed2: list[dict[str, Any]] | None = None,
-           real: list[dict[str, Any]] | None = None, extra: dict[str, str] | None = None) -> str:
+           real: list[dict[str, Any]] | None = None, extra: dict[str, str] | None = None,
+           ref_path: str | Path | None = None) -> str:
     out = readme_text
-    for name, body in {**blocks(results, seed2 or [], real), **(extra or {})}.items():
+    for name, body in {**blocks(results, seed2 or [], real, ref_path), **(extra or {})}.items():
         start, end = _marker(name), _marker(name, True)
         if name in OPTIONAL and start not in out and end not in out:
             continue
@@ -82,8 +86,11 @@ def update(readme_path: str | Path = "README.md", results_dir: str | Path = "res
     seed2 = load_results(seed2_dir) if seed2_dir.is_dir() else []
     real_dir = Path(results_dir) / "real"
     real = load_results(real_dir) if real_dir.is_dir() else []
-    ba = before_after(path.resolve().parent / "docs/build/v2/before_after.json")
-    new = render(old, load_results(results_dir), seed2, real, {"before-after": ba})
+    root = path.resolve().parent
+    ba = before_after(root / "docs/build/v2/before_after.json")
+    # The paper numbers live next to the README, so an installed wheel finds them too.
+    new = render(old, load_results(results_dir), seed2, real, {"before-after": ba},
+                 root / "examples/real/paper_reference.json")
     if not check and new != old:
         path.write_text(new, encoding="utf-8")
     return new == old

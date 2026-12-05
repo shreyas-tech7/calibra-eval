@@ -39,10 +39,13 @@ def load_votes(path: str | Path) -> list[dict[str, Any]]:
 
 
 def parse_tri(text: str) -> str | None:
-    """'[[A]]' first, as in the MT-Bench prompt, then the first standalone A, B or C."""
-    up = text.strip().upper()
-    m = re.search(r"\[\[([ABC])\]\]", up) or re.search(r"\b([ABC])\b", up)
-    return m.group(1) if m else None
+    """'[[A]]' first, as in the MT-Bench prompt, then a letter at the very start in either case, then
+    the first standalone capital A, B or C. Capitals only past the start, so the article "a" in prose
+    is never read as a verdict."""
+    t = text.strip()
+    m = (re.search(r"\[\[([ABC])\]\]", t, re.IGNORECASE) or re.match(r"\W*([ABCabc])\b", t)
+         or re.search(r"\b([ABC])\b", t))
+    return m.group(1).upper() if m else None
 
 
 def combine(first: str | None, swapped: str | None) -> str | None:

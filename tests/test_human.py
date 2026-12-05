@@ -23,6 +23,11 @@ def test_parse_tri():
     assert parse_tri("") is None
 
 
+def test_parse_tri_ignores_a_lowercase_article():
+    assert parse_tri("Both are a tie, so C") == "C"
+    assert parse_tri("a") == "A"  # a bare letter at the start is still the verdict
+
+
 def test_combine_is_conservative():
     assert combine("A", "B") == "model_a"  # A first, then A again after the swap
     assert combine("B", "A") == "model_b"
