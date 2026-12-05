@@ -8,9 +8,11 @@ Agreement is reported with ties (their setup S1) and without ties (their setup S
 
 import json
 import re
+from collections.abc import Callable
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import asdict
 from pathlib import Path
+from typing import Any
 
 import numpy as np
 
@@ -28,7 +30,7 @@ PAIRWISE_HUMAN = (
 LABELS = ("model_a", "model_b", "tie")
 
 
-def load_votes(path) -> list[dict]:
+def load_votes(path: str | Path) -> list[dict[str, Any]]:
     rows = [json.loads(line) for line in Path(path).read_text(encoding="utf-8").splitlines() if line.strip()]
     for r in rows:
         if r["winner"] not in LABELS:
@@ -65,8 +67,8 @@ def agreement(judge: list[str | None], human: list[str], with_ties: bool) -> tup
     return float(np.mean([j == h for j, h in keep])), len(keep)
 
 
-def run_human_pairs(votes: list[dict], ask, seed: int = 1, workers: int = 4,
-                    n_boot: int = 2000) -> tuple[dict, list[dict]]:
+def run_human_pairs(votes: list[dict[str, Any]], ask: Callable[[str], Any], seed: int = 1, workers: int = 4,
+                    n_boot: int = 2000) -> tuple[dict[str, Any], list[dict[str, Any]]]:
     """`ask(prompt) -> Output`. Returns the report and the call records."""
     prompts = []
     for v in votes:
@@ -83,17 +85,17 @@ def run_human_pairs(votes: list[dict], ask, seed: int = 1, workers: int = 4,
     j_codes = np.array([code[j] if j else 3 for j in judge])
     h_codes = np.array([code[h] for h in human])
 
-    def s1(idx):
+    def s1(idx: Any) -> float:
         return float(np.mean(j_codes[idx] == h_codes[idx]))
 
-    def s2(idx):
+    def s2(idx: Any) -> float:
         keep = idx[(h_codes[idx] != 2) & (j_codes[idx] != 2)]
         return float(np.mean(j_codes[keep] == h_codes[keep])) if keep.size else float("nan")
 
-    def kappa(idx):
+    def kappa(idx: Any) -> float:
         return cohen_kappa(j_codes[idx], h_codes[idx])
 
-    def summary(stat, value, n):
+    def summary(stat: Callable[[Any], float], value: float, n: int) -> dict[str, Any]:
         return {"value": value, "n": n,
                 "ci95_cluster_bootstrap": cluster_bootstrap_ci(clusters, stat, n_boot, seed)}
 

@@ -5,13 +5,15 @@ then take the standard error over questions.
 """
 
 import math
+from collections.abc import Callable
+from typing import Any
 
 import numpy as np
 
 Z95 = 1.959963984540054
 
 
-def mean_se(values) -> tuple[float, float | None]:
+def mean_se(values: Any) -> tuple[float, float | None]:
     """Mean and standard error with the sample standard deviation (ddof=1).
     The standard error is None when there are fewer than 2 values."""
     x = np.asarray(values, dtype=float)
@@ -28,7 +30,8 @@ def normal_ci(mean: float, se: float | None) -> list[float] | None:
     return [mean - Z95 * se, mean + Z95 * se]
 
 
-def bootstrap_ci(data, statistic, n_boot: int = 2000, seed: int = 1, alpha: float = 0.05):
+def bootstrap_ci(data: Any, statistic: Callable[[Any], Any], n_boot: int = 2000, seed: int = 1,
+                 alpha: float = 0.05) -> list[float] | None:
     """Percentile bootstrap. `data` is a sequence of rows. Rows are resampled with replacement."""
     rows = np.asarray(data)
     n = len(rows)
@@ -51,7 +54,7 @@ def pass_at_k(n: int, c: int, k: int) -> float:
     return 1.0 - math.comb(n - c, k) / math.comb(n, k)
 
 
-def pass_at_k_summary(counts, k: int, seed: int = 1, n_boot: int = 2000) -> dict:
+def pass_at_k_summary(counts: Any, k: int, seed: int = 1, n_boot: int = 2000) -> dict[str, Any]:
     """counts: list of (n, c) per question. Returns the mean pass@k over questions with intervals."""
     per_q = np.array([pass_at_k(n, c, k) for n, c in counts])
     mean, se = mean_se(per_q)
@@ -65,7 +68,7 @@ def pass_at_k_summary(counts, k: int, seed: int = 1, n_boot: int = 2000) -> dict
     }
 
 
-def paired_difference(a, b, seed: int = 1, n_boot: int = 2000) -> dict:
+def paired_difference(a: Any, b: Any, seed: int = 1, n_boot: int = 2000) -> dict[str, Any]:
     """Mean of a - b over the same questions. The paired SE uses the per-question differences.
     The unpaired SE ignores the pairing, for comparison."""
     a = np.asarray(a, dtype=float)
@@ -76,7 +79,7 @@ def paired_difference(a, b, seed: int = 1, n_boot: int = 2000) -> dict:
     mean, se_paired = mean_se(d)
     _, se_a = mean_se(a)
     _, se_b = mean_se(b)
-    se_unpaired = None if se_a is None else math.sqrt(se_a**2 + se_b**2)
+    se_unpaired = None if se_a is None or se_b is None else math.sqrt(se_a**2 + se_b**2)
     corr = None
     if a.std() > 0 and b.std() > 0:
         corr = float(np.corrcoef(a, b)[0, 1])
@@ -92,12 +95,12 @@ def paired_difference(a, b, seed: int = 1, n_boot: int = 2000) -> dict:
     }
 
 
-def percent_agreement(x, y) -> float:
+def percent_agreement(x: Any, y: Any) -> float:
     x, y = np.asarray(x), np.asarray(y)
     return float(np.mean(x == y))
 
 
-def cohen_kappa(x, y) -> float:
+def cohen_kappa(x: Any, y: Any) -> float:
     """Cohen's kappa: (po - pe) / (1 - pe). When pe is 1, both raters used one label only:
     kappa is 1 if they agree everywhere, else 0."""
     x, y = np.asarray(x), np.asarray(y)
@@ -109,7 +112,7 @@ def cohen_kappa(x, y) -> float:
     return (po - pe) / (1.0 - pe)
 
 
-def agreement_report(judge, truth, seed: int = 1, n_boot: int = 2000) -> dict:
+def agreement_report(judge: Any, truth: Any, seed: int = 1, n_boot: int = 2000) -> dict[str, Any]:
     """Agreement and kappa between judge verdicts and ground truth, each with a bootstrap CI."""
     j = np.asarray(judge, dtype=int)
     t = np.asarray(truth, dtype=int)
@@ -135,7 +138,7 @@ def agreement_report(judge, truth, seed: int = 1, n_boot: int = 2000) -> dict:
     }
 
 
-def proportion_summary(values, seed: int = 1, n_boot: int = 2000) -> dict:
+def proportion_summary(values: Any, seed: int = 1, n_boot: int = 2000) -> dict[str, Any]:
     mean, se = mean_se(values)
     return {
         "value": mean,
@@ -146,7 +149,7 @@ def proportion_summary(values, seed: int = 1, n_boot: int = 2000) -> dict:
     }
 
 
-def _percentile(stats, alpha: float):
+def _percentile(stats: Any, alpha: float) -> list[float] | None:
     s = np.asarray(stats, dtype=float)
     s = s[~np.isnan(s)]
     if s.size == 0:
@@ -155,7 +158,8 @@ def _percentile(stats, alpha: float):
     return [float(lo), float(hi)]
 
 
-def cluster_bootstrap_ci(clusters, statistic, n_boot: int = 2000, seed: int = 1, alpha: float = 0.05):
+def cluster_bootstrap_ci(clusters: Any, statistic: Callable[[Any], float], n_boot: int = 2000,
+                         seed: int = 1, alpha: float = 0.05) -> list[float] | None:
     """Resample whole clusters (for example every vote or sample of one question) with replacement.
     `statistic(idx)` gets an index array of rows. Resamples that give NaN are dropped."""
     labels = np.asarray(clusters)
@@ -170,7 +174,8 @@ def cluster_bootstrap_ci(clusters, statistic, n_boot: int = 2000, seed: int = 1,
     return _percentile(stats, alpha)
 
 
-def stratified_bootstrap_ci(strata, statistic, n_boot: int = 2000, seed: int = 1, alpha: float = 0.05):
+def stratified_bootstrap_ci(strata: Any, statistic: Callable[[Any], float], n_boot: int = 2000,
+                            seed: int = 1, alpha: float = 0.05) -> list[float] | None:
     """Resample rows within each stratum (for example task type), so every resample keeps the
     stratum sizes. `statistic(idx)` gets an index array of rows."""
     labels = np.asarray(strata)
@@ -184,7 +189,7 @@ def stratified_bootstrap_ci(strata, statistic, n_boot: int = 2000, seed: int = 1
     return _percentile(stats, alpha)
 
 
-def mcnemar_exact(a, b) -> dict:
+def mcnemar_exact(a: Any, b: Any) -> dict[str, Any]:
     """Exact McNemar test for two systems scored right or wrong on the same items.
     Only the discordant items count: b01 = a right and b wrong, b10 = a wrong and b right."""
     a = np.asarray(a, dtype=bool)

@@ -6,8 +6,11 @@ answers, compare how often it accepts its own family's answers with the other fa
 is the mean of those two gaps, so a family that simply writes more right answers does not count.
 """
 
+from collections.abc import Callable
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import asdict
+from pathlib import Path
+from typing import Any
 
 import numpy as np
 
@@ -20,7 +23,7 @@ def family(model: str) -> str:
     return model.split(":")[0].split("/")[-1].rstrip("0123456789.-_") or model
 
 
-def collect_answers(source_paths) -> list[dict]:
+def collect_answers(source_paths: list[str | Path]) -> list[dict[str, Any]]:
     """Replay each answer suite from its fixtures and keep every graded answer."""
     from .cases import load_cases
     from .fixtures import FixtureStore
@@ -45,7 +48,7 @@ def collect_answers(source_paths) -> list[dict]:
     return answers
 
 
-def own_bonus(accept, passed, own, idx) -> float:
+def own_bonus(accept: Any, passed: Any, own: Any, idx: Any) -> float:
     """Mean over right and wrong answers of accept(own) minus accept(other). NaN if a cell is empty."""
     gaps = []
     for want in (True, False):
@@ -57,8 +60,9 @@ def own_bonus(accept, passed, own, idx) -> float:
     return float(np.mean(gaps))
 
 
-def run_self_preference(answers: list[dict], judge_model: str, ask, seed: int = 1, workers: int = 4,
-                        n_boot: int = 2000) -> tuple[dict, list[dict]]:
+def run_self_preference(answers: list[dict[str, Any]], judge_model: str, ask: Callable[[str], Any],
+                        seed: int = 1, workers: int = 4,
+                        n_boot: int = 2000) -> tuple[dict[str, Any], list[dict[str, Any]]]:
     prompts = [POINTWISE.format(question=a["question"], answer=a["answer"]) for a in answers]
     with ThreadPoolExecutor(max_workers=max(1, workers)) as pool:
         outs = list(pool.map(ask, prompts))

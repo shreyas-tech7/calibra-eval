@@ -5,6 +5,7 @@ import tomllib
 from collections import defaultdict
 from dataclasses import asdict
 from pathlib import Path
+from typing import Any
 
 from .cases import load_cases
 from .cost import load_prices, summarize_calls
@@ -17,13 +18,13 @@ from .stats import paired_difference, pass_at_k_summary, proportion_summary
 from .targets import make_target
 
 
-def load_suite(path) -> tuple[dict, Path]:
+def load_suite(path: str | Path) -> tuple[dict[str, Any], Path]:
     path = Path(path)
     with open(path, "rb") as f:
         return tomllib.load(f), path.parent
 
 
-def _round(obj, places: int = 6):
+def _round(obj: Any, places: int = 6) -> Any:
     """Round floats so the JSON stays short and stable."""
     if isinstance(obj, float):
         return round(obj, places)
@@ -38,26 +39,28 @@ def _model_kind(model: str) -> str:
     return "fake" if model.startswith("fake:") else "real"
 
 
-def _model_info(cfg: dict, base: Path, model: str) -> dict | None:
+def _model_info(cfg: dict[str, Any], base: Path, model: str) -> dict[str, Any] | None:
     """Digest and server version of a real model, from the file the record lane writes."""
     if not cfg.get("models"):
         return None
     path = base / cfg["models"]
     if not path.exists():
         return None
-    return json.loads(path.read_text(encoding="utf-8")).get(model)
+    info: dict[str, Any] | None = json.loads(path.read_text(encoding="utf-8")).get(model)
+    return info
 
 
-def run_eval_suite(cfg: dict, base: Path, mode: str, seed: int, workers: int,
-                   prices: dict) -> dict:
+def run_eval_suite(cfg: dict[str, Any], base: Path, mode: str, seed: int, workers: int,
+                   prices: dict[str, Any]) -> dict[str, Any]:
     cases = load_cases(base / cfg["cases"])
     samples = int(cfg.get("samples", 1))
     ks = [k for k in cfg.get("k", [1]) if k <= samples]
     n_boot = int(cfg.get("n_boot", 2000))
     store = FixtureStore(base / cfg.get("fixtures", "fixtures.jsonl"))
     cache = DiskCache(base / ".calibra_cache") if cfg.get("cache", True) else None
-    targets_out, per_question = [], {}
-    case_rows = defaultdict(dict)
+    targets_out: list[dict[str, Any]] = []
+    per_question: dict[str, list[float]] = {}
+    case_rows: dict[str, dict[str, str]] = defaultdict(dict)
     for spec in cfg["targets"]:
         target = make_target(spec, base, store, mode, seed, cfg.get("recorded_on", ""))
         try:
@@ -65,7 +68,7 @@ def run_eval_suite(cfg: dict, base: Path, mode: str, seed: int, workers: int,
         finally:  # keep what was recorded, even when a provider error stops the run
             if mode == "record" and store.dirty:
                 store.save()
-        counts = defaultdict(int)
+        counts: dict[str, int] = defaultdict(int)
         for r in results:
             counts[r.case_id] += int(r.passed)
         per_q = [counts[c.id] / samples for c in cases]
@@ -105,8 +108,8 @@ def run_eval_suite(cfg: dict, base: Path, mode: str, seed: int, workers: int,
     }
 
 
-def run_judge_suite(cfg: dict, base: Path, mode: str, seed: int, workers: int,
-                    prices: dict) -> dict:
+def run_judge_suite(cfg: dict[str, Any], base: Path, mode: str, seed: int, workers: int,
+                    prices: dict[str, Any]) -> dict[str, Any]:
     cases = load_judge_cases(base / cfg["cases"])
     store = FixtureStore(base / cfg.get("fixtures", "fixtures.jsonl"))
     spec = dict(cfg["judge"])
@@ -146,17 +149,18 @@ def run_judge_suite(cfg: dict, base: Path, mode: str, seed: int, workers: int,
     }
 
 
-def run_suite(path, mode: str = "replay", seed: int | None = None, workers: int | None = None,
-              prices_path=None) -> dict:
+def run_suite(path: str | Path, mode: str = "replay", seed: int | None = None, workers: int | None = None,
+              prices_path: str | Path | None = None) -> dict[str, Any]:
     cfg, base = load_suite(path)
     seed = int(cfg.get("seed", 1) if seed is None else seed)
     workers = int(cfg.get("workers", 4) if workers is None else workers)
     prices = load_prices(prices_path or (base / cfg["prices"] if cfg.get("prices") else None))
     runner = run_judge_suite if cfg.get("kind") == "judge" else run_eval_suite
-    return _round(runner(cfg, base, mode, seed, workers, prices))
+    result: dict[str, Any] = _round(runner(cfg, base, mode, seed, workers, prices))
+    return result
 
 
-def write_json(result: dict, path) -> None:
+def write_json(result: dict[str, Any], path: str | Path) -> None:
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(result, indent=2, sort_keys=True) + "\n", encoding="utf-8")

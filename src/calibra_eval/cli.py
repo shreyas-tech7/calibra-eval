@@ -12,7 +12,7 @@ from .report import html_page, load_results, pr_comment, terminal_report
 from .suite import load_suite, run_suite, write_json
 
 
-def cmd_run(args) -> int:
+def cmd_run(args: argparse.Namespace) -> int:
     mode = "record" if args.record else "replay"
     for suite in args.suites:
         cfg, _ = load_suite(suite)
@@ -25,7 +25,7 @@ def cmd_run(args) -> int:
     return 0
 
 
-def cmd_diff(args) -> int:
+def cmd_diff(args: argparse.Namespace) -> int:
     import json
 
     from .diff import diff_results, render
@@ -37,7 +37,7 @@ def cmd_diff(args) -> int:
     return 0
 
 
-def cmd_report(args) -> int:
+def cmd_report(args: argparse.Namespace) -> int:
     results = load_results(args.results)
     print(terminal_report(results))
     if args.html:
@@ -46,7 +46,7 @@ def cmd_report(args) -> int:
     return 0
 
 
-def cmd_readme(args) -> int:
+def cmd_readme(args: argparse.Namespace) -> int:
     same = update(args.readme, args.results, check=args.check)
     if args.check:
         print("README matches the result files" if same else "README is out of date: run `calibra readme`")
@@ -55,7 +55,7 @@ def cmd_readme(args) -> int:
     return 0
 
 
-def cmd_pr_comment(args) -> int:
+def cmd_pr_comment(args: argparse.Namespace) -> int:
     body = pr_comment(load_results(args.results))
     if args.out:
         Path(args.out).write_text(body, encoding="utf-8")
@@ -64,7 +64,7 @@ def cmd_pr_comment(args) -> int:
     return 0
 
 
-def main(argv=None) -> int:
+def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(prog="calibra", description=__doc__)
     p.add_argument("--version", action="version", version=f"calibra-eval {__version__}")
     sub = p.add_subparsers(dest="cmd", required=True)
@@ -105,7 +105,8 @@ def main(argv=None) -> int:
 
     args = p.parse_args(argv)
     try:
-        return args.fn(args)
+        rc: int = args.fn(args)
+        return rc
     except (MissingFixture, ProviderError, ValueError) as e:  # setup and provider problems
         print(f"error: {e.args[0] if e.args else e}", file=sys.stderr)
         return 2

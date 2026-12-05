@@ -8,9 +8,11 @@ swap the answer order (position bias) and pad the answer (verbosity bias).
 import json
 import re
 from collections import defaultdict
+from collections.abc import Callable
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import asdict, dataclass
 from pathlib import Path
+from typing import Any
 
 from .stats import agreement_report, paired_difference, proportion_summary
 
@@ -48,7 +50,7 @@ class JudgeCase:
     label: bool
 
 
-def load_judge_cases(path) -> list[JudgeCase]:
+def load_judge_cases(path: str | Path) -> list[JudgeCase]:
     cases = []
     for line in Path(path).read_text(encoding="utf-8").splitlines():
         if line.strip():
@@ -73,8 +75,8 @@ def parse_pairwise(text: str) -> str | None:
     return m.group(1) if m else None
 
 
-def _pairs(cases: list[JudgeCase]):
-    groups = defaultdict(list)
+def _pairs(cases: list[JudgeCase]) -> list[tuple[str, JudgeCase, JudgeCase]]:
+    groups: dict[str, list[JudgeCase]] = defaultdict(list)
     for c in cases:
         groups[c.pair_id].append(c)
     out = []
@@ -86,8 +88,8 @@ def _pairs(cases: list[JudgeCase]):
     return out
 
 
-def run_calibration(cases: list[JudgeCase], ask, seed: int = 1, workers: int = 4,
-                    n_boot: int = 2000) -> tuple[dict, list[dict]]:
+def run_calibration(cases: list[JudgeCase], ask: Callable[[str], Any], seed: int = 1, workers: int = 4,
+                    n_boot: int = 2000) -> tuple[dict[str, Any], list[dict[str, Any]]]:
     """`ask(prompt) -> Output`. Returns the report and the list of call records."""
     pairs = _pairs(cases)
     prompts = [POINTWISE.format(question=c.question, answer=c.candidate) for c in cases]

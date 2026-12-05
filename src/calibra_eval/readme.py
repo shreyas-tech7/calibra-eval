@@ -1,6 +1,7 @@
 """Write the README tables from the result files. Nobody types the numbers."""
 
 from pathlib import Path
+from typing import Any
 
 from .report import cost_markdown, errors_markdown, load_results, results_markdown
 
@@ -9,7 +10,7 @@ def _marker(name: str, end: bool = False) -> str:
     return f"<!-- calibra:{name}:{'end' if end else 'start'} -->"
 
 
-def blocks(results: list[dict], seed2: list[dict]) -> dict[str, str]:
+def blocks(results: list[dict[str, Any]], seed2: list[dict[str, Any]]) -> dict[str, str]:
     judge = [r for r in results if r["kind"] == "judge"]
     return {
         "results": results_markdown(results),
@@ -19,7 +20,7 @@ def blocks(results: list[dict], seed2: list[dict]) -> dict[str, str]:
     }
 
 
-def render(readme_text: str, results: list[dict], seed2: list[dict] | None = None) -> str:
+def render(readme_text: str, results: list[dict[str, Any]], seed2: list[dict[str, Any]] | None = None) -> str:
     out = readme_text
     for name, body in blocks(results, seed2 or []).items():
         start, end = _marker(name), _marker(name, True)
@@ -31,7 +32,8 @@ def render(readme_text: str, results: list[dict], seed2: list[dict] | None = Non
     return out
 
 
-def update(readme_path="README.md", results_dir="results", check: bool = False) -> bool:
+def update(readme_path: str | Path = "README.md", results_dir: str | Path = "results",
+           check: bool = False) -> bool:
     """Return True when the README already matches. With check=False, rewrite it."""
     path = Path(readme_path)
     old = path.read_text(encoding="utf-8")

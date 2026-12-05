@@ -12,6 +12,7 @@ import subprocess
 import sys
 import tempfile
 from pathlib import Path
+from typing import Any
 
 from .canon import unit_float
 from .checkers import clean_env
@@ -39,7 +40,7 @@ def words(text: str) -> int:
     return len(text.split())
 
 
-def _user_text(request: dict) -> str:
+def _user_text(request: dict[str, Any]) -> str:
     users = [m["content"] for m in request.get("messages", []) if m.get("role") == "user"]
     return users[-1] if users else ""
 
@@ -47,18 +48,18 @@ def _user_text(request: dict) -> str:
 class FakeModel:
     """Call it like a client: request dict in, response dict out."""
 
-    def __init__(self, name: str, bank: dict | None = None):
+    def __init__(self, name: str, bank: dict[str, Any] | None = None):
         if name != JUDGE_NAME and name not in PROFILES:
             raise ValueError(f"unknown fake model {name!r}")
         self.name = name
         self.bank = bank or {}
 
     @classmethod
-    def from_bank_file(cls, name: str, path):
+    def from_bank_file(cls, name: str, path: str | Path | None) -> "FakeModel":
         bank = json.loads(Path(path).read_text(encoding="utf-8")) if path else {}
         return cls(name, bank)
 
-    def __call__(self, request: dict) -> dict:
+    def __call__(self, request: dict[str, Any]) -> dict[str, Any]:
         prompt = _user_text(request)
         if self.name == JUDGE_NAME:
             text = judge_sim(prompt)
@@ -73,7 +74,7 @@ class FakeModel:
             "tokens_exact": False,
         }
 
-    def _bank_answer(self, prompt: str, seed) -> str:
+    def _bank_answer(self, prompt: str, seed: Any) -> str:
         entry = self.bank.get(prompt)
         if entry is None:
             return "I do not know."
@@ -82,7 +83,7 @@ class FakeModel:
         p_good = min(0.98, max(0.02, p_good))
         u = unit_float(self.name, prompt, seed)
         pool = entry["good"] if u < p_good or not entry["bad"] else entry["bad"]
-        return pool[int(unit_float("pick", self.name, prompt, seed) * len(pool))]
+        return str(pool[int(unit_float("pick", self.name, prompt, seed) * len(pool))])
 
 
 _OPS = {
@@ -97,13 +98,13 @@ _OPS = {
 def safe_eval(expr: str) -> int:
     """Evaluate integer arithmetic (+ - * // %) without eval()."""
 
-    def ev(node):
+    def ev(node: ast.AST) -> int:
         if isinstance(node, ast.Expression):
             return ev(node.body)
         if isinstance(node, ast.Constant) and isinstance(node.value, int):
             return node.value
         if isinstance(node, ast.BinOp) and type(node.op) in _OPS:
-            return _OPS[type(node.op)](ev(node.left), ev(node.right))
+            return int(_OPS[type(node.op)](ev(node.left), ev(node.right)))
         if isinstance(node, ast.UnaryOp) and isinstance(node.op, ast.USub):
             return -ev(node.operand)
         raise ValueError(f"unsupported expression: {expr!r}")

@@ -72,12 +72,13 @@ def cluster_rate_diff(rows_a: list[tuple[int, int]], rows_b: list[tuple[int, int
     return out
 
 
-def _judge_label(r: dict) -> str:
+def _judge_label(r: dict[str, Any]) -> str:
     j = r.get("judge") or {}
     return str(j.get("model") or j.get("name") or r.get("suite"))
 
 
-def diff_judges(a: dict, b: dict, seed: int = 1, n_boot: int = 2000) -> list[dict[str, Any]]:
+def diff_judges(a: dict[str, Any], b: dict[str, Any], seed: int = 1,
+                n_boot: int = 2000) -> list[dict[str, Any]]:
     out = []
     va = {v["id"]: v for v in a.get("verdicts") or []}
     vb = {v["id"]: v for v in b.get("verdicts") or []}
@@ -105,7 +106,7 @@ def diff_judges(a: dict, b: dict, seed: int = 1, n_boot: int = 2000) -> list[dic
     return out
 
 
-def diff_evals(a: dict, b: dict, target_a: str | None = None, target_b: str | None = None,
+def diff_evals(a: dict[str, Any], b: dict[str, Any], target_a: str | None = None, target_b: str | None = None,
                seed: int = 1, n_boot: int = 2000) -> list[dict[str, Any]]:
     ca = {c["id"]: c for c in a.get("cases") or []}
     cb = {c["id"]: c for c in b.get("cases") or []}
@@ -128,8 +129,8 @@ def diff_evals(a: dict, b: dict, target_a: str | None = None, target_b: str | No
     return out
 
 
-def diff_results(a: dict, b: dict, target_a: str | None = None, target_b: str | None = None,
-                 seed: int = 1, n_boot: int = 2000) -> dict[str, Any]:
+def diff_results(a: dict[str, Any], b: dict[str, Any], target_a: str | None = None,
+                 target_b: str | None = None, seed: int = 1, n_boot: int = 2000) -> dict[str, Any]:
     if a.get("kind") != b.get("kind"):
         raise ValueError(f"cannot compare a {a.get('kind')} result with a {b.get('kind')} result")
     if a.get("kind") == "judge":
