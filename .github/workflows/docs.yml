@@ -36,6 +36,8 @@ jobs:
         run: mkdocs build --strict
       - name: Check the explorer page and data are in the site
         run: test -s site/explorer/index.html && test -s site/explorer/data.json
+      - name: Run the explorer script against the built data
+        run: node scripts/check_explorer.js site/explorer/index.html site/explorer/data.json
       - uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5.0.0
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
       - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3.0.1

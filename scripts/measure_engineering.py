@@ -34,7 +34,7 @@ def run(cmd: list[str], timeout: int = 900) -> str:
 def measure() -> dict[str, str]:
     with tempfile.TemporaryDirectory() as tmp:
         cov_json = Path(tmp) / "cov.json"
-        out = run([PY, "-m", "pytest", "-q", "-p", "no:cacheprovider", "--cov=src/calibra_eval",
+        out = run([PY, "-m", "pytest", "-p", "no:cacheprovider", "--cov=src/calibra_eval",
                    f"--cov-report=json:{cov_json}"])
         passed = re.search(r"(\d+) passed", out)
         failed = re.search(r"(\d+) failed", out)

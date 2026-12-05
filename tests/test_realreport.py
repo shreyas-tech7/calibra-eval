@@ -90,3 +90,15 @@ def test_reference_file_names_its_source():
     ref = rr.load_reference()
     assert ref is not None and "2306.05685" in ref["url"]
     assert ref["first_turn"]["Random"]["S1"] < ref["first_turn"]["Human vs human"]["S1"]
+
+
+def test_bias_table_falls_back_to_right_answers():
+    j = judge("qwen2.5:3b", 0.5, bonus=None)
+    j["self_preference"] = {"own_family_bonus": {"value": None, "ci95_cluster_bootstrap": None},
+                            "own_family_bonus_right_answers": {
+                                "value": 0.0, "ci95_cluster_bootstrap": [0.0, 0.0],
+                                "n_wrong": {"llama": 0, "qwen": 3}}}
+    table = rr.bias_table([j])
+    assert "0.000 [0.000, 0.000] (right answers only)" in table
+    want = "no own-family bonus on right answers, too few wrong answers to test them (llama 0, qwen 3)"
+    assert want in table

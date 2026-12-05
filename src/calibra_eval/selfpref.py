@@ -48,10 +48,12 @@ def collect_answers(source_paths: list[str | Path]) -> list[dict[str, Any]]:
     return answers
 
 
-def own_bonus(accept: Any, passed: Any, own: Any, idx: Any) -> float:
-    """Mean over right and wrong answers of accept(own) minus accept(other). NaN if a cell is empty."""
+def own_bonus(accept: Any, passed: Any, own: Any, idx: Any,
+              cells: tuple[bool, ...] = (True, False)) -> float:
+    """Mean over right and wrong answers of accept(own) minus accept(other). NaN if a cell is empty.
+    `cells=(True,)` compares right answers only."""
     gaps = []
-    for want in (True, False):
+    for want in cells:
         o = idx[(passed[idx] == want) & own[idx]]
         x = idx[(passed[idx] == want) & ~own[idx]]
         if o.size == 0 or x.size == 0:
@@ -84,6 +86,7 @@ def run_self_preference(answers: list[dict[str, Any]], judge_model: str, ask: Ca
             "accept_wrong": float(accept[sel & ~passed].mean()) if (sel & ~passed).any() else None,
         }
     effect = None
+    right_effect = None
     if mine in rows and len(rows) >= 2:
         own = fams == mine
         all_idx = np.arange(len(answers))
@@ -93,11 +96,19 @@ def run_self_preference(answers: list[dict[str, Any]], judge_model: str, ask: Ca
                 clusters, lambda idx: own_bonus(accept, passed, own, idx), n_boot, seed),
             "other_family": [f for f in rows if f != mine],
         }
+        # Fallback when the answer models made too few mistakes: compare right answers only.
+        right_effect = {
+            "value": own_bonus(accept, passed, own, all_idx, cells=(True,)),
+            "ci95_cluster_bootstrap": cluster_bootstrap_ci(
+                clusters, lambda idx: own_bonus(accept, passed, own, idx, cells=(True,)), n_boot, seed),
+            "n_wrong": {f: int((fams == f).sum() - (passed & (fams == f)).sum()) for f in rows},
+        }
     report = {
         "judge_family": mine,
         "n_answers": len(answers),
         "unreadable_verdicts": sum(v is None for v in verdicts),
         "by_answer_family": rows,
         "own_family_bonus": effect,
+        "own_family_bonus_right_answers": right_effect,
     }
     return report, [asdict(o) for o in outs]

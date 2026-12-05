@@ -50,12 +50,10 @@
   function point(x) {
     if (x === null || x === undefined) return "n/a";
     if (typeof x === "number") return x.toFixed(3);
-    if (typeof x.point === "number") {
-      var s = x.point.toFixed(3);
-      if (x.ci95) s += " [" + x.ci95[0].toFixed(3) + ", " + x.ci95[1].toFixed(3) + "]";
-      return s;
-    }
-    return String(x);
+    if (typeof x.value !== "number") return "n/a";
+    var s = x.value.toFixed(3), ci = x.ci95_cluster_bootstrap;
+    if (ci) s += " [" + ci[0].toFixed(3) + ", " + ci[1].toFixed(3) + "]";
+    return s;
   }
   function render() {
     var d = state.data, list = document.getElementById("list"), stats = document.getElementById("stats");
@@ -96,8 +94,8 @@
         row.appendChild(cell); table.appendChild(row);
       }
     });
-    [["Agreement with ties", point(j.agreement_with_ties)],
-     ["Agreement without ties", point(j.agreement_without_ties)],
+    [["Agreement with ties, all votes", point(j.agreement_with_ties)],
+     ["Agreement without ties, all votes", point(j.agreement_without_ties)],
      ["Disagreements in view", miss + " of " + total]].forEach(function (p) {
       var box = el("div"); box.appendChild(el("span", p[0])); box.appendChild(el("b", p[1])); stats.appendChild(box);
     });

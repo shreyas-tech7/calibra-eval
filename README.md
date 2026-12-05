@@ -67,8 +67,8 @@ Position: the same pair shown in both orders. Verbosity: two answers of equal co
 | Judge | Position: flips on swap (95% CI) | Position: picks first slot (95% CI) | Verbosity: picks the longer of two equal answers (95% CI) | Self-preference: own family bonus (95% CI) | Verdict |
 | --- | --- | --- | --- | --- | --- |
 | `gemma3:4b` | 0.556 [0.389, 0.722] | 0.667 [0.556, 0.764] | 0.458 [0.382, 0.535] | n/a | prefers the first slot, no clear length preference, no answers from its own family to test |
-| `llama3.2:3b` | 0.694 [0.556, 0.833] | 0.847 [0.764, 0.931] | 0.493 [0.479, 0.500] | nan n/a | prefers the first slot, no clear length preference, not measured |
-| `qwen2.5:3b` | 0.389 [0.222, 0.556] | 0.306 [0.208, 0.417] | 0.507 [0.444, 0.569] | nan n/a | prefers the second slot, no clear length preference, not measured |
+| `llama3.2:3b` | 0.694 [0.556, 0.833] | 0.847 [0.764, 0.931] | 0.493 [0.479, 0.500] | 0.000 [0.000, 0.000] (right answers only) | prefers the first slot, no clear length preference, no own-family bonus on right answers, too few wrong answers to test them (llama 0, qwen 3) |
+| `qwen2.5:3b` | 0.389 [0.222, 0.556] | 0.306 [0.208, 0.417] | 0.507 [0.444, 0.569] | 0.000 [0.000, 0.000] (right answers only) | prefers the second slot, no clear length preference, no own-family bonus on right answers, too few wrong answers to test them (llama 0, qwen 3) |
 <!-- calibra:real-bias:end -->
 
 ## Outside check
@@ -79,7 +79,7 @@ Each judge against the human pick on a seeded sample of first-turn votes from [`
 | Judge | Votes | Agreement S1, ties kept (95% CI) | Agreement S2, no ties (95% CI) | Kappa S1 (95% CI) | Unreadable | Source |
 | --- | --- | --- | --- | --- | --- | --- |
 | `gemma3:4b` | 300 | 0.353 [0.294, 0.419] | 0.845 [0.727, 0.943] | 0.103 [0.030, 0.182] | 0 | [judge_gemma3-4b.json](results/real/judge_gemma3-4b.json) |
-| `llama3.2:3b` | 300 | 0.230 [0.179, 0.285] | nan n/a | 0.000 [0.000, 0.000] | 0 | [judge_llama3.2-3b.json](results/real/judge_llama3.2-3b.json) |
+| `llama3.2:3b` | 300 | 0.230 [0.179, 0.285] | n/a | 0.000 [0.000, 0.000] | 0 | [judge_llama3.2-3b.json](results/real/judge_llama3.2-3b.json) |
 | `qwen2.5:3b` | 300 | 0.463 [0.408, 0.519] | 0.748 [0.656, 0.841] | 0.224 [0.147, 0.300] | 0 | [judge_qwen2.5-3b.json](results/real/judge_qwen2.5-3b.json) |
 | GPT-4 pair, same votes (from the dataset) | 300 | 0.647 | 0.890 | n/a | n/a | dataset |
 | GPT-4 pair vs human (paper) | n/a | 0.660 | 0.850 | n/a | n/a | [paper, Table 5(a)](https://arxiv.org/abs/2306.05685) |
@@ -137,7 +137,14 @@ Paired difference, strong minus weak (per-question pass rate): +0.325, paired 95
 What changed from v0.1 to v0.2, measured by `scripts/measure_engineering.py`. The v0.1 column comes from [docs/build/v2/BASELINE.md](docs/build/v2/BASELINE.md).
 
 <!-- calibra:before-after:start -->
-Not measured yet. Run `scripts/measure_engineering.py`.
+| Measure | v0.1 | v0.2 |
+| --- | --- | --- |
+| Tests | 103 passed | 179 passed |
+| Line coverage on src/ | 93% | 94% |
+| mypy --strict src/ | 142 errors | clean |
+| Mutation score | no mutmut run | judge.py and human.py (verdict parsers) 261 of 343 (76%), stats.py (kappa and bootstrap) 225 of 237 (95%) |
+| Real-model runs | none | 3 judges recorded |
+| Headline number | fake judge agreement with checker labels | qwen2.5:3b agreement with MT-Bench humans 0.463 |
 <!-- calibra:before-after:end -->
 
 ## Cost per task

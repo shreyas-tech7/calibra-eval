@@ -107,9 +107,17 @@ def bias_table(judges: list[dict[str, Any]]) -> str:
                        "no slot preference shown")
         length = verdict(verb.get("prefers_longer"), 0.5, "prefers longer", "prefers shorter",
                          "no clear length preference")
+        right = (r.get("self_preference") or {}).get("own_family_bonus_right_answers")
         if sp is None:
             own = "no answers from its own family to test"
             sp_text = "n/a"
+        elif sp.get("value") is None and right and right.get("value") is not None:
+            own = verdict(right, 0.0, "favours its own family on right answers",
+                          "favours the other family on right answers", "no own-family bonus on right answers",
+                          key="ci95_cluster_bootstrap")
+            wrong = ", ".join(f"{f} {n}" for f, n in sorted(right.get("n_wrong", {}).items()))
+            own += f", too few wrong answers to test them ({wrong})"
+            sp_text = _vc(right, "ci95_cluster_bootstrap") + " (right answers only)"
         else:
             own = verdict(sp, 0.0, "favours its own family", "favours the other family",
                           "no clear self-preference", key="ci95_cluster_bootstrap")

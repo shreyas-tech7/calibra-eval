@@ -50,3 +50,25 @@ def test_own_bonus_empty_cell_is_nan():
     passed = np.array([True, True])
     own = np.array([True, False])
     assert own_bonus(accept, passed, own, np.arange(2)) != own_bonus(accept, passed, own, np.arange(2))
+
+
+def test_right_answer_bonus_when_no_wrong_answers():
+    answers = [a for a in _answers() if a["passed"]]
+
+    def ask(prompt):
+        return Output("CORRECT" if "qwen says" in prompt else "INCORRECT")
+
+    rep, _ = run_self_preference(answers, "qwen2.5:3b", ask, n_boot=100)
+    both = rep["own_family_bonus"]["value"]
+    assert both != both  # NaN: no wrong answers to compare
+    right = rep["own_family_bonus_right_answers"]
+    assert right["value"] == 1.0
+    assert right["ci95_cluster_bootstrap"] == [1.0, 1.0]
+    assert right["n_wrong"] == {"llama": 0, "qwen": 0}
+
+
+def test_own_bonus_right_cell_only():
+    accept = np.array([1.0, 0.0, 0.0, 0.0])
+    passed = np.array([True, True, False, False])
+    own = np.array([True, False, True, False])
+    assert own_bonus(accept, passed, own, np.arange(4), cells=(True,)) == 1.0

@@ -1,6 +1,7 @@
 """Load a TOML suite and run it: cases, target, checkers, optional judge pass, statistics."""
 
 import json
+import math
 import tomllib
 from collections import defaultdict
 from dataclasses import asdict
@@ -25,9 +26,9 @@ def load_suite(path: str | Path) -> tuple[dict[str, Any], Path]:
 
 
 def _round(obj: Any, places: int = 6) -> Any:
-    """Round floats so the JSON stays short and stable."""
+    """Round floats so the JSON stays short and stable. NaN becomes None, since JSON has no NaN."""
     if isinstance(obj, float):
-        return round(obj, places)
+        return None if math.isnan(obj) else round(obj, places)
     if isinstance(obj, dict):
         return {k: _round(v, places) for k, v in obj.items()}
     if isinstance(obj, list):
@@ -163,4 +164,4 @@ def run_suite(path: str | Path, mode: str = "replay", seed: int | None = None, w
 def write_json(result: dict[str, Any], path: str | Path) -> None:
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(result, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    path.write_text(json.dumps(result, indent=2, sort_keys=True, allow_nan=False) + "\n", encoding="utf-8")

@@ -229,7 +229,7 @@
     "agreement_without_ties": {
       "ci95_cluster_bootstrap": null,
       "n": 0,
-      "value": NaN
+      "value": null
     },
     "by_category": {
       "coding": {
@@ -2503,7 +2503,18 @@
       "other_family": [
         "qwen"
       ],
-      "value": NaN
+      "value": null
+    },
+    "own_family_bonus_right_answers": {
+      "ci95_cluster_bootstrap": [
+        0.0,
+        0.0
+      ],
+      "n_wrong": {
+        "llama": 0,
+        "qwen": 3
+      },
+      "value": 0.0
     },
     "unreadable_verdicts": 0
   },

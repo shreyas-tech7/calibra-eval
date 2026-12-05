@@ -2524,7 +2524,18 @@
       "other_family": [
         "llama"
       ],
-      "value": NaN
+      "value": null
+    },
+    "own_family_bonus_right_answers": {
+      "ci95_cluster_bootstrap": [
+        0.0,
+        0.0
+      ],
+      "n_wrong": {
+        "llama": 0,
+        "qwen": 3
+      },
+      "value": 0.0
     },
     "unreadable_verdicts": 0
   },

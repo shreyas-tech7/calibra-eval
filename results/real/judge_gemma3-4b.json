@@ -2538,6 +2538,7 @@
     "judge_family": "gemma",
     "n_answers": 192,
     "own_family_bonus": null,
+    "own_family_bonus_right_answers": null,
     "unreadable_verdicts": 0
   },
   "suite": "judge_gemma3-4b",
