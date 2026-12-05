@@ -86,3 +86,17 @@ def test_load_votes_rejects_bad_winner(tmp_path):
     p.write_text(json.dumps({"id": "1", "winner": "both"}) + "\n")
     with pytest.raises(ValueError):
         load_votes(p)
+
+
+def test_s2_drops_votes_where_only_the_human_said_tie():
+    from calibra_eval.human import agreement
+    value, n = agreement(["model_a", "model_a"], ["tie", "model_a"], with_ties=False)
+    assert (value, n) == (1.0, 1)
+
+
+def test_agreement_needs_matching_lengths():
+    import pytest
+
+    from calibra_eval.human import agreement
+    with pytest.raises(ValueError):
+        agreement(["model_a"], ["model_a", "tie"], with_ties=True)

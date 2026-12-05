@@ -22,3 +22,4 @@ One line each: the choice, then the reason.
 - 2026-12-05 Judge explorer is one static HTML file with plain JavaScript and no external scripts. It writes data with `textContent` only, because the MT-Bench answers are downloaded text.
 - 2026-12-05 Owner-facing files (HUMAN_STEPS, WALKTHROUGH, INTERVIEW_QA, PROPOSALS, the build folder) stay out of the public site with `exclude_docs`.
 - 2026-12-05 The owner's first name stays only in LICENSE (legal holder line) and in docs/build/v1/BUILD_PROMPT.md, which is a verbatim copy of the v1 prompt kept as a record. Every other file now says "the owner".
+- 2026-12-05 PyPI name `calibra-eval` checked free: https://pypi.org/pypi/calibra-eval/json answered 404 from the VM. Publishing stays off until the owner sets the repo variable PUBLISH_PYPI to true and adds the trusted publisher.

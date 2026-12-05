@@ -1,5 +1,19 @@
 # Changelog
 
+## v0.2.0 (unreleased)
+
+Real models, an outside check and a docs site.
+
+- Record lane in GitHub Actions: Ollama on the free runner, three small open judges from three families, two answer-model families, sharded judge jobs, results committed back by the workflow. Fixtures are saved even when a run stops.
+- Outside check: each judge against a seeded, stratified sample of MT-Bench first-turn human votes, with question-level cluster bootstrap intervals, next to the agreement the source paper reports.
+- Bias table: position flips on swap, preference for the longer of two equal answers, and self-preference across model families, each with an interval and a plain verdict.
+- `calibra diff a.json b.json`: paired comparison of two judges or two eval runs with a stratified or cluster bootstrap and an exact McNemar test.
+- Statistics: cluster and stratified bootstrap. Hypothesis tests check interval coverage on synthetic data with a known answer.
+- Engineering: `mypy --strict` clean, coverage floor of 85% in CI, mutation testing on the statistics and verdict parser code, CodeQL, OpenSSF Scorecard, Dependabot, zizmor, every action pinned by SHA.
+- Package: version 0.2.0, SPDX license metadata, Python 3.11 to 3.13 in CI, wheel smoke test in a fresh venv, release workflow with opt-in PyPI trusted publishing.
+- Docs site on GitHub Pages: home, quickstart, generated results and CLI pages, design doc, runbook, data sources and a judge explorer.
+- Repo tidy: v1 build files under `docs/build/v1/`, eval cases under `tests/evals/`, the owner named by role only.
+
 ## v0.1.0-rc1 (2026-11-20)
 
 First release candidate.
