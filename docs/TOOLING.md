@@ -1,0 +1,35 @@
+# Tooling
+
+The checks that guard calibra-eval, where each one runs and what it found.
+
+| Tool | Where | What it checks |
+| --- | --- | --- |
+| pytest | `./init.sh`, CI on Python 3.11 to 3.13 | every test, offline. `tests/conftest.py` blocks network calls. |
+| pytest-cov | CI | line coverage of `src/` must stay at 85% or more |
+| hypothesis | `tests/test_properties.py`, `tests/test_bootstrap_coverage.py` | verdict parsers, statistics, and interval coverage on synthetic data with a known answer |
+| mutmut | by hand, see below | that the tests notice small changes to `stats.py` and the verdict parsers |
+| mypy | CI | `mypy --strict src/` passes |
+| ruff | `./init.sh` | lint rules E, F, I, B and UP |
+| zizmor | CI | workflow security findings at medium or higher |
+| actionlint | by hand | workflow syntax |
+| gitleaks | CI and before every commit | no secrets in the history |
+| CodeQL | `.github/workflows/codeql.yml` | Python and Actions code scanning |
+| OpenSSF Scorecard | `.github/workflows/scorecard.yml` | repository security practices |
+| Dependabot | `.github/dependabot.yml` | pip and GitHub Actions updates, weekly |
+| build and twine | CI `wheel` job | the sdist and wheel build, metadata passes `twine check --strict`, and the wheel installs and runs in a fresh venv |
+
+## Mutation testing
+
+```bash
+.venv/bin/mutmut run --paths-to-mutate src/calibra_eval/stats.py
+.venv/bin/mutmut results
+```
+
+The score is in the README. Surviving mutants are listed in `docs/build/v2/mutmut.md` with a note
+on each.
+
+## Every action is pinned
+
+Each third-party action is pinned to a full commit hash with its version in a comment. Every
+workflow sets `permissions: {}` at the top and grants the least each job needs. No workflow uses
+`pull_request_target`, and the record workflow never runs on pull requests.

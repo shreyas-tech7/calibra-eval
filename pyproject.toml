@@ -33,6 +33,10 @@ dev = [
   "build>=1.2",
   "twine>=5",
 ]
+docs = [
+  "mkdocs==1.6.1",
+  "mkdocs-material==9.8.2",
+]
 
 [project.urls]
 Homepage = "https://github.com/shreyas-tech7/calibra-eval"

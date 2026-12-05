@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>calibra-eval judge explorer</title>
+<style>
+  :root { color-scheme: light dark; --line: #8884; --muted: #888; --hi: #c33; }
+  body { font: 15px/1.5 system-ui, sans-serif; max-width: 1100px; margin: 0 auto; padding: 1rem; }
+  header p { color: var(--muted); margin: .2rem 0 1rem; }
+  .controls { display: flex; flex-wrap: wrap; gap: .8rem; align-items: center; margin-bottom: 1rem; }
+  select, label { font: inherit; }
+  .stats { display: flex; gap: 1.5rem; flex-wrap: wrap; margin: .5rem 0 1rem; }
+  .stats div { border: 1px solid var(--line); border-radius: 6px; padding: .4rem .8rem; }
+  .stats b { display: block; font-size: 1.3rem; }
+  table { border-collapse: collapse; width: 100%; }
+  th, td { text-align: left; border-bottom: 1px solid var(--line); padding: .3rem .4rem; vertical-align: top; }
+  tr.row { cursor: pointer; }
+  tr.row:hover { background: #8881; }
+  td.miss { color: var(--hi); font-weight: 600; }
+  .detail { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: .5rem 0 1rem; }
+  .detail pre { white-space: pre-wrap; word-wrap: break-word; border: 1px solid var(--line); border-radius: 6px; padding: .6rem; max-height: 22rem; overflow: auto; margin: 0; }
+  .empty { border: 1px dashed var(--line); padding: 1rem; border-radius: 6px; }
+  @media (max-width: 700px) { .detail { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Judge explorer</h1>
+  <p>Pick a real judge model and see where it disagrees with the human votes from MT-Bench. Click a row to read the question and both answers. Answers are cut to the first <span id="chars">1200</span> characters.</p>
+</header>
+<div class="controls">
+  <label>Judge <select id="judge"></select></label>
+  <label>Category <select id="cat"><option value="">all</option></select></label>
+  <label><input type="checkbox" id="only" checked> only disagreements</label>
+</div>
+<div class="stats" id="stats"></div>
+<div id="list"></div>
+<p id="source"></p>
+<script>
+(function () {
+  "use strict";
+  var state = { data: null, judge: 0, cat: "", only: true, open: null };
+  function el(tag, text, cls) {
+    var n = document.createElement(tag);
+    if (text !== undefined && text !== null) n.textContent = String(text);
+    if (cls) n.className = cls;
+    return n;
+  }
+  function point(x) {
+    if (x === null || x === undefined) return "n/a";
+    if (typeof x === "number") return x.toFixed(3);
+    if (typeof x.point === "number") {
+      var s = x.point.toFixed(3);
+      if (x.ci95) s += " [" + x.ci95[0].toFixed(3) + ", " + x.ci95[1].toFixed(3) + "]";
+      return s;
+    }
+    return String(x);
+  }
+  function render() {
+    var d = state.data, list = document.getElementById("list"), stats = document.getElementById("stats");
+    list.textContent = ""; stats.textContent = "";
+    if (!d.judges.length) {
+      list.appendChild(el("div", "No real judge results are recorded yet. They appear here after the record workflow commits results/real/judge_*.json.", "empty"));
+      return;
+    }
+    var j = d.judges[state.judge];
+    var ids = Object.keys(j.verdicts).sort();
+    var shown = 0, miss = 0, total = 0;
+    var table = el("table"), head = el("tr");
+    ["Vote", "Category", "Models", "Human", "Judge"].forEach(function (h) { head.appendChild(el("th", h)); });
+    table.appendChild(head);
+    ids.forEach(function (id) {
+      var v = d.votes[id] || {};
+      if (state.cat && v.category !== state.cat) return;
+      var human = j.human[id], judge = j.verdicts[id], wrong = String(human) !== String(judge);
+      total += 1; if (wrong) miss += 1;
+      if (state.only && !wrong) return;
+      shown += 1;
+      var tr = el("tr", null, "row");
+      tr.appendChild(el("td", id));
+      tr.appendChild(el("td", v.category || ""));
+      tr.appendChild(el("td", (v.model_a || "?") + " vs " + (v.model_b || "?")));
+      tr.appendChild(el("td", human));
+      tr.appendChild(el("td", judge, wrong ? "miss" : ""));
+      tr.addEventListener("click", function () { state.open = state.open === id ? null : id; render(); });
+      table.appendChild(tr);
+      if (state.open === id) {
+        var row = el("tr"), cell = el("td"); cell.colSpan = 5;
+        cell.appendChild(el("p", "Question"));
+        cell.appendChild(el("pre", v.question || ""));
+        var grid = el("div", null, "detail");
+        var a = el("div"); a.appendChild(el("p", "Answer A (" + (v.model_a || "?") + ")")); a.appendChild(el("pre", v.answer_a || ""));
+        var b = el("div"); b.appendChild(el("p", "Answer B (" + (v.model_b || "?") + ")")); b.appendChild(el("pre", v.answer_b || ""));
+        grid.appendChild(a); grid.appendChild(b); cell.appendChild(grid);
+        row.appendChild(cell); table.appendChild(row);
+      }
+    });
+    [["Agreement with ties", point(j.agreement_with_ties)],
+     ["Agreement without ties", point(j.agreement_without_ties)],
+     ["Disagreements in view", miss + " of " + total]].forEach(function (p) {
+      var box = el("div"); box.appendChild(el("span", p[0])); box.appendChild(el("b", p[1])); stats.appendChild(box);
+    });
+    list.appendChild(shown ? table : el("div", "Nothing to show for this filter.", "empty"));
+  }
+  function setup(d) {
+    state.data = d;
+    document.getElementById("chars").textContent = d.snippet_chars;
+    document.getElementById("source").textContent = "Source: " + d.source + ". Judge files: " + d.judges.map(function (j) { return j.file; }).join(", ");
+    var js = document.getElementById("judge");
+    d.judges.forEach(function (j, i) { var o = el("option", j.name); o.value = String(i); js.appendChild(o); });
+    var cats = {};
+    Object.keys(d.votes).forEach(function (k) { if (d.votes[k].category) cats[d.votes[k].category] = 1; });
+    var cs = document.getElementById("cat");
+    Object.keys(cats).sort().forEach(function (c) { var o = el("option", c); o.value = c; cs.appendChild(o); });
+    js.addEventListener("change", function () { state.judge = Number(js.value); state.open = null; render(); });
+    cs.addEventListener("change", function () { state.cat = cs.value; render(); });
+    document.getElementById("only").addEventListener("change", function (e) { state.only = e.target.checked; render(); });
+    render();
+  }
+  fetch("data.json").then(function (r) {
+    if (!r.ok) throw new Error("HTTP " + r.status);
+    return r.json();
+  }).then(setup).catch(function (e) {
+    document.getElementById("list").appendChild(el("div", "Could not load data.json: " + e.message, "empty"));
+  });
+})();
+</script>
+</body>
+</html>

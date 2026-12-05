@@ -10,7 +10,8 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-SKIP = {".venv", ".git", "node_modules", "graphify-out", "logs", ".pytest_cache", ".ruff_cache"}
+SKIP = {".venv", ".git", "node_modules", "graphify-out", "logs", ".pytest_cache", ".ruff_cache",
+        "site", ".hypothesis", ".mypy_cache"}
 # The build prompt is a verbatim copy, and the reference notes quote formulas, so they are not
 # held to the placeholder rule. Their relative links are still checked.
 PLACEHOLDER_EXEMPT = {"docs/build/v1/BUILD_PROMPT.md"}
