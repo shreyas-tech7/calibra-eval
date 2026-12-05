@@ -52,7 +52,8 @@ class OpenAICompatible:
         body = json.dumps(request).encode("utf-8")
         wait = self.first_wait_s
         for attempt in range(1, self.max_tries + 1):
-            req = urllib.request.Request(self.url, data=body, headers=self._headers(), method="POST")
+            req = urllib.request.Request(  # noqa: S310 (scheme checked in __init__)
+                self.url, data=body, headers=self._headers(), method="POST")
             try:
                 with self.opener(req, timeout=self.timeout_s) as resp:  # noqa: S310 (scheme checked)
                     data = json.loads(resp.read().decode("utf-8"))
