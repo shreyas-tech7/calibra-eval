@@ -147,11 +147,11 @@ git clone https://github.com/shreyas-tech7/calibra-eval.git
 cd calibra-eval
 ./init.sh                                   # venv, install, lint, all tests offline
 .venv/bin/calibra run examples/*/suite.toml # replay the three suites into results/
-.venv/bin/calibra report --html docs/index.html
+.venv/bin/calibra report --html docs/report.html
 bash scripts/replay_twice.sh                # proves byte-identical JSON across replays
 ```
 
-Open `docs/index.html` in a browser for the results page. `docs/DEMO.md` shows a real terminal session.
+Open `docs/report.html` in a browser for the results page. `docs/DEMO.md` shows a real terminal session.
 
 To use a real model, set an OpenAI-compatible endpoint and record:
 
@@ -168,7 +168,7 @@ Write your own suite: one JSON object per line in `cases.jsonl` with `id`, `inpu
 - Test: `./init.sh` lints and runs every test offline.
 - README check: `calibra readme --check` fails if the tables differ from the result files.
 - Replay check: `bash scripts/replay_twice.sh` proves two replays give the same bytes.
-- Deploy: there is no server. Other repos can call the composite action in `action.yml`. See [RUNBOOK.md](RUNBOOK.md).
+- Deploy: there is no server. Other repos can call the composite action in `action.yml`. See [RUNBOOK.md](docs/RUNBOOK.md).
 
 ## Environment variables
 
@@ -220,7 +220,7 @@ calibra-eval does not try to match these on breadth. Its focus is judge calibrat
 
 ## How this was built
 
-AI agents wrote most of the code under Shreyas's direction. The full build prompt is in [docs/build/BUILD_PROMPT.md](docs/build/BUILD_PROMPT.md). Choices are logged in [DECISIONS.md](DECISIONS.md) and problems in [BLOCKERS.md](BLOCKERS.md).
+AI agents wrote most of the code under Shreyas's direction. The full build prompt is in [docs/build/v1/BUILD_PROMPT.md](docs/build/v1/BUILD_PROMPT.md). Choices are logged in [DECISIONS.md](docs/build/v2/DECISIONS.md) and problems in [BLOCKERS.md](docs/build/v2/BLOCKERS.md).
 
 Human checks, not done yet:
 

@@ -58,7 +58,7 @@ def test_cost_table_says_when_tokens_are_word_counts():
 
 
 def test_committed_html_page_matches_results():
-    page = (ROOT / "docs" / "index.html").read_text()
+    page = (ROOT / "docs" / "report.html").read_text()
     assert page == html_page(_results())
 
 

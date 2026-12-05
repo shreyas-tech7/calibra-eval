@@ -1,12 +1,12 @@
 name: Record
 
 # Real-model record lane. Free: small open models run in Ollama on GitHub's own runners. No keys.
-# Start a run: commit a new run_id in record/request.json and push. It also runs by hand.
+# Start a run: commit a new run_id in examples/real/record_request.json and push. It also runs by hand.
 # It never runs on pull requests, so a fork can never trigger it.
 on:
   push:
     paths:
-      - "record/request.json"
+      - "examples/real/record_request.json"
   workflow_dispatch:
 
 permissions: {}
@@ -41,7 +41,7 @@ jobs:
         with:
           python-version: "3.11"
       - id: plan
-        run: python scripts/record_ci.py plan record/request.json
+        run: python scripts/record_ci.py plan examples/real/record_request.json
 
   prepare:
     needs: plan
@@ -227,7 +227,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          for f in results/record data/mt_bench_human results/real README.md docs/index.html; do
+          for f in results/record data/mt_bench_human results/real README.md docs/report.html; do
             if [ -e "$f" ]; then git add "$f"; fi
           done
           if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi

@@ -14,9 +14,9 @@ README_PARTS = ["**Status:**", "## The problem", "```mermaid", "## Results", "##
 
 REQUIRED = ["LICENSE", "CHANGELOG.md", "CONTRIBUTING.md", ".github/ISSUE_TEMPLATE/bug_report.md",
             ".github/ISSUE_TEMPLATE/feature_request.md", ".github/workflows/ci.yml", "action.yml",
-            "docs/GITHUB_ABOUT.md", "docs/social-preview.png", "docs/index.html", "docs/DEMO.md",
+            "docs/GITHUB_ABOUT.md", "docs/social-preview.png", "docs/report.html", "docs/DEMO.md",
             "docs/WALKTHROUGH.md", "docs/INTERVIEW_QA.md", "docs/HUMAN_STEPS.md",
-            "docs/build/BUILD_PROMPT.md", ".env.example",
+            "docs/build/v1/BUILD_PROMPT.md", ".env.example",
             ".pre-commit-config.yaml"]
 
 
@@ -26,7 +26,7 @@ def test_readme_parts_in_order():
     assert all(p >= 0 for p in positions), dict(zip(README_PARTS, positions, strict=True))
     assert positions == sorted(positions)
     assert "actions/workflows/ci.yml/badge.svg" in text
-    assert "docs/build/BUILD_PROMPT.md" in text and "not done yet" in text
+    assert "docs/build/v1/BUILD_PROMPT.md" in text and "not done yet" in text
 
 
 def test_required_files_exist():

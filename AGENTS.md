@@ -49,4 +49,4 @@ Put rules that are only for this project below this line. The installer keeps th
 - `tests/`: offline tests. `tests/reference/` holds hand-computed values.
 - `scripts/`: case builders, README and preview generators, checks.
 - `action.yml`: the composite action that renders a results comment.
-- `evals/cases.jsonl`: checker inputs and verdicts, checked by `tests/test_evals.py`.
+- `tests/evals/cases.jsonl`: checker inputs and verdicts, checked by `tests/test_evals.py`.

@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parent.parent
 SKIP = {".venv", ".git", "node_modules", "graphify-out", "logs", ".pytest_cache", ".ruff_cache"}
 # The build prompt is a verbatim copy, and the reference notes quote formulas, so they are not
 # held to the placeholder rule. Their relative links are still checked.
-PLACEHOLDER_EXEMPT = {"docs/build/BUILD_PROMPT.md"}
+PLACEHOLDER_EXEMPT = {"docs/build/v1/BUILD_PROMPT.md"}
 PLACEHOLDERS = [r"<owner>", r"\bTODO\b", r"example\.com"]
 MD_LINK = re.compile(r"(?<!!)\[[^\]]*\]\(([^)\s]+)\)|!\[[^\]]*\]\(([^)\s]+)\)")
 HTML_LINK = re.compile(r"""(?:href|src)=["']([^"']+)["']""")

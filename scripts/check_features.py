@@ -1,5 +1,6 @@
-"""Run the steps of every feature in feature_list.json and print pass or fail.
-It does not change any flag. Run: .venv/bin/python scripts/check_features.py [F01 F02 ...]"""
+"""Run the steps of every feature in docs/build/v2/feature_list.json and print pass or fail.
+It does not change any flag. Run: .venv/bin/python scripts/check_features.py [S01 P05 ...]
+Set FEATURES=docs/build/v1/feature_list.json to check the v1 list."""
 
 import json
 import os
@@ -15,7 +16,7 @@ def main(ids) -> int:
     gobin = Path.home() / "go" / "bin"
     env["PATH"] = f"{ROOT / '.venv' / 'bin'}:{gobin}:{env.get('PATH', '')}"
     bad = 0
-    for f in json.loads((ROOT / "feature_list.json").read_text()):
+    for f in json.loads((ROOT / os.environ.get("FEATURES", "docs/build/v2/feature_list.json")).read_text()):
         if ids and f["id"] not in ids:
             continue
         ok = all(subprocess.run(step, shell=True, cwd=ROOT, env=env, capture_output=True,  # noqa: S602

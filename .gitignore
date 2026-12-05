@@ -22,3 +22,4 @@ htmlcov/
 .mutmut-cache
 mutants/
 site/
+.hypothesis/

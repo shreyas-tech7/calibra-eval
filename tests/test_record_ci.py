@@ -12,8 +12,8 @@ spec.loader.exec_module(rc)
 
 def test_plan_lists_every_judge_and_shard(monkeypatch):
     monkeypatch.delenv("GITHUB_OUTPUT", raising=False)
-    out = rc.plan(str(ROOT / "record/request.json"))
-    req = json.loads((ROOT / "record/request.json").read_text())
+    out = rc.plan(str(ROOT / "examples/real/record_request.json"))
+    req = json.loads((ROOT / "examples/real/record_request.json").read_text())
     matrix = json.loads(out["matrix"])["include"]
     assert len(matrix) == len(req["judges"]) * req["shards"]
     assert {m["slug"] for m in matrix} == {"qwen2.5-3b", "llama3.2-3b", "gemma3-4b"}

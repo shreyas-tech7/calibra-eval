@@ -1,6 +1,6 @@
 """Helpers for .github/workflows/record.yml.
 
-  plan record/request.json            write the job matrix to $GITHUB_OUTPUT
+  plan examples/real/record_request.json           write the job matrix to $GITHUB_OUTPUT
   model-info <out.json> <model>...    write digest and Ollama version of each pulled model
   status <out.json> <name> <status> <log>   write a job status file with the log tail on failure
   collect <artifacts dir> <run_id>    merge every artifact into results/record/ and data/
