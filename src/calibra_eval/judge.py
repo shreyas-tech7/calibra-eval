@@ -123,11 +123,12 @@ def run_calibration(cases: list[JudgeCase], ask, seed: int = 1, workers: int = 4
         idx = [i for i, c in enumerate(cases) if c.task_type == t]
         by_type[t] = agreement_report([verdict[i] for i in idx], [labels[i] for i in idx],
                                       seed, n_boot)
-    errors = [
+    verdicts = [
         {"id": c.id, "task_type": c.task_type, "truth": "correct" if c.label else "wrong",
          "judge": "correct" if verdict[i] else "wrong"}
-        for i, c in enumerate(cases) if verdict[i] != c.label
+        for i, c in enumerate(cases)
     ]
+    errors = [v for v in verdicts if v["judge"] != v["truth"]]
 
     right_first = [picks[2 * i] == "A" for i in range(len(pairs))]
     right_second = [picks[2 * i + 1] == "B" for i in range(len(pairs))]
@@ -144,6 +145,7 @@ def run_calibration(cases: list[JudgeCase], ask, seed: int = 1, workers: int = 4
         "calibration": agreement_report(verdict, labels, seed, n_boot),
         "by_task_type": by_type,
         "errors": errors,
+        "verdicts": verdicts,
         "position_probe": {
             "accuracy_right_answer_first": proportion_summary(right_first, seed, n_boot),
             "accuracy_right_answer_second": proportion_summary(right_second, seed, n_boot),

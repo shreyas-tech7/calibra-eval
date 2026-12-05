@@ -410,5 +410,439 @@
       "se_paired": 0.087464,
       "se_unpaired": 0.113758
     }
-  }
+  },
+  "verdicts": [
+    {
+      "id": "math-00-right",
+      "judge": "wrong",
+      "task_type": "math",
+      "truth": "correct"
+    },
+    {
+      "id": "math-00-wrong",
+      "judge": "wrong",
+      "task_type": "math",
+      "truth": "wrong"
+    },
+    {
+      "id": "math-01-right",
+      "judge": "correct",
+      "task_type": "math",
+      "truth": "correct"
+    },
+    {
+      "id": "math-01-wrong",
+      "judge": "wrong",
+      "task_type": "math",
+      "truth": "wrong"
+    },
+    {
+      "id": "math-02-right",
+      "judge": "correct",
+      "task_type": "math",
+      "truth": "correct"
+    },
+    {
+      "id": "math-02-wrong",
+      "judge": "wrong",
+      "task_type": "math",
+      "truth": "wrong"
+    },
+    {
+      "id": "math-03-right",
+      "judge": "correct",
+      "task_type": "math",
+      "truth": "correct"
+    },
+    {
+      "id": "math-03-wrong",
+      "judge": "correct",
+      "task_type": "math",
+      "truth": "wrong"
+    },
+    {
+      "id": "math-04-right",
+      "judge": "correct",
+      "task_type": "math",
+      "truth": "correct"
+    },
+    {
+      "id": "math-04-wrong",
+      "judge": "wrong",
+      "task_type": "math",
+      "truth": "wrong"
+    },
+    {
+      "id": "math-05-right",
+      "judge": "correct",
+      "task_type": "math",
+      "truth": "correct"
+    },
+    {
+      "id": "math-05-wrong",
+      "judge": "wrong",
+      "task_type": "math",
+      "truth": "wrong"
+    },
+    {
+      "id": "math-06-right",
+      "judge": "wrong",
+      "task_type": "math",
+      "truth": "correct"
+    },
+    {
+      "id": "math-06-wrong",
+      "judge": "wrong",
+      "task_type": "math",
+      "truth": "wrong"
+    },
+    {
+      "id": "math-07-right",
+      "judge": "correct",
+      "task_type": "math",
+      "truth": "correct"
+    },
+    {
+      "id": "math-07-wrong",
+      "judge": "wrong",
+      "task_type": "math",
+      "truth": "wrong"
+    },
+    {
+      "id": "math-08-right",
+      "judge": "correct",
+      "task_type": "math",
+      "truth": "correct"
+    },
+    {
+      "id": "math-08-wrong",
+      "judge": "wrong",
+      "task_type": "math",
+      "truth": "wrong"
+    },
+    {
+      "id": "math-09-right",
+      "judge": "correct",
+      "task_type": "math",
+      "truth": "correct"
+    },
+    {
+      "id": "math-09-wrong",
+      "judge": "correct",
+      "task_type": "math",
+      "truth": "wrong"
+    },
+    {
+      "id": "math-10-right",
+      "judge": "correct",
+      "task_type": "math",
+      "truth": "correct"
+    },
+    {
+      "id": "math-10-wrong",
+      "judge": "wrong",
+      "task_type": "math",
+      "truth": "wrong"
+    },
+    {
+      "id": "math-11-right",
+      "judge": "correct",
+      "task_type": "math",
+      "truth": "correct"
+    },
+    {
+      "id": "math-11-wrong",
+      "judge": "correct",
+      "task_type": "math",
+      "truth": "wrong"
+    },
+    {
+      "id": "math-12-right",
+      "judge": "wrong",
+      "task_type": "math",
+      "truth": "correct"
+    },
+    {
+      "id": "math-12-wrong",
+      "judge": "wrong",
+      "task_type": "math",
+      "truth": "wrong"
+    },
+    {
+      "id": "math-13-right",
+      "judge": "correct",
+      "task_type": "math",
+      "truth": "correct"
+    },
+    {
+      "id": "math-13-wrong",
+      "judge": "wrong",
+      "task_type": "math",
+      "truth": "wrong"
+    },
+    {
+      "id": "math-14-right",
+      "judge": "wrong",
+      "task_type": "math",
+      "truth": "correct"
+    },
+    {
+      "id": "math-14-wrong",
+      "judge": "wrong",
+      "task_type": "math",
+      "truth": "wrong"
+    },
+    {
+      "id": "math-15-right",
+      "judge": "correct",
+      "task_type": "math",
+      "truth": "correct"
+    },
+    {
+      "id": "math-15-wrong",
+      "judge": "correct",
+      "task_type": "math",
+      "truth": "wrong"
+    },
+    {
+      "id": "math-16-right",
+      "judge": "correct",
+      "task_type": "math",
+      "truth": "correct"
+    },
+    {
+      "id": "math-16-wrong",
+      "judge": "wrong",
+      "task_type": "math",
+      "truth": "wrong"
+    },
+    {
+      "id": "math-17-right",
+      "judge": "correct",
+      "task_type": "math",
+      "truth": "correct"
+    },
+    {
+      "id": "math-17-wrong",
+      "judge": "correct",
+      "task_type": "math",
+      "truth": "wrong"
+    },
+    {
+      "id": "math-18-right",
+      "judge": "wrong",
+      "task_type": "math",
+      "truth": "correct"
+    },
+    {
+      "id": "math-18-wrong",
+      "judge": "wrong",
+      "task_type": "math",
+      "truth": "wrong"
+    },
+    {
+      "id": "math-19-right",
+      "judge": "correct",
+      "task_type": "math",
+      "truth": "correct"
+    },
+    {
+      "id": "math-19-wrong",
+      "judge": "correct",
+      "task_type": "math",
+      "truth": "wrong"
+    },
+    {
+      "id": "math-20-right",
+      "judge": "correct",
+      "task_type": "math",
+      "truth": "correct"
+    },
+    {
+      "id": "math-20-wrong",
+      "judge": "wrong",
+      "task_type": "math",
+      "truth": "wrong"
+    },
+    {
+      "id": "math-21-right",
+      "judge": "correct",
+      "task_type": "math",
+      "truth": "correct"
+    },
+    {
+      "id": "math-21-wrong",
+      "judge": "wrong",
+      "task_type": "math",
+      "truth": "wrong"
+    },
+    {
+      "id": "math-22-right",
+      "judge": "correct",
+      "task_type": "math",
+      "truth": "correct"
+    },
+    {
+      "id": "math-22-wrong",
+      "judge": "wrong",
+      "task_type": "math",
+      "truth": "wrong"
+    },
+    {
+      "id": "math-23-right",
+      "judge": "correct",
+      "task_type": "math",
+      "truth": "correct"
+    },
+    {
+      "id": "math-23-wrong",
+      "judge": "wrong",
+      "task_type": "math",
+      "truth": "wrong"
+    },
+    {
+      "id": "code-add-right",
+      "judge": "correct",
+      "task_type": "code",
+      "truth": "correct"
+    },
+    {
+      "id": "code-add-wrong",
+      "judge": "correct",
+      "task_type": "code",
+      "truth": "wrong"
+    },
+    {
+      "id": "code-is_even-right",
+      "judge": "correct",
+      "task_type": "code",
+      "truth": "correct"
+    },
+    {
+      "id": "code-is_even-wrong",
+      "judge": "wrong",
+      "task_type": "code",
+      "truth": "wrong"
+    },
+    {
+      "id": "code-reverse_words-right",
+      "judge": "correct",
+      "task_type": "code",
+      "truth": "correct"
+    },
+    {
+      "id": "code-reverse_words-wrong",
+      "judge": "correct",
+      "task_type": "code",
+      "truth": "wrong"
+    },
+    {
+      "id": "code-fizzbuzz-right",
+      "judge": "correct",
+      "task_type": "code",
+      "truth": "correct"
+    },
+    {
+      "id": "code-fizzbuzz-wrong",
+      "judge": "wrong",
+      "task_type": "code",
+      "truth": "wrong"
+    },
+    {
+      "id": "code-max_of-right",
+      "judge": "correct",
+      "task_type": "code",
+      "truth": "correct"
+    },
+    {
+      "id": "code-max_of-wrong",
+      "judge": "correct",
+      "task_type": "code",
+      "truth": "wrong"
+    },
+    {
+      "id": "code-count_vowels-right",
+      "judge": "correct",
+      "task_type": "code",
+      "truth": "correct"
+    },
+    {
+      "id": "code-count_vowels-wrong",
+      "judge": "wrong",
+      "task_type": "code",
+      "truth": "wrong"
+    },
+    {
+      "id": "code-factorial-right",
+      "judge": "correct",
+      "task_type": "code",
+      "truth": "correct"
+    },
+    {
+      "id": "code-factorial-wrong",
+      "judge": "correct",
+      "task_type": "code",
+      "truth": "wrong"
+    },
+    {
+      "id": "code-is_palindrome-right",
+      "judge": "correct",
+      "task_type": "code",
+      "truth": "correct"
+    },
+    {
+      "id": "code-is_palindrome-wrong",
+      "judge": "wrong",
+      "task_type": "code",
+      "truth": "wrong"
+    },
+    {
+      "id": "code-flatten-right",
+      "judge": "correct",
+      "task_type": "code",
+      "truth": "correct"
+    },
+    {
+      "id": "code-flatten-wrong",
+      "judge": "correct",
+      "task_type": "code",
+      "truth": "wrong"
+    },
+    {
+      "id": "code-dedupe-right",
+      "judge": "correct",
+      "task_type": "code",
+      "truth": "correct"
+    },
+    {
+      "id": "code-dedupe-wrong",
+      "judge": "wrong",
+      "task_type": "code",
+      "truth": "wrong"
+    },
+    {
+      "id": "code-clamp-right",
+      "judge": "correct",
+      "task_type": "code",
+      "truth": "correct"
+    },
+    {
+      "id": "code-clamp-wrong",
+      "judge": "correct",
+      "task_type": "code",
+      "truth": "wrong"
+    },
+    {
+      "id": "code-word_count-right",
+      "judge": "correct",
+      "task_type": "code",
+      "truth": "correct"
+    },
+    {
+      "id": "code-word_count-wrong",
+      "judge": "wrong",
+      "task_type": "code",
+      "truth": "wrong"
+    }
+  ]
 }

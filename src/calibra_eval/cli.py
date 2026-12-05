@@ -25,6 +25,18 @@ def cmd_run(args) -> int:
     return 0
 
 
+def cmd_diff(args) -> int:
+    import json
+
+    from .diff import diff_results, render
+
+    a = json.loads(Path(args.files[0]).read_text(encoding="utf-8"))
+    b = json.loads(Path(args.files[1]).read_text(encoding="utf-8")) if len(args.files) > 1 else a
+    d = diff_results(a, b, args.target_a, args.target_b, args.seed, args.n_boot)
+    print(json.dumps(d, indent=2) if args.json else render(d))
+    return 0
+
+
 def cmd_report(args) -> int:
     results = load_results(args.results)
     print(terminal_report(results))
@@ -76,6 +88,15 @@ def main(argv=None) -> int:
     rd.add_argument("--results", default="results")
     rd.add_argument("--check", action="store_true", help="exit 1 if the README is out of date")
     rd.set_defaults(fn=cmd_readme)
+
+    df = sub.add_parser("diff", help="compare two result files on the same items (paired)")
+    df.add_argument("files", nargs="+", help="a.json [b.json]; one eval file compares its two targets")
+    df.add_argument("--target-a", default=None)
+    df.add_argument("--target-b", default=None)
+    df.add_argument("--seed", type=int, default=1)
+    df.add_argument("--n-boot", type=int, default=2000)
+    df.add_argument("--json", action="store_true", help="print JSON instead of text")
+    df.set_defaults(fn=cmd_diff)
 
     pc = sub.add_parser("pr-comment", help="render the pull request comment body")
     pc.add_argument("--results", default="results")

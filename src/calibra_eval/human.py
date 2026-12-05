@@ -126,7 +126,8 @@ def run_human_pairs(votes: list[dict], ask, seed: int = 1, workers: int = 4,
         "kappa_with_ties": summary(kappa, cohen_kappa(j_codes, h_codes), len(votes)),
         "by_category": by_cat,
         "gpt4_on_same_votes": reference,
-        "votes": [{"id": v["id"], "category": v["category"], "human": h, "judge": j or "unreadable"}
+        "votes": [{"id": v["id"], "question_id": v["question_id"], "category": v["category"],
+                   "human": h, "judge": j or "unreadable"}
                   for v, h, j in zip(votes, human, judge, strict=True)],
     }
     return report, [asdict(o) for o in outs]
