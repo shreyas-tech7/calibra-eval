@@ -89,9 +89,13 @@ class ModelTarget:
             client = FakeModel.from_bank_file(self.model, base / bank if bank else None)
         else:
             base_url = spec.get("base_url") or os.environ.get("LLM_BASE_URL", "")
-            if not base_url:
+            if base_url:
+                timeout = float(spec.get("timeout_s", os.environ.get("CALIBRA_TIMEOUT_S", "60")))
+                client = OpenAICompatible(base_url, spec.get("api_key_env", "LLM_API_KEY"), timeout_s=timeout)
+            elif mode == "replay":
+                client = None  # replay never calls the model, so it needs no endpoint
+            else:
                 raise ValueError("model target needs base_url or LLM_BASE_URL")
-            client = OpenAICompatible(base_url, spec.get("api_key_env", "LLM_API_KEY"))
         self.call = CachedModel(client, store, mode, recorded_on)
 
     def request(self, case_input, sample: int) -> dict:

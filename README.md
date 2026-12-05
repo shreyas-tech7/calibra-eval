@@ -135,7 +135,7 @@ Token counts for fake models are word counts, not real tokens. No price table is
 | code_tasks | fake:coder-strong | 80 | 55.9 | no (word count) | 0.029 | no price set |
 | code_tasks | fake:coder-weak | 80 | 54.5 | no (word count) | 0.025 | no price set |
 | json_extract | fake:extractor | 60 | 47.4 | no (word count) | 0.009 | no price set |
-| judge_calibration | fake:judge-sim | 216 | 249.8 | no (word count) | 0.029 | no price set |
+| judge_calibration | fake:judge-sim | 360 | 510.0 | no (word count) | 0.029 | no price set |
 <!-- calibra:cost:end -->
 
 ## Run it in 10 minutes

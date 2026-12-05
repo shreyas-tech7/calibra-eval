@@ -37,6 +37,8 @@ def test_model_target_needs_store_and_url(tmp_path, monkeypatch):
         make_target({"type": "model", "model": "fake:extractor"}, tmp_path)
     monkeypatch.delenv("LLM_BASE_URL", raising=False)
     with pytest.raises(ValueError, match="base_url"):
-        make_target({"type": "model", "model": "real-model"}, tmp_path, FixtureStore("x"))
+        make_target({"type": "model", "model": "real-model"}, tmp_path, FixtureStore("x"), "record")
+    # Replay never calls the model, so a committed cache replays with no endpoint set.
+    make_target({"type": "model", "model": "real-model"}, tmp_path, FixtureStore("x"), "replay")
     with pytest.raises(ValueError):
         make_target({"type": "rpc"}, tmp_path)

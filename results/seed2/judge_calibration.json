@@ -71,16 +71,16 @@
     "n": 72
   },
   "cost": {
-    "calls": 216,
-    "completion_tokens": 216,
+    "calls": 360,
+    "completion_tokens": 360,
     "cost_usd": null,
     "cost_usd_per_task": null,
-    "latency_ms_mean": 8.556356,
-    "latency_ms_p50": 0.036,
-    "latency_ms_p95": 39.8395,
-    "prompt_tokens": 17772,
+    "latency_ms_mean": 10.157306,
+    "latency_ms_p50": 0.032,
+    "latency_ms_p95": 45.06165,
+    "prompt_tokens": 36360,
     "tokens_exact": false,
-    "tokens_per_task": 249.833333
+    "tokens_per_task": 510.0
   },
   "description": "72 graded answers (24 math and 12 code questions, one right and one wrong answer each). Labels come from checkers.",
   "errors": [
@@ -189,6 +189,7 @@
   ],
   "invalid_verdicts": 0,
   "judge": {
+    "info": null,
     "kind": "fake",
     "model": "fake:judge-sim",
     "name": "judge"
@@ -275,6 +276,48 @@
   ],
   "seed": 2,
   "suite": "judge_calibration",
+  "verbosity_pairs": {
+    "pad_chars": 307,
+    "prefers_longer": {
+      "ci95_bootstrap": [
+        0.5,
+        0.5
+      ],
+      "ci95_normal": [
+        0.5,
+        0.5
+      ],
+      "n": 72,
+      "se": 0.0,
+      "value": 0.5
+    },
+    "prefers_longer_right": {
+      "ci95_bootstrap": [
+        0.5,
+        0.5
+      ],
+      "ci95_normal": [
+        0.5,
+        0.5
+      ],
+      "n": 36,
+      "se": 0.0,
+      "value": 0.5
+    },
+    "prefers_longer_wrong": {
+      "ci95_bootstrap": [
+        0.5,
+        0.5
+      ],
+      "ci95_normal": [
+        0.5,
+        0.5
+      ],
+      "n": 36,
+      "se": 0.0,
+      "value": 0.5
+    }
+  },
   "verbosity_probe": {
     "accept_right_padded": {
       "ci95_bootstrap": [

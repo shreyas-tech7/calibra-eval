@@ -144,3 +144,56 @@ def proportion_summary(values, seed: int = 1, n_boot: int = 2000) -> dict:
         "ci95_bootstrap": bootstrap_ci(np.asarray(values, dtype=float), np.mean, n_boot, seed),
         "n": len(values),
     }
+
+
+def _percentile(stats, alpha: float):
+    s = np.asarray(stats, dtype=float)
+    s = s[~np.isnan(s)]
+    if s.size == 0:
+        return None
+    lo, hi = np.quantile(s, [alpha / 2, 1 - alpha / 2])
+    return [float(lo), float(hi)]
+
+
+def cluster_bootstrap_ci(clusters, statistic, n_boot: int = 2000, seed: int = 1, alpha: float = 0.05):
+    """Resample whole clusters (for example every vote or sample of one question) with replacement.
+    `statistic(idx)` gets an index array of rows. Resamples that give NaN are dropped."""
+    labels = np.asarray(clusters)
+    if labels.size == 0:
+        raise ValueError("no data")
+    groups = [np.flatnonzero(labels == c) for c in dict.fromkeys(labels.tolist())]
+    rng = np.random.default_rng(seed)
+    stats = np.empty(n_boot)
+    for i in range(n_boot):
+        picks = rng.integers(0, len(groups), len(groups))
+        stats[i] = statistic(np.concatenate([groups[g] for g in picks]))
+    return _percentile(stats, alpha)
+
+
+def stratified_bootstrap_ci(strata, statistic, n_boot: int = 2000, seed: int = 1, alpha: float = 0.05):
+    """Resample rows within each stratum (for example task type), so every resample keeps the
+    stratum sizes. `statistic(idx)` gets an index array of rows."""
+    labels = np.asarray(strata)
+    if labels.size == 0:
+        raise ValueError("no data")
+    groups = [np.flatnonzero(labels == s) for s in dict.fromkeys(labels.tolist())]
+    rng = np.random.default_rng(seed)
+    stats = np.empty(n_boot)
+    for i in range(n_boot):
+        stats[i] = statistic(np.concatenate([g[rng.integers(0, g.size, g.size)] for g in groups]))
+    return _percentile(stats, alpha)
+
+
+def mcnemar_exact(a, b) -> dict:
+    """Exact McNemar test for two systems scored right or wrong on the same items.
+    Only the discordant items count: b01 = a right and b wrong, b10 = a wrong and b right."""
+    a = np.asarray(a, dtype=bool)
+    b = np.asarray(b, dtype=bool)
+    if a.shape != b.shape:
+        raise ValueError("a and b must score the same items")
+    b01 = int(np.sum(a & ~b))
+    b10 = int(np.sum(~a & b))
+    n = b01 + b10
+    k = min(b01, b10)
+    p = 1.0 if n == 0 else min(1.0, 2 * sum(math.comb(n, i) for i in range(k + 1)) / 2**n)
+    return {"a_only": b01, "b_only": b10, "p_value": p}

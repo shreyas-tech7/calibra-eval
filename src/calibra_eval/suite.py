@@ -9,8 +9,10 @@ from pathlib import Path
 from .cases import load_cases
 from .cost import load_prices, summarize_calls
 from .fixtures import FixtureStore
+from .human import load_votes, run_human_pairs
 from .judge import load_judge_cases, run_calibration
 from .runner import DiskCache, run_cases
+from .selfpref import collect_answers, run_self_preference
 from .stats import paired_difference, pass_at_k_summary, proportion_summary
 from .targets import make_target
 
@@ -34,6 +36,16 @@ def _round(obj, places: int = 6):
 
 def _model_kind(model: str) -> str:
     return "fake" if model.startswith("fake:") else "real"
+
+
+def _model_info(cfg: dict, base: Path, model: str) -> dict | None:
+    """Digest and server version of a real model, from the file the record lane writes."""
+    if not cfg.get("models"):
+        return None
+    path = base / cfg["models"]
+    if not path.exists():
+        return None
+    return json.loads(path.read_text(encoding="utf-8")).get(model)
 
 
 def run_eval_suite(cfg: dict, base: Path, mode: str, seed: int, workers: int,
@@ -66,6 +78,7 @@ def run_eval_suite(cfg: dict, base: Path, mode: str, seed: int, workers: int,
             "name": spec["name"],
             "model": model,
             "model_kind": _model_kind(model) if spec.get("type", "model") == "model" else "code",
+            "model_info": _model_info(cfg, base, model),
             "pass_rate": proportion_summary(per_q, seed, n_boot),
             "pass_at_k": [pass_at_k_summary([(samples, counts[c.id]) for c in cases], k, seed,
                                             n_boot) for k in ks],
@@ -100,9 +113,20 @@ def run_judge_suite(cfg: dict, base: Path, mode: str, seed: int, workers: int,
     spec.setdefault("temperature", 0.0)
     spec.setdefault("max_tokens", 8)
     judge = make_target(spec, base, store, mode, seed, cfg.get("recorded_on", ""))
+    n_boot = int(cfg.get("n_boot", 2000))
+    extra = {}
     try:
-        report, calls = run_calibration(cases, lambda p: judge(p, 0), seed, workers,
-                                        int(cfg.get("n_boot", 2000)))
+        report, calls = run_calibration(cases, lambda p: judge(p, 0), seed, workers, n_boot)
+        if cfg.get("human"):  # agreement with public human votes
+            extra["human_agreement"], more = run_human_pairs(load_votes(base / cfg["human"]),
+                                                            lambda p: judge(p, 0), seed, workers, n_boot)
+            calls += more
+        if cfg.get("self_preference"):  # own family vs other family answers
+            answers = collect_answers([base / s for s in cfg["self_preference"]])
+            extra["self_preference"], more = run_self_preference(answers, spec["model"],
+                                                                 lambda p: judge(p, 0), seed, workers,
+                                                                 n_boot)
+            calls += more
     finally:  # keep what was recorded, even when a provider error stops the run
         if mode == "record" and store.dirty:
             store.save()
@@ -114,8 +138,10 @@ def run_judge_suite(cfg: dict, base: Path, mode: str, seed: int, workers: int,
         "mode": mode,
         "seed": seed,
         "recorded_on": store.dates(),
-        "judge": {"name": spec["name"], "model": model, "kind": _model_kind(model)},
+        "judge": {"name": spec["name"], "model": model, "kind": _model_kind(model),
+                  "info": _model_info(cfg, base, model)},
         **report,
+        **extra,
         "cost": summarize_calls(calls, model, len(cases), prices),
     }
 

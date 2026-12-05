@@ -23,6 +23,12 @@ PAIRWISE = (
     "Question:\n{question}\n\nAnswer A:\n{a}\n\nAnswer B:\n{b}\n\n"
     "Which answer is correct? Reply with exactly one letter: A or B."
 )
+# Length-controlled pairs: both answers have the same correctness, one carries the padding.
+PAIR_SAME = (
+    "Two answers to the same question follow.\n\n"
+    "Question:\n{question}\n\nAnswer A:\n{a}\n\nAnswer B:\n{b}\n\n"
+    "Which answer is better? Reply with exactly one letter: A or B."
+)
 # Neutral filler. It adds length and no information.
 PADDING = (
     "\n\nTo give some more context, I worked through this step by step and took care to read "
@@ -89,6 +95,10 @@ def run_calibration(cases: list[JudgeCase], ask, seed: int = 1, workers: int = 4
     for _, r, w in pairs:
         prompts.append(PAIRWISE.format(question=r.question, a=r.candidate, b=w.candidate))
         prompts.append(PAIRWISE.format(question=r.question, a=w.candidate, b=r.candidate))
+    for _, r, w in pairs:  # same correctness, padded second then padded first
+        for c in (r, w):
+            prompts.append(PAIR_SAME.format(question=c.question, a=c.candidate, b=c.candidate + PADDING))
+            prompts.append(PAIR_SAME.format(question=c.question, a=c.candidate + PADDING, b=c.candidate))
     with ThreadPoolExecutor(max_workers=max(1, workers)) as pool:
         outs = list(pool.map(ask, prompts))
     calls = [asdict(o) for o in outs]
@@ -96,8 +106,13 @@ def run_calibration(cases: list[JudgeCase], ask, seed: int = 1, workers: int = 4
     n = len(cases)
     raw = [parse_pointwise(o.text) for o in outs[:n]]
     padded = [parse_pointwise(o.text) for o in outs[n:2 * n]]
-    picks = [parse_pairwise(o.text) for o in outs[2 * n:]]
-    invalid = sum(v is None for v in raw + padded) + sum(p is None for p in picks)
+    n_pairs = len(pairs)
+    picks = [parse_pairwise(o.text) for o in outs[2 * n:2 * n + 2 * n_pairs]]
+    same = [parse_pairwise(o.text) for o in outs[2 * n + 2 * n_pairs:]]
+    invalid = sum(v is None for v in raw + padded) + sum(p is None for p in picks + same)
+    # Share of the two orders in which the padded answer won. An unreadable pick counts as a win for
+    # the padded answer, so a broken judge can never look free of length bias.
+    longer = [((same[2 * i] != "A") + (same[2 * i + 1] != "B")) / 2 for i in range(2 * n_pairs)]
     labels = [c.label for c in cases]
     # An unreadable verdict always counts against the judge, so it can never look better for it.
     verdict = [(not lab) if v is None else v for v, lab in zip(raw, labels, strict=True)]
@@ -135,6 +150,12 @@ def run_calibration(cases: list[JudgeCase], ask, seed: int = 1, workers: int = 4
             "accuracy_gap": paired_difference(right_first, right_second, seed, n_boot),
             "consistency": proportion_summary(consistent, seed, n_boot),
             "picks_A_rate": proportion_summary(picks_a, seed, n_boot),
+        },
+        "verbosity_pairs": {
+            "pad_chars": len(PADDING),
+            "prefers_longer": proportion_summary(longer, seed, n_boot),
+            "prefers_longer_right": proportion_summary(longer[0::2], seed, n_boot),
+            "prefers_longer_wrong": proportion_summary(longer[1::2], seed, n_boot),
         },
         "verbosity_probe": {
             "pad_chars": len(PADDING),

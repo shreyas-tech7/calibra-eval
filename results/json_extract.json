@@ -107,6 +107,7 @@
         "tokens_per_task": 47.4
       },
       "model": "fake:extractor",
+      "model_info": null,
       "model_kind": "fake",
       "name": "extractor",
       "pass_at_k": [

@@ -1,6 +1,8 @@
 """Record and replay. Each model call is saved under the SHA-256 of its canonical request."""
 
+import gzip
 import json
+import os
 import threading
 import time
 from pathlib import Path
@@ -21,7 +23,10 @@ class FixtureStore:
         self._items: dict[str, dict] = {}
         self.dirty = False
         if self.path.exists():
-            for line in self.path.read_text(encoding="utf-8").splitlines():
+            raw = self.path.read_bytes()
+            if self.path.suffix == ".gz":
+                raw = gzip.decompress(raw)
+            for line in raw.decode("utf-8").splitlines():
                 if line.strip():
                     item = json.loads(line)
                     self._items[item["key"]] = item
@@ -54,8 +59,23 @@ class FixtureStore:
         with self._lock:
             self.path.parent.mkdir(parents=True, exist_ok=True)
             lines = [canonical_json(self._items[k]) for k in sorted(self._items)]
-            self.path.write_text("\n".join(lines) + ("\n" if lines else ""), encoding="utf-8")
+            data = ("\n".join(lines) + ("\n" if lines else "")).encode("utf-8")
+            if self.path.suffix == ".gz":  # mtime 0, so the bytes match on every machine
+                data = gzip.compress(data, compresslevel=9, mtime=0)
+            self.path.write_bytes(data)
             self.dirty = False
+
+
+def _shard() -> tuple[int, int] | None:
+    """CALIBRA_SHARD="i/n" makes record mode call the model only for requests whose key falls in
+    share i of n. Parallel record jobs split one suite this way. Their reports are partial."""
+    value = os.environ.get("CALIBRA_SHARD", "")
+    if not value:
+        return None
+    i, n = (int(x) for x in value.split("/"))
+    if not 0 <= i < n:
+        raise ValueError(f"CALIBRA_SHARD must be i/n with 0 <= i < n, got {value!r}")
+    return i, n
 
 
 class CachedModel:
@@ -68,6 +88,7 @@ class CachedModel:
         self.store = store
         self.mode = mode
         self.recorded_on = recorded_on or time.strftime("%Y-%m-%d", time.gmtime())
+        self.shard = _shard() if mode == "record" else None
 
     def __call__(self, request: dict) -> dict:
         if request in self.store:
@@ -77,6 +98,8 @@ class CachedModel:
                 f"replay mode: no fixture for request key {request_key(request)}. "
                 "Run with --record to create it."
             )
+        if self.shard and int(request_key(request), 16) % self.shard[1] != self.shard[0]:
+            return {"text": "", "model": request.get("model", ""), "skipped": True}
         start = time.perf_counter()
         response = self.client(request)
         response = dict(response)
