@@ -42,6 +42,10 @@ Best judge against the runner-up, paired on the same items:
 | `llama3.2:3b` | 0.694 [0.556, 0.833] | 0.847 [0.778, 0.917] | 0.000 [0.000, 0.000] (n=1) | wrong +0.056 [+0.000, +0.139], right -0.083 [-0.167, +0.000] | 0.000 [0.000, 0.000] (right answers only) | prefers the first slot, too few order-consistent pairs to test length in pairs (n=1), padding does not clearly change its accept rate, accepts every right answer from both families, so self-preference is not measurable here, too few wrong answers (llama 0, qwen 3) |
 | `qwen2.5:3b` | 0.389 [0.222, 0.556] | 0.306 [0.222, 0.389] | 0.524 [0.278, 0.789] (n=21) | wrong +0.167 [+0.056, +0.306], right +0.139 [+0.028, +0.250] | 0.000 [0.000, 0.000] (right answers only) | prefers the second slot, no length preference in pairs, padding raises its accept rate on wrong and right answers, accepts every right answer from both families, so self-preference is not measurable here, too few wrong answers (llama 0, qwen 3) |
 
+### Ensembles
+
+No ensemble results yet.
+
 ### Real answer models
 
 **code_tasks_real**: 16 cases, 1 samples each, seed 1, recorded 2026-12-05, replay mode. Source: `results/real/code_tasks_real.json`.

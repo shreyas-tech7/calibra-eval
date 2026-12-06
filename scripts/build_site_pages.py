@@ -24,6 +24,7 @@ sys.path.insert(0, str(ROOT / "src"))
 
 from calibra_eval import cli  # noqa: E402
 from calibra_eval.card import card_markdown, judge_card, slug  # noqa: E402
+from calibra_eval.readme import load_ensembles  # noqa: E402
 from calibra_eval.realreport import load_reference, real_markdown  # noqa: E402
 from calibra_eval.report import load_results, md_table, results_markdown, val_ci  # noqa: E402
 from calibra_eval.suite import _round  # noqa: E402
@@ -42,7 +43,7 @@ def results_page(root: Path = ROOT) -> str:
                   "Recorded by the record lane with Ollama on GitHub's runners. Replay with "
                   "`calibra run --out results/real examples/real/*.toml`.", ""]
         ref = load_reference(ROOT / "examples/real/paper_reference.json")
-        body = real_markdown(load_results(real_dir), ref)
+        body = real_markdown(load_results(real_dir), ref, load_ensembles(real_dir))
         body = re.sub(r"^## ", "### ", body, flags=re.M)
         parts += [body.replace("](results/", "](" + BLOB + "results/"), ""]
     parts += ["## Scripted harness checks", "",

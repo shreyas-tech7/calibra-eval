@@ -149,3 +149,32 @@ def test_judge_table_shows_the_unreadable_rate_over_every_checker_label_call():
     table = rr.judge_table([judge("m", 0.5)])
     assert "Unreadable verdict rate" in table
     assert "0.025 (9 of 360)" in table
+
+
+def _ensembles():
+    cost = {"calls": 6, "prompt_tokens": 3000.4, "completion_tokens": 15.0, "latency_s": 25.26}
+    one = {"calls": 2, "prompt_tokens": 1000.0, "completion_tokens": 5.0, "latency_s": 9.0}
+    row = {"name": "majority of three", "rule": "majority", "members": ["a", "b", "c"],
+           "agreement_with_ties": cluster(0.5, 0.45, 0.55),
+           "agreement_without_ties": {"value": 0.8, "n": 100},
+           "vs_best_single": {"diff": 0.02, "ci95": [-0.03, 0.07], "mcnemar": {"p_value": 0.5}},
+           "cost_per_verdict": cost}
+    worse = {**row, "name": "swap average", "rule": "swap_average",
+             "vs_best_single": {"diff": -0.1, "ci95": [-0.15, -0.05], "mcnemar": {"p_value": 0.0001}}}
+    return {"kind": "ensemble", "n_votes": 400,
+            "best_single": {"model": "a", "agreement_with_ties": cluster(0.48, 0.43, 0.53),
+                            "cost_per_verdict": one},
+            "ensembles": [row, worse]}
+
+
+def test_ensemble_table_compares_each_ensemble_with_the_best_single_judge():
+    """Broken case: an ensemble that costs three times more shown without its price or its paired gap."""
+    text = rr.ensemble_table(_ensembles())
+    assert "400" in text and "best single judge, `a`" in text
+    assert "+0.020 [-0.030, +0.070], p = 0.500" in text and "no clear difference" in text
+    assert "-0.100 [-0.150, -0.050], p < 0.001" in text and "worse than the best single judge" in text
+    assert "6 calls, 3015 tokens, 25.3 s" in text and "2 calls, 1005 tokens, 9.0 s" in text
+
+
+def test_ensemble_table_says_when_nothing_is_measured():
+    assert rr.ensemble_table(None) == "No ensemble results yet."

@@ -71,6 +71,14 @@ Position: the same pair shown in both orders. Length in pairs: two answers of eq
 | `qwen2.5:3b` | 0.389 [0.222, 0.556] | 0.306 [0.222, 0.389] | 0.524 [0.278, 0.789] (n=21) | wrong +0.167 [+0.056, +0.306], right +0.139 [+0.028, +0.250] | 0.000 [0.000, 0.000] (right answers only) | prefers the second slot, no length preference in pairs, padding raises its accept rate on wrong and right answers, accepts every right answer from both families, so self-preference is not measurable here, too few wrong answers (llama 0, qwen 3) |
 <!-- calibra:real-bias:end -->
 
+### Ensembles
+
+Majority of three judges, and a swap-and-average over members and both answer orders, scored on the same human votes as the single judges. Members were fixed before the run. Written by `calibra ensemble` from the committed verdicts, so it costs no new model calls.
+
+<!-- calibra:real-ensembles:start -->
+No ensemble results yet.
+<!-- calibra:real-ensembles:end -->
+
 ## Outside check
 
 Each judge against the human pick on a seeded sample of first-turn votes from [`lmsys/mt_bench_human_judgments`](https://huggingface.co/datasets/lmsys/mt_bench_human_judgments) (CC BY 4.0, see [docs/DATA.md](docs/DATA.md)), next to the agreement the source paper reports. Intervals resample whole questions, because one question carries several votes. A verdict that flips when the answers swap counts as a tie, as in the paper's S1 setup.

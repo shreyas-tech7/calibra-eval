@@ -228,6 +228,37 @@ def bias_table(judges: list[dict[str, Any]]) -> str:
     return md_table(head, rows)
 
 
+def _price(cost: dict[str, Any]) -> str:
+    tokens = cost["prompt_tokens"] + cost["completion_tokens"]
+    return f"{cost['calls']} calls, {tokens:.0f} tokens, {cost['latency_s']:.1f} s"
+
+
+def ensemble_table(ens: dict[str, Any] | None) -> str:
+    """Every ensemble next to the best single judge: agreement, paired gap and price per verdict."""
+    if not ens:
+        return "No ensemble results yet."
+    key = "ci95_cluster_bootstrap"
+    best = ens["best_single"]
+    head = ["Judge or ensemble", "Members", "Agreement S1 (95% CI)", "Minus best single (95% CI), McNemar",
+            "Cost per verdict", "Verdict"]
+    rows = [[f"best single judge, `{best['model']}`", "1", _vc(best["agreement_with_ties"], key), "n/a",
+             _price(best["cost_per_verdict"]), "the bar to beat"]]
+    for e in ens["ensembles"]:
+        d = e["vs_best_single"]
+        lo, hi = d["ci95"]
+        p = d["mcnemar"]["p_value"]
+        p_text = "p < 0.001" if p < 0.001 else f"p = {p:.3f}"
+        word = ("better than the best single judge" if lo > 0 else
+                "worse than the best single judge" if hi < 0 else "no clear difference")
+        rows.append([e["name"], ", ".join(f"`{m}`" for m in e["members"]),
+                     _vc(e["agreement_with_ties"], key),
+                     f"{d['diff']:+.3f} [{lo:+.3f}, {hi:+.3f}], {p_text}",
+                     _price(e["cost_per_verdict"]), word])
+    note = (f"{ens['n_votes']} human votes, the same for every row. Time is the sum of recorded call "
+            "latency on a GitHub runner CPU.")
+    return md_table(head, rows) + "\n\n" + note
+
+
 def best_human(judges: list[dict[str, Any]]) -> dict[str, Any] | None:
     have = [r for r in judges if r.get("human_agreement")]
     if not have:
@@ -274,7 +305,8 @@ def answers_markdown(results: list[dict[str, Any]]) -> str:
     return results_markdown(evals) if evals else "No real answer-model results yet."
 
 
-def real_markdown(results: list[dict[str, Any]], ref: dict[str, Any] | None = None) -> str:
+def real_markdown(results: list[dict[str, Any]], ref: dict[str, Any] | None = None,
+                  ensembles: dict[str, Any] | None = None) -> str:
     """The whole real-model section, for the docs site results page."""
     judges = judges_of(results)
     if not judges and not [r for r in results if r["kind"] == "eval"]:
@@ -283,5 +315,6 @@ def real_markdown(results: list[dict[str, Any]], ref: dict[str, Any] | None = No
              human_table(judges, ref), judge_vs_judge(judges),
              "## Real judges against checker labels", judge_table(judges),
              "## Bias table", bias_table(judges),
+             "## Ensembles", ensemble_table(ensembles),
              "## Real answer models", answers_markdown(results)]
     return "\n\n".join(p for p in parts if p)
