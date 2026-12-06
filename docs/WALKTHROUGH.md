@@ -62,13 +62,20 @@ saved answers back to the repo, so anyone can replay the real results with no ke
   not look biased.
 - `diff.py` compares two judges or two eval runs on the same items. It uses a paired bootstrap
   and an exact McNemar test.
-- `realreport.py` writes the real-model tables: judges against checker labels, the outside check
-  and the bias table. The paper values come from `examples/real/paper_reference.json`.
+- `ensemble.py` combines saved judge verdicts into majority and swap-and-average ensembles. It
+  compares each with the best single judge under the same rule. It makes no model calls.
+- `card.py` writes a one page judge card. Each line about what to use the judge for comes from a
+  rule on an interval, and the card prints the rules.
+- `inspect_io.py` reads and writes Inspect AI `.json` logs. It does not need Inspect installed.
+- `realreport.py` writes the real-model tables: judges against checker labels, the outside check,
+  the bias table, ensembles and tricky pairs. The paper values come from
+  `examples/real/paper_reference.json`.
 - `cost.py` adds up tokens and timings. It adds dollars only if you give it a price table.
 - `suite.py` reads a suite TOML file and ties everything together.
 - `report.py` turns result files into tables: terminal, Markdown, HTML and the PR comment.
 - `readme.py` rewrites the README tables between marker comments.
-- `cli.py` is the `calibra` command: `run`, `diff`, `report`, `readme` and `pr-comment`.
+- `cli.py` is the `calibra` command: `run`, `report`, `readme`, `diff`, `ensemble`, `card`,
+  `import-inspect`, `export-inspect` and `pr-comment`.
 
 ## Examples: `examples/`
 
@@ -78,8 +85,10 @@ saved answers back to the repo, so anyone can replay the real results with no ke
 - `judge_calibration/` has 72 graded answers: 24 math and 12 code questions, each with one right
   and one wrong answer. Checkers made the labels. `suite.real.toml` is ready for a real judge.
 - Each `fixtures.jsonl` holds the saved fake-model answers.
-- `real/` holds the real-model suites. `code_tasks.toml` and `math.toml` have two open models
-  answer checker-graded tasks. Each `judge_*.toml` runs one real judge.
+- `real/` holds the real-model suites. `code_tasks.toml`, `math.toml` and `math_hard.toml` have
+  two open models answer checker-graded tasks. The hard arithmetic is in `math_hard_cases.jsonl`,
+  with answers computed by code. Each `judge_*.toml` runs one real judge. `tricky_pairs.jsonl`
+  holds twenty pairs with a known winner. `ensembles.json` names the ensemble members.
   `record_request.json` starts a record run when its `run_id` changes.
   `paper_reference.json` holds the paper's agreement numbers and their source.
 
@@ -99,6 +108,10 @@ saved answers back to the repo, so anyone can replay the real results with no ke
 - `test_readme_sync.py` fails if a README number does not match the results.
 - `test_repo_quality.py` checks the README order, required files and writing rules.
 - `evals/` holds checker cases for the checkers themselves.
+- `test_writeup_numbers.py` fails if a decimal in `docs/writeup.md` does not come from a file
+  that its paragraph links.
+- `test_record_cases.py` checks the hard arithmetic answers and the tricky pairs.
+- `fixtures/inspect_log.json` is a small real Inspect log made with Inspect's mock model.
 - `test_properties.py` uses Hypothesis to throw random inputs at the parsers and statistics.
 - `test_bootstrap_coverage.py` checks that 95% intervals cover a known answer about 95% of the time.
 - `test_stats_contract.py` pins output keys, defaults and edge cases found by mutation testing.
@@ -109,6 +122,8 @@ saved answers back to the repo, so anyone can replay the real results with no ke
 - `build_examples.py` writes the example cases and answer banks. It checks every label.
 - `replay_twice.sh` replays all suites twice and compares the bytes.
 - `mutation_check.py` breaks the code on purpose and checks that the tests notice.
+- `build_real_cases.py` writes the real-model task cases, with every answer computed by code.
+- `check_inspect_format.py` checks the Inspect import and export against the real library.
 - `check_features.py` runs the steps of every feature in `feature_list.json`.
 - `check_links.py` checks links in Markdown and HTML files.
 - `make_social_preview.py` draws `docs/social-preview.png`.
@@ -127,6 +142,7 @@ saved answers back to the repo, so anyone can replay the real results with no ke
 - `index.md`, `quickstart.md`, `results.md`, `cli.md`, `DESIGN.md`, `RUNBOOK.md`, `DATA.md`,
   `TOOLING.md` and `writeup.md` make the docs site. `explorer/` is the judge explorer page.
 - `report.html` is the old single results page. It still opens from disk.
+- `cards/` holds one judge card per recorded judge.
 - `DEMO.md` is a real terminal transcript. `demo.gif` is the recording in the README.
 - `ENVIRONMENT.md` records the build machine.
 - `INTERVIEW_QA.md` has questions and answers about the design.
