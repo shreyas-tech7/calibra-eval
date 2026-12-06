@@ -112,10 +112,20 @@ def cmd_pr_comment(args: argparse.Namespace) -> int:
     return 0
 
 
+class _CommandList(argparse.HelpFormatter):
+    """A fixed help column. Python before 3.13 measures the command names without their indent, so
+    the longest one wraps there and not on 3.13, and the CLI reference page is checked byte for byte."""
+
+    def __init__(self, prog: str) -> None:
+        super().__init__(prog)
+        self._action_max_length = 20
+
+
 def main(argv: list[str] | None = None) -> int:
-    p = argparse.ArgumentParser(prog="calibra", description=__doc__)
+    p = argparse.ArgumentParser(prog="calibra", description=__doc__, formatter_class=_CommandList)
     p.add_argument("--version", action="version", version=f"calibra-eval {__version__}")
-    sub = p.add_subparsers(dest="cmd", required=True)
+    # A short metavar keeps the usage line the same on every Python version (the CLI page is checked).
+    sub = p.add_subparsers(dest="cmd", required=True, metavar="command")
 
     r = sub.add_parser("run", help="run suites (replay from fixtures by default)")
     r.add_argument("suites", nargs="+", help="suite TOML files")

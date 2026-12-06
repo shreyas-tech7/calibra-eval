@@ -5,26 +5,25 @@ Generated from the `calibra` argparse help by `scripts/build_site_pages.py`.
 ## calibra
 
 ```text
-usage: calibra [-h] [--version]
-               {run,report,readme,diff,ensemble,card,import-inspect,export-inspect,pr-comment} ...
+usage: calibra [-h] [--version] command ...
 
 The `calibra` command.
 
 positional arguments:
-  {run,report,readme,diff,ensemble,card,import-inspect,export-inspect,pr-comment}
-    run                 run suites (replay from fixtures by default)
-    report              print tables from result files, optionally write HTML
-    readme              write the README tables from the result files
-    diff                compare two result files on the same items (paired)
-    ensemble            compare judge ensembles with the best single judge
-    card                write a one page judge card (Markdown and JSON)
-    import-inspect      turn an Inspect AI .json eval log into a result file
-    export-inspect      write a result file as an Inspect AI .json eval log
-    pr-comment          render the pull request comment body
+  command
+    run               run suites (replay from fixtures by default)
+    report            print tables from result files, optionally write HTML
+    readme            write the README tables from the result files
+    diff              compare two result files on the same items (paired)
+    ensemble          compare judge ensembles with the best single judge
+    card              write a one page judge card (Markdown and JSON)
+    import-inspect    turn an Inspect AI .json eval log into a result file
+    export-inspect    write a result file as an Inspect AI .json eval log
+    pr-comment        render the pull request comment body
 
 options:
-  -h, --help            show this help message and exit
-  --version             show program's version number and exit
+  -h, --help          show this help message and exit
+  --version           show program's version number and exit
 ```
 
 ## calibra run

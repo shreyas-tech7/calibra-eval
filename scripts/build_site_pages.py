@@ -14,6 +14,7 @@ import argparse
 import contextlib
 import io
 import json
+import os
 import re
 import sys
 from pathlib import Path
@@ -58,9 +59,17 @@ def results_page(root: Path = ROOT) -> str:
 
 def _help(argv: list[str]) -> str:
     buf = io.StringIO()
-    with contextlib.redirect_stdout(buf), contextlib.suppress(SystemExit):
-        cli.main(argv)
-    return buf.getvalue().replace("usage: calibra", "usage: calibra", 1).rstrip()
+    columns = os.environ.get("COLUMNS")
+    os.environ["COLUMNS"] = "80"  # argparse wraps to the terminal, and this page is checked byte for byte
+    try:
+        with contextlib.redirect_stdout(buf), contextlib.suppress(SystemExit):
+            cli.main(argv)
+    finally:
+        if columns is None:
+            del os.environ["COLUMNS"]
+        else:
+            os.environ["COLUMNS"] = columns
+    return buf.getvalue().rstrip()
 
 
 def cli_page() -> str:
