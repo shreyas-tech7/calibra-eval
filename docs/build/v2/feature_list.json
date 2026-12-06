@@ -22,7 +22,7 @@
       "grep -n '## Outside check' README.md",
       ".venv/bin/python -m pytest tests/test_readme_sync.py"
     ],
-    "passes": false
+    "passes": true
   },
   {
     "id": "S03",
@@ -33,7 +33,7 @@
       "test -f docs/build/v2/BASELINE.md",
       "grep -n 'Before and after' README.md"
     ],
-    "passes": false
+    "passes": true
   },
   {
     "id": "S04",
@@ -46,7 +46,7 @@
       "grep -n PUBLISH_PYPI .github/workflows/release.yml",
       "grep -n 'wheel' .github/workflows/ci.yml"
     ],
-    "passes": false
+    "passes": true
   },
   {
     "id": "S05",
@@ -60,7 +60,7 @@
       "zizmor --offline --min-severity medium .github/workflows",
       "grep -n 'Mutation score' README.md"
     ],
-    "passes": false
+    "passes": true
   },
   {
     "id": "S06",
@@ -72,7 +72,7 @@
       "test -f docs/DESIGN.md && test -f docs/RUNBOOK.md",
       ".venv/bin/python scripts/build_site_pages.py && .venv/bin/mkdocs build --strict"
     ],
-    "passes": false
+    "passes": true
   },
   {
     "id": "S07",
@@ -84,7 +84,7 @@
       "grep -c 'results/' docs/writeup.md",
       ".venv/bin/python -m pytest tests/test_writeup_numbers.py"
     ],
-    "passes": false
+    "passes": true
   },
   {
     "id": "S08",
@@ -96,7 +96,7 @@
       "test -f scripts/make_demo.sh",
       "head -20 README.md | grep -n demo"
     ],
-    "passes": false
+    "passes": true
   },
   {
     "id": "S09",
@@ -110,7 +110,7 @@
       "test -d .github/ISSUE_TEMPLATE",
       "test -f docs/ISSUES.md || test $(gh api 'repos/shreyas-tech7/calibra-eval/issues?state=all&per_page=100' --jq '[.[]|select(.pull_request==null)]|length') -ge 3"
     ],
-    "passes": false
+    "passes": true
   },
   {
     "id": "S10",
@@ -121,7 +121,7 @@
       "grep -n '## Part of the agent reliability stack' README.md",
       "for r in agentqueue toolshape gatedmind tracefault calibra-eval; do grep -q \"github.com/shreyas-tech7/$r\" README.md || exit 1; done"
     ],
-    "passes": false
+    "passes": true
   },
   {
     "id": "S11",
@@ -133,7 +133,7 @@
       "grep -n '## v0.2' docs/INTERVIEW_QA.md",
       "grep -n 'docs/build/v2' docs/WALKTHROUGH.md"
     ],
-    "passes": false
+    "passes": true
   },
   {
     "id": "S12",
@@ -183,7 +183,7 @@
       ".venv/bin/python -c \"import json,glob;fs=[json.load(open(f)) for f in glob.glob('results/real/judge_*.json')];assert len(fs)>=3 and all(f['human_agreement']['n_votes']>=390 and f['human_agreement']['agreement_with_ties']['ci95_cluster_bootstrap'] for f in fs)\"",
       "grep -n 'paper' README.md"
     ],
-    "passes": false
+    "passes": true
   },
   {
     "id": "P04",
@@ -194,7 +194,7 @@
       "grep -n 'Bias table' README.md",
       ".venv/bin/python -c \"import json;r=json.load(open('results/real/judge_qwen2.5-3b.json'));[r[k] for k in ('position_probe','verbosity_pairs','verbosity_probe')];assert r['self_preference']['own_family_bonus']['value'] is not None\""
     ],
-    "passes": false
+    "passes": true
   },
   {
     "id": "P05",
@@ -206,7 +206,7 @@
       "test -f results/real/ensembles.json",
       "grep -n 'Ensembles' README.md"
     ],
-    "passes": false
+    "passes": true
   },
   {
     "id": "P06",
@@ -217,7 +217,7 @@
       ".venv/bin/calibra diff results/real/judge_qwen2.5-3b.json results/real/judge_llama3.2-3b.json",
       ".venv/bin/python -m pytest tests/test_diff.py tests/test_bootstrap_coverage.py"
     ],
-    "passes": false
+    "passes": true
   },
   {
     "id": "P07",
@@ -230,7 +230,7 @@
       "test $(ls docs/cards/*.md | wc -l) -ge $(ls results/real/judge_*.json | wc -l)",
       "grep -n 'cards/' mkdocs.yml"
     ],
-    "passes": false
+    "passes": true
   },
   {
     "id": "P08",
@@ -241,7 +241,7 @@
       ".venv/bin/python -m pytest tests/test_inspect_interop.py",
       "grep -n 'inspect' docs/cli.md"
     ],
-    "passes": false
+    "passes": true
   },
   {
     "id": "P09",
@@ -252,7 +252,7 @@
       "grep -n 'examples/real' .github/workflows/eval-comment.yml",
       "n=$(gh api 'repos/shreyas-tech7/calibra-eval/pulls?head=shreyas-tech7:upgrade/v2&state=open' --jq '.[0].number'); gh api repos/shreyas-tech7/calibra-eval/issues/$n/comments --jq '.[].user.login' | grep -x 'github-actions\\[bot\\]'"
     ],
-    "passes": false
+    "passes": true
   },
   {
     "id": "P10",
@@ -264,7 +264,7 @@
       ".venv/bin/python scripts/build_site_pages.py && test -f docs/explorer/data.json",
       "node scripts/check_explorer.js"
     ],
-    "passes": false
+    "passes": true
   },
   {
     "id": "P11",
@@ -276,6 +276,6 @@
       ".venv/bin/python -c \"import json,glob;assert all(json.load(open(f))['tricky_pairs']['n_votes']==20 for f in glob.glob('results/real/judge_*.json'))\"",
       "grep -rn 'Tricky pairs' README.md docs/results.md"
     ],
-    "passes": false
+    "passes": true
   }
 ]
