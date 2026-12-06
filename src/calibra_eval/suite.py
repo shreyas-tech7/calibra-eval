@@ -125,6 +125,10 @@ def run_judge_suite(cfg: dict[str, Any], base: Path, mode: str, seed: int, worke
             extra["human_agreement"], more = run_human_pairs(load_votes(base / cfg["human"]),
                                                             lambda p: judge(p, 0), seed, workers, n_boot)
             calls += more
+        if cfg.get("tricky"):  # hand-picked hard pairs with a known winner, scored like the human votes
+            extra["tricky_pairs"], more = run_human_pairs(load_votes(base / cfg["tricky"]),
+                                                          lambda p: judge(p, 0), seed, workers, n_boot)
+            calls += more
         if cfg.get("self_preference"):  # own family vs other family answers
             answers = collect_answers([base / s for s in cfg["self_preference"]])
             extra["self_preference"], more = run_self_preference(answers, spec["model"],

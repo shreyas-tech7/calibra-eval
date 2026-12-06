@@ -40,3 +40,11 @@ def test_extract_helpers():
     assert extract_code("x\n```py\nprint(1)\n```") == "print(1)\n"
     assert extract_code("plain") == "plain"
     assert extract_json('{"k": [1]}') == {"k": [1]}
+
+
+def test_regex_can_ignore_thousands_commas():
+    c = {"type": "regex", "pattern": r"(?m)Final answer:[^\n]*?(-?\d[\d,]*)[^\d\n]*$", "ignore_commas": True}
+    assert check(c, "Final answer: **-12,345**", "-12345").passed
+    assert check(c, "Final answer: 47 * 89 = 4,183.", "4183").passed  # the last number on the line
+    assert not check(c, "Final answer: 12,3", "12345").passed
+    assert not check({"type": "regex", "pattern": r"(\d[\d,]*)"}, "12,345", "12345").passed  # off by default

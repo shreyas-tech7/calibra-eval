@@ -2,12 +2,13 @@
 # Replay: calibra run --out results/real examples/real/judge_gemma3-4b.toml
 name = "judge_gemma3-4b"
 kind = "judge"
-description = "72 checker-labelled answers, length-controlled pairs, public human votes and answers from two model families, judged by gemma3:4b."
+description = "72 checker-labelled answers, length-controlled pairs, public human votes, tricky pairs and answers from two model families, judged by gemma3:4b."
 cases = "../judge_calibration/judge_cases.jsonl"
 fixtures = "../../results/record/judge_gemma3-4b.jsonl.gz"
 models = "../../results/record/models.json"
 human = "../../data/mt_bench_human/sample.jsonl"
-self_preference = ["code_tasks.toml", "math.toml"]
+self_preference = ["code_tasks.toml", "math.toml", "math_hard.toml"]
+tricky = "tricky_pairs.jsonl"
 seed = 1
 workers = 2
 

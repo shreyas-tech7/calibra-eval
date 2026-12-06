@@ -102,13 +102,14 @@ jobs:
         run: |
           # shellcheck disable=SC2086
           bash scripts/ollama_up.sh $MODELS
-      - name: Record answers (code tasks and math)
+      - name: Record answers (code tasks and two math sets)
         env:
           MODELS: ${{ needs.plan.outputs.answer_models }}
         run: |
           mkdir -p out/results/record
           set +e
-          calibra run --record --out /tmp/answers examples/real/code_tasks.toml examples/real/math.toml > out/answers.log 2>&1
+          calibra run --record --out /tmp/answers examples/real/code_tasks.toml examples/real/math.toml \
+            examples/real/math_hard.toml > out/answers.log 2>&1
           rc=$?
           tail -n 40 out/answers.log
           cp results/record/answers_*.jsonl.gz out/results/record/ 2>/dev/null
@@ -214,7 +215,8 @@ jobs:
           rc=$?
           echo "collect_rc=$rc" >> "$GITHUB_OUTPUT"
           if [ "$rc" -eq 0 ]; then
-            { calibra run --out results/real examples/real/*.toml && calibra readme; } > "results/record/$RUN_ID/replay.log" 2>&1
+            { calibra run --out results/real examples/real/*.toml && calibra readme \
+              && python scripts/build_site_pages.py; } > "results/record/$RUN_ID/replay.log" 2>&1
             rc=$?
             cat "results/record/$RUN_ID/replay.log"
             echo "replay_rc=$rc" >> "$GITHUB_OUTPUT"
@@ -227,7 +229,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          for f in results/record data/mt_bench_human results/real README.md docs/report.html; do
+          for f in results/record data/mt_bench_human results/real README.md docs/report.html docs/results.md docs/cli.md docs/explorer/data.json; do
             if [ -e "$f" ]; then git add "$f"; fi
           done
           if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi

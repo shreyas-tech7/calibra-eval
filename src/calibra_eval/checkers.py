@@ -66,7 +66,10 @@ def check_regex(checker: dict[str, Any], output: str, ground_truth: Any = None) 
     if not m:
         return CheckResult(False, f"no match for {pattern!r}")
     if ground_truth is not None and m.groups():
-        ok = m.group(1).strip() == str(ground_truth).strip()
+        got = m.group(1).strip()
+        if checker.get("ignore_commas"):  # models write large integers as 12,345
+            got = got.replace(",", "")
+        ok = got == str(ground_truth).strip()
         return CheckResult(ok, f"captured {m.group(1)!r}, expected {ground_truth!r}")
     return CheckResult(True, "matched")
 
