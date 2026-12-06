@@ -38,3 +38,10 @@ One line each: the choice, then the reason.
 - 2026-12-05 `report.shown_path` prints only the file name for absolute paths, so the PR comment no longer shows the runner's temp folder.
 - 2026-12-05 `ci.yml` no longer skips docs-only pushes, because the README check and link check must run when only Markdown changes.
 - 2026-12-05 Four v2 feature steps named files or formats that the build never used: P03 and P04 named separate result files (the human agreement and bias results are keys inside each `results/real/judge_*.json`), S11 counted `###` headings (INTERVIEW_QA numbers its answers in bold), P01 grepped ci.yml for `examples/real` (CI calls `scripts/replay_real.sh`, which reads it) and P06 had a `<pr>` placeholder. The steps now check the real places. Each description is unchanged.
+- 2026-12-06 Session 2: merged `claude/v2-upgrade` into `upgrade/v2` (section 2, step 3). That run followed the earlier prompt, which had no phases and different P items.
+- 2026-12-06 `feature_list.json` was rebuilt once from the revised prompt (phases A to D, S01 to S12, P01 to P11), with every flag false until rechecked. The first-pass list is kept as `feature_list.first-pass.json`. From here only `passes` flags change.
+- 2026-12-06 The session had no `add_repo` or `register_repo_root` tool. The repo was already attached and cloned by the session, so that clone was used.
+- 2026-12-06 Record run `v2-2`: four judges (adds qwen2.5:7b), 400 human votes at the pinned dataset revision, 8 shards per judge. Reason: the revised record lane plan.
+- 2026-12-06 Added 80 harder arithmetic questions (3 digit products), written by code. Reason: blocker B1, the answer models were almost never wrong, so self-preference could not be measured.
+- 2026-12-06 The 20 tricky pairs were written by a fresh subagent that read no files, before run `v2-2` existed. They live in `examples/real/tricky_pairs.jsonl` with a `source` field, not in an `evals/` folder, because S09 keeps eval inputs under `tests/` or `examples/`.
+- 2026-12-06 PR #8 from `claude/v2-upgrade` is left open. This work continues on `upgrade/v2` with its own pull request. Closing #8 is the owner's call.

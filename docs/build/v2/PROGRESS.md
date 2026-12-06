@@ -1,10 +1,28 @@
 Session: running since 2026-12-06T01:24:45Z
 
+| Phase | Name | State | Date |
+| --- | --- | --- | --- |
+| A | Real numbers | in progress | 2026-12-06 |
+| B | Depth and outside check | not started | |
+| C | Ship | not started | |
+| D | Prove and polish | not started | |
+
 # Progress (v2)
 
-Branch: `claude/v2-upgrade`. Started 2026-12-05.
+Branch: `upgrade/v2`. Started 2026-12-05.
 
-## Done
+## Session 2 (2026-12-06)
+
+- Merged the first pass (`claude/v2-upgrade`). All its old checks passed on resume.
+- Rebuilt `feature_list.json` for the phased prompt. Every flag starts false.
+- Record run `v2-2` requested: four judges, 400 human votes, harder arithmetic, 20 blind tricky pairs.
+  Expect a `record: v2-2` commit from `github-actions[bot]`. Check it with
+  `cat results/record/v2-2/status.json` and `bash scripts/replay_real.sh`.
+  Until that commit lands, CI's replay step fails on this branch because the new fixtures do not exist yet.
+
+## First pass (2026-12-05, earlier prompt)
+
+Done:
 - First-run files: BASELINE, SCOPE, feature_list, PLAN, DECISIONS, BLOCKERS.
 - Real-model measurement code: human agreement (`human.py`), self-preference (`selfpref.py`), length-controlled pairs, sharded gzip fixtures, cluster and stratified bootstrap, `calibra diff` with McNemar.
 - Record lane: `.github/workflows/record.yml`, `scripts/record_ci.py`, `scripts/ollama_up.sh`, `scripts/prepare_mt_bench.py`, suites in `examples/real/`.
@@ -20,9 +38,9 @@ Branch: `claude/v2-upgrade`. Started 2026-12-05.
 - Release check (section 11): reviewer subagent and outside-check subagent ran on fresh clones. Fixed: write-up length claim, length test confounded by position (now also on order-consistent pairs), self-preference ceiling wording, verdict parser case, S2 vote counts, Ollama digest pin, wheel-safe paper reference path, cluster intervals for position and length, p-value format, run_id guard, write-up links, CI skipping docs-only pushes, runner paths in the PR comment, generated gap line. Scans: gitleaks, pip-audit, ruff S, actionlint, zizmor, link checker, all clean or logged in DECISIONS.
 - Hand-off (section 12): CHANGELOG 0.2.0, HUMAN_STEPS rewritten for v2, COWORK prompt, RUNBOOK and WALKTHROUGH updated. Every v2 feature step passes (`scripts/check_features.py`) and every flag is true. P04 holds with blocker B1 (self-preference is a ceiling).
 
-## Next
+Next (first pass):
 - Owner: the steps in docs/HUMAN_STEPS.md, starting with merging PR #8.
 - Optional later run: a harder answer set for self-preference (PROPOSALS, B1).
 
-## Record runs
+Record runs:
 - v2-1: pushed 2026-12-05 (commit 3240593). Actions run 47503019089. Every job succeeded. One gemma shard took about 65 minutes, the rest 11 to 34. Result commit de5c7ba.
