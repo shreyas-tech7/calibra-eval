@@ -6,18 +6,20 @@ Generated from the `calibra` argparse help by `scripts/build_site_pages.py`.
 
 ```text
 usage: calibra [-h] [--version]
-               {run,report,readme,diff,ensemble,card,pr-comment} ...
+               {run,report,readme,diff,ensemble,card,import-inspect,export-inspect,pr-comment} ...
 
 The `calibra` command.
 
 positional arguments:
-  {run,report,readme,diff,ensemble,card,pr-comment}
+  {run,report,readme,diff,ensemble,card,import-inspect,export-inspect,pr-comment}
     run                 run suites (replay from fixtures by default)
     report              print tables from result files, optionally write HTML
     readme              write the README tables from the result files
     diff                compare two result files on the same items (paired)
     ensemble            compare judge ensembles with the best single judge
     card                write a one page judge card (Markdown and JSON)
+    import-inspect      turn an Inspect AI .json eval log into a result file
+    export-inspect      write a result file as an Inspect AI .json eval log
     pr-comment          render the pull request comment body
 
 options:
@@ -94,6 +96,41 @@ options:
   --out OUT
   --reference REFERENCE
                         paper reference JSON for the human baselines
+```
+
+## calibra import-inspect
+
+```text
+usage: calibra import-inspect [-h] --out OUT [--scorer SCORER] [--seed SEED]
+                              log
+
+positional arguments:
+  log
+
+options:
+  -h, --help       show this help message and exit
+  --out OUT        result JSON to write
+  --scorer SCORER  scorer name; the log's headline score by default
+  --seed SEED
+```
+
+## calibra export-inspect
+
+```text
+usage: calibra export-inspect [-h] --out OUT [--set {checker,human}]
+                              [--target TARGET]
+                              result
+
+positional arguments:
+  result
+
+options:
+  -h, --help            show this help message and exit
+  --out OUT             log JSON to write
+  --set {checker,human}
+                        judge results: score against the checker labels or the
+                        human votes
+  --target TARGET       eval results: which target to export
 ```
 
 ## calibra report

@@ -16,7 +16,18 @@ The checks that guard calibra-eval, where each one runs and what it found.
 | CodeQL | `.github/workflows/codeql.yml` | Python and Actions code scanning |
 | OpenSSF Scorecard | `.github/workflows/scorecard.yml` | repository security practices |
 | Dependabot | `.github/dependabot.yml` | pip and GitHub Actions updates, weekly |
+| inspect_ai 0.3.295 | by hand, see below | that calibra imports a real Inspect log and Inspect reads calibra's exports |
 | build and twine | CI `wheel` job | the sdist and wheel build, metadata passes `twine check --strict`, and the wheel installs and runs in a fresh venv |
+
+## Inspect AI format check
+
+Inspect is not a dependency, so CI tests the interop against a committed log
+(`tests/fixtures/inspect_log.json`). This checks both directions against the library itself, in a
+throwaway environment:
+
+```bash
+uv run --no-project --with inspect_ai==0.3.295 --with numpy python scripts/check_inspect_format.py
+```
 
 ## Mutation testing
 

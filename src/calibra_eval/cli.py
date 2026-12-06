@@ -66,6 +66,25 @@ def cmd_card(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_import_inspect(args: argparse.Namespace) -> int:
+    from .inspect_io import import_log
+
+    write_json(_round(import_log(args.log, args.scorer, args.seed)), args.out)
+    print(f"wrote {args.out}")
+    return 0
+
+
+def cmd_export_inspect(args: argparse.Namespace) -> int:
+    import json
+
+    from .inspect_io import export_log
+
+    result = json.loads(Path(args.result).read_text(encoding="utf-8"))
+    write_json(export_log(result, args.set, args.target), args.out)
+    print(f"wrote {args.out}")
+    return 0
+
+
 def cmd_report(args: argparse.Namespace) -> int:
     results = load_results(args.results)
     print(terminal_report(results))
@@ -141,6 +160,21 @@ def main(argv: list[str] | None = None) -> int:
     cd.add_argument("--out", default="docs/cards")
     cd.add_argument("--reference", default=None, help="paper reference JSON for the human baselines")
     cd.set_defaults(fn=cmd_card)
+
+    ii = sub.add_parser("import-inspect", help="turn an Inspect AI .json eval log into a result file")
+    ii.add_argument("log")
+    ii.add_argument("--out", required=True, help="result JSON to write")
+    ii.add_argument("--scorer", default=None, help="scorer name; the log's headline score by default")
+    ii.add_argument("--seed", type=int, default=1)
+    ii.set_defaults(fn=cmd_import_inspect)
+
+    ei = sub.add_parser("export-inspect", help="write a result file as an Inspect AI .json eval log")
+    ei.add_argument("result")
+    ei.add_argument("--out", required=True, help="log JSON to write")
+    ei.add_argument("--set", choices=("checker", "human"), default="checker",
+                    help="judge results: score against the checker labels or the human votes")
+    ei.add_argument("--target", default=None, help="eval results: which target to export")
+    ei.set_defaults(fn=cmd_export_inspect)
 
     pc = sub.add_parser("pr-comment", help="render the pull request comment body")
     pc.add_argument("--results", default="results")

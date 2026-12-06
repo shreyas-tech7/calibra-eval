@@ -66,7 +66,8 @@ def cli_page() -> str:
     parts = ["# CLI reference", "", "Generated from the `calibra` argparse help by "
              "`scripts/build_site_pages.py`.", "", "## calibra", "", "```text", _help(["--help"]),
              "```", ""]
-    for cmd in ("run", "diff", "ensemble", "card", "report", "readme", "pr-comment"):
+    for cmd in ("run", "diff", "ensemble", "card", "import-inspect", "export-inspect", "report", "readme",
+                "pr-comment"):
         parts += [f"## calibra {cmd}", "", "```text", _help([cmd, "--help"]), "```", ""]
     return "\n".join(parts).rstrip() + "\n"
 
