@@ -43,9 +43,10 @@ def cmd_ensemble(args: argparse.Namespace) -> int:
     res = _round(run_ensembles(args.results, args.config, args.seed, args.n_boot))
     write_json(res, args.out)
     for e in res["ensembles"]:
-        d = e["vs_best_single"]
+        bar = res[e["compared_with"]]["model"]
+        rule = " with swap-and-average" if e["compared_with"] == "best_single_swap_average" else ""
         print(f"{e['name']}: agreement {e['agreement_with_ties']['value']:.3f}, "
-              f"{d['diff']:+.3f} against {res['best_single']['model']}")
+              f"{e['vs_bar']['diff']:+.3f} against {bar} alone{rule}")
     print(f"wrote {args.out}")
     return 0
 

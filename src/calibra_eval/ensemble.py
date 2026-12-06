@@ -2,8 +2,11 @@
 
 Two rules. "majority" takes the label that more than half of the members gave (each member keeps the
 conservative swap rule). "swap_average" scores each order +1, -1 or 0, averages over both orders and
-every member, and takes the sign. Both are computed from committed results, so they cost no new calls.
-The price of an ensemble verdict is the sum of its members' calls, tokens and recorded latency.
+every member, and takes the sign. Swap-and-average gives far fewer ties than the conservative rule,
+which alone moves agreement, so its ensembles are compared with the best single judge under the same
+rule, and that judge is compared with the best conservative one. Everything is computed from committed
+results, so it costs no new calls. The price of an ensemble verdict is the sum of its members' calls,
+tokens and recorded latency.
 """
 
 import json
@@ -75,10 +78,29 @@ def ensemble_report(results: list[dict[str, Any]], config: list[dict[str, Any]],
     def votes_of(model: str) -> list[dict[str, Any]]:
         if model not in judges:
             raise ValueError(f"no result for judge {model}")
-        by_id = {v["id"]: v for v in judges[model]["human_agreement"]["votes"]}
+        human_report = judges[model]["human_agreement"]
+        if "cost_per_verdict" not in human_report or "orders" not in human_report["votes"][0]:
+            raise ValueError(f"the result for judge {model} is from an older version. "
+                             "run `calibra run` again")
+        by_id = {v["id"]: v for v in human_report["votes"]}
         if set(by_id) != set(ids):
             raise ValueError(f"judge {model} did not see the same votes as {best_model}")
         return [by_id[i] for i in ids]
+
+    def summary(right: np.ndarray) -> dict[str, Any]:
+        return {"value": float(right.mean()), "n": len(ids),
+                "ci95_cluster_bootstrap": cluster_bootstrap_ci(clusters, _mean_of(right), n_boot, seed)}
+
+    def hits_of(picks: list[str | None]) -> np.ndarray:
+        return np.array([p == h for p, h in zip(picks, human, strict=True)], dtype=float)
+
+    def versus(right: np.ndarray, bar: list[bool]) -> dict[str, Any]:
+        return paired_accuracy([bool(x) for x in right], bar, clusters, "cluster", seed, n_boot)
+
+    # The best single judge under swap-and-average, the bar for the swap-and-average ensembles.
+    swapped = {m: hits_of([_swap_average([v["orders"]]) for v in votes_of(m)]) for m in sorted(judges)}
+    swap_model = max(swapped, key=lambda m: (swapped[m].mean(), m))
+    swap_right = [bool(x) for x in swapped[swap_model]]
 
     rows = []
     for spec in config:
@@ -91,16 +113,15 @@ def ensemble_report(results: list[dict[str, Any]], config: list[dict[str, Any]],
             picks = [_swap_average([c[i]["orders"] for c in columns]) for i in range(len(ids))]
         else:
             raise ValueError(f"unknown ensemble rule {spec['rule']!r}")
-        right = np.array([p == h for p, h in zip(picks, human, strict=True)], dtype=float)
+        right = hits_of(picks)
+        bar = "best_single_swap_average" if spec["rule"] == "swap_average" else "best_single"
         no_ties, n_no_ties = agreement(picks, human, False)
         row: dict[str, Any] = {
             "name": spec["name"], "rule": spec["rule"], "members": members,
-            "agreement_with_ties": {
-                "value": float(right.mean()), "n": len(ids),
-                "ci95_cluster_bootstrap": cluster_bootstrap_ci(clusters, _mean_of(right), n_boot, seed)},
+            "agreement_with_ties": summary(right),
             "agreement_without_ties": {"value": no_ties, "n": n_no_ties},
-            "vs_best_single": paired_accuracy([bool(x) for x in right], best_right, clusters, "cluster",
-                                              seed, n_boot),
+            "compared_with": bar,
+            "vs_bar": versus(right, swap_right if bar == "best_single_swap_average" else best_right),
             "cost_per_verdict": _cost([judges[m] for m in members]),
         }
         if spec["rule"] == "majority":  # checker cases are graded one answer at a time
@@ -119,6 +140,10 @@ def ensemble_report(results: list[dict[str, Any]], config: list[dict[str, Any]],
         "n_votes": len(ids),
         "best_single": {"model": best_model, "agreement_with_ties": best["agreement_with_ties"],
                         "cost_per_verdict": best["cost_per_verdict"]},
+        "best_single_swap_average": {"model": swap_model, "agreement_with_ties": summary(swapped[swap_model]),
+                                     "vs_best_single": versus(swapped[swap_model], best_right),
+                                     "cost_per_verdict": judges[swap_model]["human_agreement"]
+                                     ["cost_per_verdict"]},
         "ensembles": rows,
     }
 

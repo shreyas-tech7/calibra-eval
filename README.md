@@ -73,7 +73,7 @@ Position: the same pair shown in both orders. Length in pairs: two answers of eq
 
 ### Ensembles
 
-Majority of three judges, and a swap-and-average over members and both answer orders, scored on the same human votes as the single judges. Members were fixed before the run. Written by `calibra ensemble` from the committed verdicts, so it costs no new model calls.
+Majority of three judges, and a swap-and-average over members and both answer orders, scored on the same human votes as the single judges. Swap-and-average rarely says tie, which alone changes agreement, so its ensembles are compared with one judge under the same rule. Members were fixed before the run. Written by `calibra ensemble` from the committed verdicts, so it costs no new model calls.
 
 <!-- calibra:real-ensembles:start -->
 No ensemble results yet.

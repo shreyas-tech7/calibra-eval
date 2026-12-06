@@ -233,29 +233,40 @@ def _price(cost: dict[str, Any]) -> str:
     return f"{cost['calls']} calls, {tokens:.0f} tokens, {cost['latency_s']:.1f} s"
 
 
+def _versus(d: dict[str, Any]) -> str:
+    lo, hi = d["ci95"]
+    p = d["mcnemar"]["p_value"]
+    p_text = "p < 0.001" if p < 0.001 else f"p = {p:.3f}"
+    return f"{d['diff']:+.3f} [{lo:+.3f}, {hi:+.3f}], {p_text}"
+
+
+def _against_bar(d: dict[str, Any]) -> str:
+    lo, hi = d["ci95"]
+    return ("better than its bar" if lo > 0 else
+            "worse than its bar" if hi < 0 else "no clear difference from its bar")
+
+
 def ensemble_table(ens: dict[str, Any] | None) -> str:
-    """Every ensemble next to the best single judge: agreement, paired gap and price per verdict."""
+    """Every ensemble next to its bar: agreement, paired gap and price per verdict."""
     if not ens:
         return "No ensemble results yet."
     key = "ci95_cluster_bootstrap"
-    best = ens["best_single"]
-    head = ["Judge or ensemble", "Members", "Agreement S1 (95% CI)", "Minus best single (95% CI), McNemar",
+    best, swap = ens["best_single"], ens["best_single_swap_average"]
+    head = ["Judge or ensemble", "Members", "Agreement S1 (95% CI)", "Minus its bar (95% CI), McNemar",
             "Cost per verdict", "Verdict"]
     rows = [[f"best single judge, `{best['model']}`", "1", _vc(best["agreement_with_ties"], key), "n/a",
-             _price(best["cost_per_verdict"]), "the bar to beat"]]
+             _price(best["cost_per_verdict"]), "the bar for majority"],
+            [f"swap-and-average, `{swap['model']}` alone", "1", _vc(swap["agreement_with_ties"], key),
+             _versus(swap["vs_best_single"]), _price(swap["cost_per_verdict"]),
+             f"{_against_bar(swap['vs_best_single'])}. The bar for swap-and-average"]]
     for e in ens["ensembles"]:
-        d = e["vs_best_single"]
-        lo, hi = d["ci95"]
-        p = d["mcnemar"]["p_value"]
-        p_text = "p < 0.001" if p < 0.001 else f"p = {p:.3f}"
-        word = ("better than the best single judge" if lo > 0 else
-                "worse than the best single judge" if hi < 0 else "no clear difference")
         rows.append([e["name"], ", ".join(f"`{m}`" for m in e["members"]),
-                     _vc(e["agreement_with_ties"], key),
-                     f"{d['diff']:+.3f} [{lo:+.3f}, {hi:+.3f}], {p_text}",
-                     _price(e["cost_per_verdict"]), word])
-    note = (f"{ens['n_votes']} human votes, the same for every row. Time is the sum of recorded call "
-            "latency on a GitHub runner CPU.")
+                     _vc(e["agreement_with_ties"], key), _versus(e["vs_bar"]),
+                     _price(e["cost_per_verdict"]), _against_bar(e["vs_bar"])])
+    note = (f"{ens['n_votes']} human votes, the same for every row. A majority row's bar is the best "
+            "single judge. A swap-and-average row's bar is the best single judge under the same rule, "
+            "because that rule alone changes agreement. Time is the sum of recorded call latency on a "
+            "GitHub runner CPU.")
     return md_table(head, rows) + "\n\n" + note
 
 

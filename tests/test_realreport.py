@@ -157,22 +157,27 @@ def _ensembles():
     row = {"name": "majority of three", "rule": "majority", "members": ["a", "b", "c"],
            "agreement_with_ties": cluster(0.5, 0.45, 0.55),
            "agreement_without_ties": {"value": 0.8, "n": 100},
-           "vs_best_single": {"diff": 0.02, "ci95": [-0.03, 0.07], "mcnemar": {"p_value": 0.5}},
+           "compared_with": "best_single",
+           "vs_bar": {"diff": 0.02, "ci95": [-0.03, 0.07], "mcnemar": {"p_value": 0.5}},
            "cost_per_verdict": cost}
     worse = {**row, "name": "swap average", "rule": "swap_average",
-             "vs_best_single": {"diff": -0.1, "ci95": [-0.15, -0.05], "mcnemar": {"p_value": 0.0001}}}
+             "compared_with": "best_single_swap_average",
+             "vs_bar": {"diff": -0.1, "ci95": [-0.15, -0.05], "mcnemar": {"p_value": 0.0001}}}
+    single = {"model": "b", "agreement_with_ties": cluster(0.55, 0.5, 0.6), "cost_per_verdict": one,
+              "vs_best_single": {"diff": 0.07, "ci95": [0.02, 0.12], "mcnemar": {"p_value": 0.004}}}
     return {"kind": "ensemble", "n_votes": 400,
             "best_single": {"model": "a", "agreement_with_ties": cluster(0.48, 0.43, 0.53),
                             "cost_per_verdict": one},
-            "ensembles": [row, worse]}
+            "best_single_swap_average": single, "ensembles": [row, worse]}
 
 
 def test_ensemble_table_compares_each_ensemble_with_the_best_single_judge():
     """Broken case: an ensemble that costs three times more shown without its price or its paired gap."""
     text = rr.ensemble_table(_ensembles())
     assert "400" in text and "best single judge, `a`" in text
-    assert "+0.020 [-0.030, +0.070], p = 0.500" in text and "no clear difference" in text
-    assert "-0.100 [-0.150, -0.050], p < 0.001" in text and "worse than the best single judge" in text
+    assert "+0.020 [-0.030, +0.070], p = 0.500" in text and "no clear difference from its bar" in text
+    assert "-0.100 [-0.150, -0.050], p < 0.001" in text and "worse than its bar" in text
+    assert "swap-and-average, `b` alone" in text and "+0.070 [+0.020, +0.120], p = 0.004" in text
     assert "6 calls, 3015 tokens, 25.3 s" in text and "2 calls, 1005 tokens, 9.0 s" in text
 
 

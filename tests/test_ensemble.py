@@ -71,11 +71,33 @@ def test_majority_and_swap_average_against_the_best_single_judge():
     maj, avg = rep["ensembles"]
     for e in (maj, avg):
         assert e["agreement_with_ties"]["value"] == 1.0
-        assert e["vs_best_single"]["diff"] == 0.0
+        assert e["vs_bar"]["diff"] == 0.0
         assert e["cost_per_verdict"] == {"calls": 6, "prompt_tokens": 30.0, "completion_tokens": 6.0,
                                          "latency_s": 3.0}
     assert maj["checker_agreement"]["value"] == 1.0
     assert "checker_agreement" not in avg  # the checker cases are graded one answer at a time
+
+
+def test_swap_average_ensembles_are_compared_with_a_single_judge_under_the_same_rule():
+    """Broken case: the gain from the scoring rule alone shown as a gain from using three judges."""
+    half = [("A", "C"), ("C", "A")] * 2  # the conservative rule calls these ties, swap-and-average does not
+    judges = [_judge(m, half, HUMAN, []) for m in ("a:1b", "b:1b", "c:1b")]
+    rep = en.ensemble_report(judges, [{"name": "avg", "rule": "swap_average",
+                                       "members": ["a:1b", "b:1b", "c:1b"]}], n_boot=100)
+    assert rep["best_single"]["agreement_with_ties"]["value"] == 0.0
+    single = rep["best_single_swap_average"]
+    assert single["agreement_with_ties"]["value"] == 1.0 and single["vs_best_single"]["diff"] == 1.0
+    assert single["cost_per_verdict"]["calls"] == 2
+    (avg,) = rep["ensembles"]
+    assert avg["compared_with"] == "best_single_swap_average" and avg["vs_bar"]["diff"] == 0.0
+
+
+def test_results_without_the_new_fields_give_a_clear_error():
+    """Broken case: a KeyError traceback on results written before the votes kept both orders."""
+    judges = _three()
+    del judges[0]["human_agreement"]["cost_per_verdict"]
+    with pytest.raises(ValueError, match="run `calibra run` again"):
+        en.ensemble_report(judges, [{"name": "m", "rule": "majority", "members": ["a:1b", "b:1b", "c:1b"]}])
 
 
 def test_ensemble_refuses_a_missing_member():
