@@ -3,6 +3,7 @@
   docs/results.md          every results table (fixture suites, seed 2, real models)
   docs/cli.md              the CLI reference, from the argparse help
   docs/explorer/data.json  judge verdicts on the human votes, for the judge-audit explorer
+  docs/cards/             one judge card per recorded judge, as Markdown and JSON, plus an index
 
 Run: .venv/bin/python scripts/build_site_pages.py   (CI runs it with --check)
 """
@@ -22,8 +23,10 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
 
 from calibra_eval import cli  # noqa: E402
+from calibra_eval.card import card_markdown, judge_card, slug  # noqa: E402
 from calibra_eval.realreport import load_reference, real_markdown  # noqa: E402
-from calibra_eval.report import load_results, results_markdown  # noqa: E402
+from calibra_eval.report import load_results, md_table, results_markdown, val_ci  # noqa: E402
+from calibra_eval.suite import _round  # noqa: E402
 
 BLOB = "https://github.com/shreyas-tech7/calibra-eval/blob/main/"
 SNIPPET = 1200  # characters of each answer kept for the explorer
@@ -63,7 +66,7 @@ def cli_page() -> str:
     parts = ["# CLI reference", "", "Generated from the `calibra` argparse help by "
              "`scripts/build_site_pages.py`.", "", "## calibra", "", "```text", _help(["--help"]),
              "```", ""]
-    for cmd in ("run", "diff", "ensemble", "report", "readme", "pr-comment"):
+    for cmd in ("run", "diff", "ensemble", "card", "report", "readme", "pr-comment"):
         parts += [f"## calibra {cmd}", "", "```text", _help([cmd, "--help"]), "```", ""]
     return "\n".join(parts).rstrip() + "\n"
 
@@ -101,8 +104,34 @@ def explorer_data(root: Path = ROOT) -> dict[str, Any]:
             "votes": {k: v for k, v in sorted(votes.items()) if k in used}}
 
 
+def card_pages(root: Path = ROOT) -> dict[Path, str]:
+    real = root / "results/real"
+    judges = [r for r in load_results(real) if r["kind"] == "judge"] if real.is_dir() else []
+    ref = load_reference(ROOT / "examples/real/paper_reference.json")
+    out: dict[Path, str] = {}
+    rows = []
+    for r in judges:
+        card = judge_card(r, ref)
+        name = slug(card["judge"]["model"])
+        source = "results/real/" + Path(r["_file"]).name
+        out[root / f"docs/cards/{name}.md"] = card_markdown(card, source)
+        out[root / f"docs/cards/{name}.json"] = json.dumps(_round(card), indent=2, sort_keys=True) + "\n"
+        human = (card["human_agreement"] or {}).get("with_ties")
+        rows.append([f"[{card['judge']['model']}]({name}.md)",
+                     val_ci(human, "ci95_cluster_bootstrap") if human else "n/a",
+                     val_ci(card["checker_agreement"]["kappa"]), f"[JSON]({name}.json)"])
+    head = ["Judge", "Human agreement (95% CI)", "Kappa against checker (95% CI)", "Machine readable"]
+    index = ["# Judge cards", "",
+             "One page per recorded judge: when it can be trusted and when it cannot. Written by "
+             "`calibra card` from `results/real/`.", "",
+             md_table(head, rows) if rows else "No judge results yet."]
+    out[root / "docs/cards/index.md"] = "\n".join(index) + "\n"
+    return out
+
+
 def outputs(root: Path = ROOT) -> dict[Path, str]:
     return {
+        **card_pages(root),
         root / "docs/results.md": results_page(root),
         root / "docs/cli.md": cli_page(),
         root / "docs/explorer/data.json": json.dumps(explorer_data(root), indent=1, sort_keys=True,

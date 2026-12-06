@@ -41,3 +41,11 @@ def test_explorer_page_uses_text_not_html():
     page = (ROOT / "docs/explorer/index.html").read_text(encoding="utf-8")
     assert "innerHTML" not in page
     assert 'fetch("data.json")' in page
+
+
+def test_every_recorded_judge_has_a_card_on_the_site():
+    names = {f.stem.removeprefix("judge_") for f in (ROOT / "results/real").glob("judge_*.json")}
+    pages = {p.relative_to(ROOT / "docs").as_posix() for p in site.outputs()}
+    assert {f"cards/{n}.md" for n in names} | {f"cards/{n}.json" for n in names} <= pages
+    index = site.outputs()[ROOT / "docs/cards/index.md"]
+    assert all(f"({n}.md)" in index for n in names)

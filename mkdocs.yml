@@ -15,6 +15,7 @@ nav:
   - Quickstart: quickstart.md
   - Results: results.md
   - Judge explorer: explorer/index.html
+  - Judge cards: cards/index.md
   - Design: DESIGN.md
   - Write-up: writeup.md
   - CLI reference: cli.md
@@ -35,6 +36,7 @@ exclude_docs: |
   ISSUES.md
 not_in_nav: |
   /explorer/data.json
+  /cards/
 markdown_extensions:
   - tables
   - admonition

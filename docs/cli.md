@@ -6,17 +6,18 @@ Generated from the `calibra` argparse help by `scripts/build_site_pages.py`.
 
 ```text
 usage: calibra [-h] [--version]
-               {run,report,readme,diff,ensemble,pr-comment} ...
+               {run,report,readme,diff,ensemble,card,pr-comment} ...
 
 The `calibra` command.
 
 positional arguments:
-  {run,report,readme,diff,ensemble,pr-comment}
+  {run,report,readme,diff,ensemble,card,pr-comment}
     run                 run suites (replay from fixtures by default)
     report              print tables from result files, optionally write HTML
     readme              write the README tables from the result files
     diff                compare two result files on the same items (paired)
     ensemble            compare judge ensembles with the best single judge
+    card                write a one page judge card (Markdown and JSON)
     pr-comment          render the pull request comment body
 
 options:
@@ -75,6 +76,24 @@ options:
   --out OUT
   --seed SEED
   --n-boot N_BOOT
+```
+
+## calibra card
+
+```text
+usage: calibra card [-h] [--results RESULTS] [--out OUT]
+                    [--reference REFERENCE]
+                    judge
+
+positional arguments:
+  judge                 model tag or suite name, for example qwen2.5:3b
+
+options:
+  -h, --help            show this help message and exit
+  --results RESULTS
+  --out OUT
+  --reference REFERENCE
+                        paper reference JSON for the human baselines
 ```
 
 ## calibra report

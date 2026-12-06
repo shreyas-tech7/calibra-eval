@@ -50,6 +50,22 @@ def cmd_ensemble(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_card(args: argparse.Namespace) -> int:
+    from .card import card_markdown, find_judge, judge_card, slug
+    from .realreport import load_reference
+
+    res = find_judge(args.results, args.judge)
+    c = judge_card(res, load_reference(args.reference))
+    out = Path(args.out)
+    out.mkdir(parents=True, exist_ok=True)
+    name = slug(c["judge"]["model"])
+    source = Path(res["_file"]).as_posix()
+    (out / f"{name}.md").write_text(card_markdown(c, source), encoding="utf-8")
+    write_json(_round(c), out / f"{name}.json")
+    print(f"wrote {out / name}.md and {name}.json")
+    return 0
+
+
 def cmd_report(args: argparse.Namespace) -> int:
     results = load_results(args.results)
     print(terminal_report(results))
@@ -118,6 +134,13 @@ def main(argv: list[str] | None = None) -> int:
     en.add_argument("--seed", type=int, default=1)
     en.add_argument("--n-boot", type=int, default=2000)
     en.set_defaults(fn=cmd_ensemble)
+
+    cd = sub.add_parser("card", help="write a one page judge card (Markdown and JSON)")
+    cd.add_argument("judge", help="model tag or suite name, for example qwen2.5:3b")
+    cd.add_argument("--results", default="results/real")
+    cd.add_argument("--out", default="docs/cards")
+    cd.add_argument("--reference", default=None, help="paper reference JSON for the human baselines")
+    cd.set_defaults(fn=cmd_card)
 
     pc = sub.add_parser("pr-comment", help="render the pull request comment body")
     pc.add_argument("--results", default="results")
