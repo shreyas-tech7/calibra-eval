@@ -5,7 +5,7 @@ from pathlib import Path
 
 import pytest
 
-from calibra_eval import card
+from calibra_eval import card, realreport
 from calibra_eval.cli import main
 
 ROOT = Path(__file__).parent.parent
@@ -87,3 +87,41 @@ def test_cli_writes_markdown_and_json(tmp_path):
 def test_cli_names_the_judges_it_has(tmp_path, capsys):
     assert main(["card", "nope:1b", "--results", str(ROOT / "results/real"), "--out", str(tmp_path)]) == 2
     assert "qwen2.5:3b" in capsys.readouterr().err
+
+
+def test_missing_paper_reference_is_said_not_silently_skipped(monkeypatch, tmp_path):
+    """Broken case: an installed wheel has no reference file and the human rules vanish from the card."""
+    monkeypatch.setattr(card, "load_reference", lambda *a, **k: None)
+    text = " ".join(card.judge_card(_real())["do_not_use"])
+    assert "paper reference" in text and "not applied" in text
+
+
+def test_reference_is_found_from_the_working_directory(monkeypatch):
+    monkeypatch.setattr(realreport, "REFERENCE", Path("/nonexistent/ref.json"))
+    monkeypatch.chdir(ROOT)
+    assert realreport.load_reference()["first_turn"]["Random"]["S1"] == 0.33
+
+
+def test_a_fake_or_paid_judge_gets_no_free_runner_claims():
+    """Broken case: a simulator or a paid API judge described as a free CPU run of a small open model."""
+    r = _real()
+    r["judge"] = {"model": "fake:judge-sim", "kind": "fake", "name": "sim", "info": None}
+    md = card.card_markdown(card.judge_card(r), "results/judge.json")
+    assert "CPU" not in md and "No money" not in md and "digest" not in md and ", ," not in md
+    assert "scripted simulator" in md
+    paid = _real()
+    paid["judge"] = {"model": "gpt-x", "kind": "real", "name": "x", "info": None}
+    paid["cost"]["cost_usd"] = 1.25
+    md = card.card_markdown(card.judge_card(paid), "results/x.json")
+    assert "No money" not in md and "1.2500 USD" in md
+
+
+def test_own_family_bias_on_right_answers_alone_still_rules_out_own_family_contests():
+    """Broken case: the bias table says it favours its own family and the card does not rule it out."""
+    r = _real()
+    sp = r["self_preference"]
+    sp["own_family_bonus"] = {"value": None, "n": 0, "ci95_cluster_bootstrap": None}
+    sp["own_family_bonus_right_answers"] = {"value": 0.2, "n": 40, "ci95_cluster_bootstrap": [0.1, 0.3],
+                                            "n_wrong": {"llama": 0, "qwen": 4}}
+    text = " ".join(card.judge_card(r)["do_not_use"])
+    assert "own model family" in text and "+0.200" in text

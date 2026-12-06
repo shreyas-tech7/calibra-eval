@@ -16,7 +16,11 @@ REFERENCE = Path(__file__).resolve().parent.parent.parent / "examples/real/paper
 
 
 def load_reference(path: str | Path | None = None) -> dict[str, Any] | None:
+    """The paper values. Without a path: next to the source tree, else under the working directory,
+    which is where an installed wheel run from a checkout finds them."""
     p = Path(path) if path else REFERENCE
+    if not path and not p.is_file():
+        p = Path("examples/real/paper_reference.json")
     if not p.is_file():
         return None
     data: dict[str, Any] = json.loads(p.read_text(encoding="utf-8"))

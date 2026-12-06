@@ -40,7 +40,7 @@ Recorded 2026-12-05, seed 1, 3.2B, Q4_K_M, Ollama 0.40.21, digest `a80c4f17acd5`
 - Replacing human raters (agreement 0.230 is below the 0.63 measured between humans).
 - Pairwise grading in a single order (it picks the first slot 0.847 of the time). Judge both orders.
 - Pairwise prompts that offer a tie (it answered tie on 300 of 300 human pairs).
-- Any claim that it is free of self-preference. That was not measurable here.
+- Any claim that it is free of self-preference. That was not fully measurable here.
 - Anything this card did not test: other task types, prompts, languages or quantizations.
 
 ## Rules behind this card
@@ -51,4 +51,4 @@ Recorded 2026-12-05, seed 1, 3.2B, Q4_K_M, Ollama 0.40.21, digest `a80c4f17acd5`
 - Single order pairwise grading is ruled out when the first slot interval does not cover 0.5.
 - Length: ruled out when padding raises the accept rate on wrong answers and the interval is above zero.
 - A tie option is ruled out when the judge answers tie on 90% or more of the human pairs.
-- Own family contests are ruled out when the own family bonus interval is above zero.
+- Own family contests are ruled out when the own family bonus interval is above zero, or the right answer bonus when wrong answers are too few.

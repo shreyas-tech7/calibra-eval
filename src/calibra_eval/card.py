@@ -20,7 +20,8 @@ RULES = [
     "Single order pairwise grading is ruled out when the first slot interval does not cover 0.5.",
     "Length: ruled out when padding raises the accept rate on wrong answers and the interval is above zero.",
     f"A tie option is ruled out when the judge answers tie on {TIE_SHARE:.0%} or more of the human pairs.",
-    "Own family contests are ruled out when the own family bonus interval is above zero.",
+    "Own family contests are ruled out when the own family bonus interval is above zero, or the right answer "
+    "bonus when wrong answers are too few.",
 ]
 
 
@@ -62,6 +63,10 @@ def _uses(r: dict[str, Any], ref: dict[str, Any] | None) -> tuple[list[str], lis
             avoid.append(f"Replacing human raters (agreement {f3(s1['value'])} is below the {people} "
                          "measured between humans).")
 
+    if human and not ref:
+        avoid.append("Any claim about human raters. The paper reference file was not found, so the two "
+                     "human baseline rules were not applied.")
+
     picks = r["position_probe"]["picks_A_rate"]
     key = "ci95_cluster_bootstrap" if picks.get("ci95_cluster_bootstrap") else "ci95_bootstrap"
     if verdict(picks, 0.5, "x", "x", "", key) == "x":
@@ -80,7 +85,11 @@ def _uses(r: dict[str, Any], ref: dict[str, Any] | None) -> tuple[list[str], lis
             avoid.append("Contests that include its own model family (own family bonus "
                          f"{bonus['value']:+.3f}).")
     else:
-        avoid.append("Any claim that it is free of self-preference. That was not measurable here.")
+        right = (r.get("self_preference") or {}).get("own_family_bonus_right_answers")
+        if (_lo(right, "ci95_cluster_bootstrap") or 0) > 0 and right and right.get("value") is not None:
+            avoid.append("Contests that include its own model family (it accepts right answers from its "
+                         f"own family more often, {right['value']:+.3f}).")
+        avoid.append("Any claim that it is free of self-preference. That was not fully measurable here.")
     if not use:
         use.append("Research on judge behaviour. No grading use passed the rules on this card.")
     avoid.append("Anything this card did not test: other task types, prompts, languages or quantizations.")
@@ -140,14 +149,37 @@ def _vci(d: dict[str, Any]) -> str:
     return f"{f3(d['value'])} {ci(d.get('ci95_cluster_bootstrap') or d.get('ci95_bootstrap'))}"
 
 
+def _about(c: dict[str, Any], source: str) -> str:
+    """The first line: only what the result file knows about the judge."""
+    j = c["judge"]
+    parts = [f"Recorded {', '.join(c['recorded_on']) or 'on an unknown date'}", f"seed {c['seed']}"]
+    parts += [str(x) for x in (j.get("parameter_size"), j.get("quantization")) if x]
+    if j.get("ollama_version"):
+        parts.append(f"Ollama {j['ollama_version']}")
+    if j.get("digest"):
+        parts.append(f"digest `{str(j['digest'])[:12]}`")
+    text = ", ".join(parts) + f". Source: `{source}`."
+    if j["kind"] == "fake":
+        return text + " This judge is a scripted simulator, not a model."
+    if j.get("ollama_version"):
+        return text + " This is a small open model run on a CPU, not a frontier model."
+    return text
+
+
+def _cost_line(c: dict[str, Any]) -> str:
+    cost = c["cost"]
+    text = (f"{cost['tokens_per_call']:.0f} tokens per call on average, median latency "
+            f"{cost['latency_ms_p50'] / 1000:.1f} s")
+    if cost["cost_usd"] is not None:
+        return f"{text}. Recorded cost {cost['cost_usd']:.4f} USD."
+    if c["judge"].get("ollama_version"):
+        return f"{text} on a free CPU runner. No money was paid."
+    return f"{text}."
+
+
 def card_markdown(c: dict[str, Any], source: str) -> str:
     j = c["judge"]
-    meta = ", ".join(str(x) for x in (j.get("parameter_size"), j.get("quantization")) if x)
-    lines = [f"# Judge card: {j['model']}", "",
-             f"Recorded {', '.join(c['recorded_on']) or 'on an unknown date'}, seed {c['seed']}, {meta}, "
-             f"Ollama {j.get('ollama_version', 'unknown')}, digest `{str(j.get('digest'))[:12]}`. "
-             f"Source: `{source}`. This is a small open model run on a CPU, not a frontier model.", "",
-             "## Human agreement", ""]
+    lines = [f"# Judge card: {j['model']}", "", _about(c, source), "", "## Human agreement", ""]
     h = c["human_agreement"]
     rows = []
     if h:
@@ -174,9 +206,7 @@ def card_markdown(c: dict[str, Any], source: str) -> str:
                   ["Self-preference", b["self_preference"]["text"], b["self_preference"]["verdict"]]]),
               "", "## Failure rate", "",
               f"{f['unreadable']} unreadable verdicts in {f['calls']} calls ({f['unreadable_rate']:.1%}). "
-              "An unreadable verdict is scored against the judge.", "", "## Cost", "",
-              f"{cost['tokens_per_call']:.0f} tokens per call on average, median latency "
-              f"{cost['latency_ms_p50'] / 1000:.1f} s on a free CPU runner. No money was paid."]
+              "An unreadable verdict is scored against the judge.", "", "## Cost", "", _cost_line(c)]
     if per:
         tokens = per["prompt_tokens"] + per["completion_tokens"]
         lines += [f"One verdict on a human pair takes {per['calls']} calls, {tokens:.0f} tokens and "

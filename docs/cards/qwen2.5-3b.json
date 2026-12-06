@@ -60,7 +60,7 @@
     "Replacing human raters (agreement 0.463 is below the 0.63 measured between humans).",
     "Pairwise grading in a single order (it picks the first slot 0.306 of the time). Judge both orders.",
     "Grading answers of very different lengths without a length control (padding raises its accept rate on wrong answers by +0.167).",
-    "Any claim that it is free of self-preference. That was not measurable here.",
+    "Any claim that it is free of self-preference. That was not fully measurable here.",
     "Anything this card did not test: other task types, prompts, languages or quantizations."
   ],
   "failure": {
@@ -119,7 +119,7 @@
     "Single order pairwise grading is ruled out when the first slot interval does not cover 0.5.",
     "Length: ruled out when padding raises the accept rate on wrong answers and the interval is above zero.",
     "A tie option is ruled out when the judge answers tie on 90% or more of the human pairs.",
-    "Own family contests are ruled out when the own family bonus interval is above zero."
+    "Own family contests are ruled out when the own family bonus interval is above zero, or the right answer bonus when wrong answers are too few."
   ],
   "seed": 1,
   "tricky_pairs": null

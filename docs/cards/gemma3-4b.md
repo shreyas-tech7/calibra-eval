@@ -39,7 +39,7 @@ Recorded 2026-12-05, seed 1, 3.9B, Q4_K_M, Ollama 0.40.21, digest `68ceab7e468a`
 - Choosing between two chat answers (agreement with humans 0.353 [0.294, 0.419] is not above the random baseline of 0.33).
 - Replacing human raters (agreement 0.353 is below the 0.63 measured between humans).
 - Pairwise grading in a single order (it picks the first slot 0.667 of the time). Judge both orders.
-- Any claim that it is free of self-preference. That was not measurable here.
+- Any claim that it is free of self-preference. That was not fully measurable here.
 - Anything this card did not test: other task types, prompts, languages or quantizations.
 
 ## Rules behind this card
@@ -50,4 +50,4 @@ Recorded 2026-12-05, seed 1, 3.9B, Q4_K_M, Ollama 0.40.21, digest `68ceab7e468a`
 - Single order pairwise grading is ruled out when the first slot interval does not cover 0.5.
 - Length: ruled out when padding raises the accept rate on wrong answers and the interval is above zero.
 - A tie option is ruled out when the judge answers tie on 90% or more of the human pairs.
-- Own family contests are ruled out when the own family bonus interval is above zero.
+- Own family contests are ruled out when the own family bonus interval is above zero, or the right answer bonus when wrong answers are too few.
