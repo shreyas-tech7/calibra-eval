@@ -1,3 +1,5 @@
+Session: running since 2026-12-06T01:24:45Z
+
 # Progress (v2)
 
 Branch: `claude/v2-upgrade`. Started 2026-12-05.
