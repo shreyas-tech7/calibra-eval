@@ -11,6 +11,7 @@ fi
 OUT=$(mktemp -d)
 trap 'rm -rf "$OUT"' EXIT
 $CAL run --out "$OUT" examples/real/*.toml > /dev/null
+$CAL ensemble --results "$OUT" --out "$OUT/ensembles.json" > /dev/null
 status=0
 for f in "$OUT"/*.json; do
   name=$(basename "$f")

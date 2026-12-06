@@ -45,3 +45,4 @@ One line each: the choice, then the reason.
 - 2026-12-06 Added 80 harder arithmetic questions (3 digit products), written by code. Reason: blocker B1, the answer models were almost never wrong, so self-preference could not be measured.
 - 2026-12-06 The 20 tricky pairs were written by a fresh subagent that read no files, before run `v2-2` existed. They live in `examples/real/tricky_pairs.jsonl` with a `source` field, not in an `evals/` folder, because S09 keeps eval inputs under `tests/` or `examples/`.
 - 2026-12-06 PR #8 from `claude/v2-upgrade` is left open. This work continues on `upgrade/v2` with its own pull request. Closing #8 is the owner's call.
+- 2026-12-06 Ensemble members were fixed before run v2-2 finished: one judge per family (three 3B and 4B judges), and the same with the 7B qwen. Rules: majority, and swap-and-average over both orders. The comparison is against the best single judge of all four, which is the harder bar.

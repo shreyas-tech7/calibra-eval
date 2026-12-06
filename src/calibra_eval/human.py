@@ -102,6 +102,10 @@ def run_human_pairs(votes: list[dict[str, Any]], ask: Callable[[str], Any], seed
         return {"value": value, "n": n,
                 "ci95_cluster_bootstrap": cluster_bootstrap_ci(clusters, stat, n_boot, seed)}
 
+    def per_verdict(field: str) -> float:
+        """Mean over votes of the two calls (both orders) that make one verdict."""
+        return float(sum(getattr(o, field) for o in outs) / len(votes))
+
     a1, n1 = agreement(judge, human, True)
     a2, n2 = agreement(judge, human, False)
     by_cat = {}
@@ -131,8 +135,11 @@ def run_human_pairs(votes: list[dict[str, Any]], ask: Callable[[str], Any], seed
         "kappa_with_ties": summary(kappa, cohen_kappa(j_codes, h_codes), len(votes)),
         "by_category": by_cat,
         "gpt4_on_same_votes": reference,
+        "cost_per_verdict": {"calls": 2, "prompt_tokens": per_verdict("prompt_tokens"),
+                             "completion_tokens": per_verdict("completion_tokens"),
+                             "latency_s": per_verdict("latency_ms") / 1000},
         "votes": [{"id": v["id"], "question_id": v["question_id"], "category": v["category"],
-                   "human": h, "judge": j or "unreadable"}
-                  for v, h, j in zip(votes, human, judge, strict=True)],
+                   "human": h, "judge": j or "unreadable", "orders": [raw[2 * i], raw[2 * i + 1]]}
+                  for i, (v, h, j) in enumerate(zip(votes, human, judge, strict=True))],
     }
     return report, [asdict(o) for o in outs]

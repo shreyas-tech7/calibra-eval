@@ -215,7 +215,7 @@ jobs:
           rc=$?
           echo "collect_rc=$rc" >> "$GITHUB_OUTPUT"
           if [ "$rc" -eq 0 ]; then
-            { calibra run --out results/real examples/real/*.toml && calibra readme \
+            { calibra run --out results/real examples/real/*.toml && calibra ensemble && calibra readme \
               && python scripts/build_site_pages.py; } > "results/record/$RUN_ID/replay.log" 2>&1
             rc=$?
             cat "results/record/$RUN_ID/replay.log"

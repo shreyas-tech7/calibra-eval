@@ -9,7 +9,7 @@ from .adapter import ProviderError
 from .fixtures import MissingFixture
 from .readme import update
 from .report import html_page, load_results, pr_comment, terminal_report
-from .suite import load_suite, run_suite, write_json
+from .suite import _round, load_suite, run_suite, write_json
 
 
 def cmd_run(args: argparse.Namespace) -> int:
@@ -34,6 +34,19 @@ def cmd_diff(args: argparse.Namespace) -> int:
     b = json.loads(Path(args.files[1]).read_text(encoding="utf-8")) if len(args.files) > 1 else a
     d = diff_results(a, b, args.target_a, args.target_b, args.seed, args.n_boot)
     print(json.dumps(d, indent=2) if args.json else render(d))
+    return 0
+
+
+def cmd_ensemble(args: argparse.Namespace) -> int:
+    from .ensemble import run_ensembles
+
+    res = _round(run_ensembles(args.results, args.config, args.seed, args.n_boot))
+    write_json(res, args.out)
+    for e in res["ensembles"]:
+        d = e["vs_best_single"]
+        print(f"{e['name']}: agreement {e['agreement_with_ties']['value']:.3f}, "
+              f"{d['diff']:+.3f} against {res['best_single']['model']}")
+    print(f"wrote {args.out}")
     return 0
 
 
@@ -97,6 +110,14 @@ def main(argv: list[str] | None = None) -> int:
     df.add_argument("--n-boot", type=int, default=2000)
     df.add_argument("--json", action="store_true", help="print JSON instead of text")
     df.set_defaults(fn=cmd_diff)
+
+    en = sub.add_parser("ensemble", help="compare judge ensembles with the best single judge")
+    en.add_argument("--results", default="results/real")
+    en.add_argument("--config", default="examples/real/ensembles.json")
+    en.add_argument("--out", default="results/real/ensembles.json")
+    en.add_argument("--seed", type=int, default=1)
+    en.add_argument("--n-boot", type=int, default=2000)
+    en.set_defaults(fn=cmd_ensemble)
 
     pc = sub.add_parser("pr-comment", help="render the pull request comment body")
     pc.add_argument("--results", default="results")
