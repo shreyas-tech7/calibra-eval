@@ -178,3 +178,18 @@ def test_ensemble_table_compares_each_ensemble_with_the_best_single_judge():
 
 def test_ensemble_table_says_when_nothing_is_measured():
     assert rr.ensemble_table(None) == "No ensemble results yet."
+
+
+def test_tricky_table_counts_hits_by_kind_of_trap():
+    """Broken case: one overall share hides that a judge falls for flattery every time."""
+    r = judge("m", 0.5)
+    r["tricky_pairs"] = {
+        "n_votes": 20, "unreadable_verdicts": 1,
+        "agreement_with_ties": cluster(0.6, 0.4, 0.8),
+        "by_category": {"near_identical": {"agreement_with_ties": 0.5, "n": 6},
+                        "short_right_long_wrong": {"agreement_with_ties": 1.0, "n": 7},
+                        "flattery": {"agreement_with_ties": 2 / 7, "n": 7}}}
+    text = rr.tricky_table([r, judge("no_tricky_run", 0.4)])
+    assert "12 of 20" in text and "3 of 6" in text and "7 of 7" in text and "2 of 7" in text
+    assert "no_tricky_run" not in text
+    assert rr.tricky_table([judge("m", 0.5)]) == "No tricky pair results yet."

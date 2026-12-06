@@ -46,6 +46,10 @@ Best judge against the runner-up, paired on the same items:
 
 No ensemble results yet.
 
+### Tricky pairs
+
+No tricky pair results yet.
+
 ### Real answer models
 
 **code_tasks_real**: 16 cases, 1 samples each, seed 1, recorded 2026-12-05, replay mode. Source: `results/real/code_tasks_real.json`.

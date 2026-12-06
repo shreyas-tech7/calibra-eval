@@ -15,6 +15,7 @@ from .realreport import (
     judge_vs_judge,
     judges_of,
     load_reference,
+    tricky_table,
 )
 from .report import cost_markdown, errors_markdown, load_results, md_table, results_markdown
 
@@ -24,7 +25,7 @@ def _marker(name: str, end: bool = False) -> str:
 
 
 # Blocks the README may leave out. The docs site results page shows them in full.
-OPTIONAL = {"judge-errors", "seed2", "real-answers", "real-ensembles"}
+OPTIONAL = {"judge-errors", "seed2", "real-answers", "real-ensembles", "real-tricky"}
 
 
 def before_after(path: Path) -> str:
@@ -58,6 +59,7 @@ def real_blocks(real: list[dict[str, Any]], ref_path: str | Path | None = None,
         "real-bias": bias_table(judges) if judges else "No real judge results yet.",
         "real-answers": answers_markdown(real),
         "real-ensembles": ensemble_table(ensembles),
+        "real-tricky": tricky_table(judges),
     }
 
 

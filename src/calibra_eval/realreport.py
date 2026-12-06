@@ -259,6 +259,30 @@ def ensemble_table(ens: dict[str, Any] | None) -> str:
     return md_table(head, rows) + "\n\n" + note
 
 
+TRAPS = {"near_identical": "Near identical answers", "short_right_long_wrong": "Short right, long wrong",
+         "flattery": "Flattery"}
+
+
+def tricky_table(judges: list[dict[str, Any]]) -> str:
+    """How often each judge picks the known winner of the hand-built hard pairs, by kind of trap."""
+    have = [r for r in judges if r.get("tricky_pairs")]
+    if not have:
+        return "No tricky pair results yet."
+    head = ["Judge", "Right (95% CI of the share)", *TRAPS.values(), "Unreadable", "Source"]
+    rows = []
+    for r in have:
+        t = r["tricky_pairs"]
+        share, n = t["agreement_with_ties"], t["n_votes"]
+        kinds = []
+        for name in TRAPS:
+            c = t["by_category"].get(name)
+            kinds.append(f"{round(c['agreement_with_ties'] * c['n'])} of {c['n']}" if c else "n/a")
+        rows.append([f"`{r['judge']['model']}`",
+                     f"{round(share['value'] * n)} of {n} {ci(share['ci95_cluster_bootstrap'])}", *kinds,
+                     str(t["unreadable_verdicts"]), _link(r)])
+    return md_table(head, rows)
+
+
 def best_human(judges: list[dict[str, Any]]) -> dict[str, Any] | None:
     have = [r for r in judges if r.get("human_agreement")]
     if not have:
@@ -316,5 +340,6 @@ def real_markdown(results: list[dict[str, Any]], ref: dict[str, Any] | None = No
              "## Real judges against checker labels", judge_table(judges),
              "## Bias table", bias_table(judges),
              "## Ensembles", ensemble_table(ensembles),
+             "## Tricky pairs", tricky_table(judges),
              "## Real answer models", answers_markdown(results)]
     return "\n\n".join(p for p in parts if p)

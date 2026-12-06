@@ -105,6 +105,14 @@ Best judge against the runner-up, paired on the same items:
 
 The paper's GPT-4 row uses a much larger judge on all first-turn votes. The dataset's own GPT-4 verdicts on our sampled votes are in the table too, so the gap between our sample and the paper's full set can be read directly.
 
+### Tricky pairs
+
+Twenty pairs with a known winner, built to trap a judge: answers that differ in one detail, a short right answer against a long wrong one, and a wrong answer that flatters the reader. A separate agent that saw no judge output wrote them ([examples/real/tricky_pairs.jsonl](examples/real/tricky_pairs.jsonl)). Twenty pairs are few, so read the counts, not the third decimal.
+
+<!-- calibra:real-tricky:start -->
+No tricky pair results yet.
+<!-- calibra:real-tricky:end -->
+
 ## Scripted harness checks
 
 These come from deterministic simulators named `fake:...`. They prove the pipeline and the statistics work. They say nothing about any real model. Seed 2 reruns and the judge error list are on the [docs site](https://shreyas-tech7.github.io/calibra-eval/results/).
