@@ -1,12 +1,6 @@
-# Cowork hand-off prompt
-
-Paste everything below the line into Claude Cowork.
-
----
-
 Read AGENTS.md in the project root before you do anything.
 
-You are helping with the GitHub repo `shreyas-tech7/calibra-eval`. The v0.2 upgrade is on the branch `claude/v2-upgrade` with an open draft pull request into `main`. Do only the free, reversible browser steps below. Do not ask questions. Do not stop without a report.
+You are helping with the GitHub repo `shreyas-tech7/calibra-eval`. The v0.2 upgrade is on the branch `upgrade/v2` with a pull request into `main`. Do only the free, reversible browser steps below. Do not ask questions. Do not stop without a report.
 
 Do not merge or close pull requests, publish a release, publish to PyPI, enter or create keys or secrets, delete branches, change repo visibility, sign in for the owner or pay for anything. If a step needs one of these, skip it and name it in your report.
 
@@ -24,6 +18,6 @@ Report: one line per step with done, skipped or failed, and why.
 
 Next Claude Code prompt, for the owner to paste into a new Claude Code session:
 
-Context: calibra-eval v0.2 adds real open-model judges recorded in GitHub Actions, an outside check against MT-Bench human votes, a bias table, `calibra diff`, a docs site and a judge explorer. Complete: see the Done-means table in the last session's final report and `docs/build/v2/PROGRESS.md`. Open: anything listed in `docs/build/v2/BLOCKERS.md` and the human steps in `docs/HUMAN_STEPS.md`.
+Context: calibra-eval v0.2 adds real open-model judges recorded in GitHub Actions, an outside check against MT-Bench human votes, a bias table, ensembles, `calibra diff`, judge cards, Inspect AI interop, a docs site and a judge explorer. Complete: see the Done-means table in the last session's final report and `docs/build/v2/PROGRESS.md`. Open: anything listed in `docs/build/v2/BLOCKERS.md` and the human steps in `docs/HUMAN_STEPS.md`.
 
-Read AGENTS.md, then docs/build/v2/UPGRADE_PROMPT.md, and follow it. Resume from docs/build/v2/PROGRESS.md on branch claude/v2-upgrade. Do not ask questions. Do not stop until every Done-means item is true or blocked with a fallback.
+Read AGENTS.md, then docs/build/v2/UPGRADE_PROMPT.md, and follow it. Resume from docs/build/v2/PROGRESS.md on branch upgrade/v2. Do not ask questions. Finish at least one whole phase.

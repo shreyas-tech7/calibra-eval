@@ -5,11 +5,12 @@ Steps 2, 3, 8 and 9 are also in `docs/handoff/COWORK_PROMPT.md`, so Claude Cowor
 
 ## 1. Review and merge the pull request
 
-Open https://github.com/shreyas-tech7/calibra-eval/pull/8. It is a draft.
+Open https://github.com/shreyas-tech7/calibra-eval/pulls and pick the one from `upgrade/v2` into `main`.
 
 - Read the "What changed" list and the before and after table.
-- Check that the CI, docs and Eval comment checks are green on the last commit.
-- Click "Ready for review", then merge. A merge commit keeps the `record: v2-1` commit on `main`. A squash merge folds it in.
+- Check that the CI, docs and Eval comment checks are green on the last commit. A commit made by the record workflow does not start CI, so check the commit after it.
+- If it is still a draft, click "Ready for review". Then merge. A merge commit keeps the `record:` commits on `main`. A squash merge folds them in.
+- Pull request #8 (from `claude/v2-upgrade`) is an older version of the same work. Close it without merging.
 
 ## 2. Set the Pages source to GitHub Actions
 
@@ -23,7 +24,7 @@ Open https://github.com/shreyas-tech7/calibra-eval/actions after the merge.
 
 - **CodeQL** and **Scorecard** have not run on `main` yet. Both start on the push to `main` and then weekly. Check that both are green.
 - **docs** should deploy the site (step 2).
-- **record** ran once on the branch as run `v2-1` (see `results/record/v2-1/status.json`). It does not run again on merge. It only starts when `examples/real/record_request.json` changes or when you start it by hand.
+- **record** ran on the branch as runs `v2-1` and `v2-2` (see `status.json` under `results/record/`). It does not run again on merge. It only starts when `examples/real/record_request.json` changes or when you start it by hand.
 
 ## 4. Spot-check 20 labeled cases
 
@@ -66,7 +67,7 @@ This is free, but a version number on PyPI can never be reused, even after you d
 After step 1, delete the old work branches. Check that each one is merged or no longer needed first.
 
 ```bash
-for b in claude/v2-upgrade claude/build-calibra-eval claude/nifty-allen-pvo91j claude/project-thread-57d8sh cleanup/2026-12; do
+for b in upgrade/v2 claude/v2-upgrade claude/build-calibra-eval claude/nifty-allen-pvo91j claude/project-thread-57d8sh cleanup/2026-12; do
   gh api -X DELETE "repos/shreyas-tech7/calibra-eval/git/refs/heads/$b"
 done
 ```
@@ -94,9 +95,9 @@ To try a hosted OpenAI-compatible judge on your own machine, set `LLM_BASE_URL` 
 
 ## 12. Optional: a second record run
 
-To record again (a new model, a bigger sample, a pinned dataset revision, or a harder answer set so self-preference can be measured, see blocker B1 in `docs/build/v2/BLOCKERS.md`), edit `examples/real/record_request.json`:
+To record again (a new model or a bigger sample, see `docs/build/v2/BLOCKERS.md` for what is still open), edit `examples/real/record_request.json`:
 
-- Set a new `run_id`, for example `v2-2`. The workflow refuses a `run_id` that already has results.
-- Set `hf_revision` to `f7d2896d2cc5d80f8b55c2bbc722613555233c25`, the commit run `v2-1` used, unless you want newer votes.
+- Set a new `run_id`, for example `v2-3`. The workflow refuses a `run_id` that already has results.
+- Keep `hf_revision` at `f7d2896d2cc5d80f8b55c2bbc722613555233c25` unless you want newer votes.
 
 Commit the change on a branch. The push starts `record.yml`. See `docs/RUNBOOK.md` for the full steps.
