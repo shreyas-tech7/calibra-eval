@@ -1,8 +1,11 @@
 #!/usr/bin/env node
 // Runs the judge explorer script against data.json with a tiny DOM stand-in. Used by docs.yml.
-// Usage: node scripts/check_explorer.js docs/explorer/index.html docs/explorer/data.json
+// Usage: node scripts/check_explorer.js [index.html] [data.json]
+// With no arguments it checks the page and data committed under docs/explorer/.
 const fs = require("fs");
-const [html, dataPath] = process.argv.slice(2);
+const path = require("path");
+const here = path.join(__dirname, "..", "docs", "explorer");
+const [html = path.join(here, "index.html"), dataPath = path.join(here, "data.json")] = process.argv.slice(2);
 const src = fs.readFileSync(html, "utf8").split("<script>")[1].split("</script>")[0];
 function mk(tag) {
   const n = { tag, children: [], className: "", value: "", checked: false, listeners: {},
