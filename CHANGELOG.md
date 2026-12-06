@@ -4,7 +4,7 @@
 
 Real models, an outside check and a docs site.
 
-- Record lane in GitHub Actions: Ollama on the free runner, three small open judges from three families, two answer-model families, sharded judge jobs, results committed back by the workflow. Fixtures are saved even when a run stops.
+- Record lane in GitHub Actions: Ollama on the free runner, four small open judges from three families, two answer-model families, sharded judge jobs, results committed back by the workflow. Fixtures are saved even when a run stops.
 - Outside check: each judge against a seeded, stratified sample of MT-Bench first-turn human votes, with question-level cluster bootstrap intervals, next to the agreement the source paper reports.
 - Bias table: position flips on swap, preference for the longer of two equal answers, and self-preference across model families, each with an interval and a plain verdict.
 - `calibra ensemble`: majority and swap-and-average ensembles against the best single judge under the same rule, with the price per verdict.

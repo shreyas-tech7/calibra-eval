@@ -28,8 +28,8 @@
       "verdict": "prefers the first slot"
     },
     "self_preference": {
-      "text": "0.000 [0.000, 0.000] (right answers only)",
-      "verdict": "accepts every right answer from both families, so self-preference is not measurable here, too few wrong answers (llama 0, qwen 3)"
+      "text": "0.025 [0.000, 0.083]",
+      "verdict": "no clear self-preference"
     }
   },
   "checker_agreement": {
@@ -51,43 +51,47 @@
   },
   "cost": {
     "cost_usd": null,
-    "latency_ms_p50": 9164.7445,
-    "per_pairwise_verdict": null,
-    "tokens_per_call": 396.085938
+    "latency_ms_p50": 9190.2375,
+    "per_pairwise_verdict": {
+      "calls": 2,
+      "completion_tokens": 4.0,
+      "latency_s": 47.031673,
+      "prompt_tokens": 1208.65
+    },
+    "tokens_per_call": 399.972938
   },
   "do_not_use": [
     "Being the only pass or fail grader of math or code answers (kappa 0.389 [0.191, 0.587]). Use a code checker.",
-    "Choosing between two chat answers (agreement with humans 0.230 [0.179, 0.285] is not above the random baseline of 0.33).",
-    "Replacing human raters (agreement 0.230 is below the 0.63 measured between humans).",
+    "Choosing between two chat answers (agreement with humans 0.265 [0.205, 0.333] is not above the random baseline of 0.33).",
+    "Replacing human raters (agreement 0.265 is below the 0.63 measured between humans).",
     "Pairwise grading in a single order (it picks the first slot 0.847 of the time). Judge both orders.",
-    "Pairwise prompts that offer a tie (it answered tie on 300 of 300 human pairs).",
-    "Any claim that it is free of self-preference. That was not fully measurable here.",
+    "Pairwise prompts that offer a tie (it answered tie on 400 of 400 human pairs).",
     "Anything this card did not test: other task types, prompts, languages or quantizations."
   ],
   "failure": {
-    "calls": 1152,
+    "calls": 1552,
     "unreadable": 0,
     "unreadable_rate": 0.0
   },
   "human_agreement": {
-    "human_ties": 69,
-    "judge_ties": 300,
+    "human_ties": 106,
+    "judge_ties": 400,
     "kappa": {
       "ci95_cluster_bootstrap": [
         0.0,
         0.0
       ],
-      "n": 300,
+      "n": 400,
       "value": 0.0
     },
-    "n_votes": 300,
+    "n_votes": 400,
     "with_ties": {
       "ci95_cluster_bootstrap": [
-        0.178568,
-        0.284757
+        0.205404,
+        0.332521
       ],
-      "n": 300,
-      "value": 0.23
+      "n": 400,
+      "value": 0.265
     },
     "without_ties": {
       "ci95_cluster_bootstrap": null,
@@ -108,7 +112,8 @@
     "Research on judge behaviour. No grading use passed the rules on this card."
   ],
   "recorded_on": [
-    "2026-12-05"
+    "2026-12-05",
+    "2026-12-06"
   ],
   "rules": [
     "Pass or fail screening needs a checker kappa whose 95% interval stays at or above 0.6.",
@@ -120,5 +125,15 @@
     "Own family contests are ruled out when the own family bonus interval is above zero, or the right answer bonus when wrong answers are too few."
   ],
   "seed": 1,
-  "tricky_pairs": null
+  "tricky_pairs": {
+    "n": 20,
+    "with_ties": {
+      "ci95_cluster_bootstrap": [
+        0.0,
+        0.25
+      ],
+      "n": 20,
+      "value": 0.1
+    }
+  }
 }

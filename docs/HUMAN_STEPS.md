@@ -34,7 +34,7 @@ The gold labels come from code (math answers) and from public human votes (MT-Be
 python - <<'PY'
 import json, random
 rng = random.Random(20)
-math = [json.loads(l) for l in open("examples/real/math_cases.jsonl")]
+math = [json.loads(l) for f in ("math_cases", "math_hard_cases") for l in open(f"examples/real/{f}.jsonl")]
 votes = [json.loads(l) for l in open("data/mt_bench_human/sample.jsonl")]
 for c in rng.sample(math, 10):
     print("MATH", c["id"], "|", c["input"].splitlines()[1], "| gold:", c["ground_truth"])
@@ -95,7 +95,7 @@ To try a hosted OpenAI-compatible judge on your own machine, set `LLM_BASE_URL` 
 
 ## 12. Optional: a second record run
 
-To record again (a new model or a bigger sample, see `docs/build/v2/BLOCKERS.md` for what is still open), edit `examples/real/record_request.json`:
+To record again (a new model or a bigger sample, see `docs/PROPOSALS.md` for ideas), edit `examples/real/record_request.json`:
 
 - Set a new `run_id`, for example `v2-3`. The workflow refuses a `run_id` that already has results.
 - Keep `hf_revision` at `f7d2896d2cc5d80f8b55c2bbc722613555233c25` unless you want newer votes.

@@ -19,5 +19,12 @@
     "ollama_version": "0.40.21",
     "parameter_size": "3.1B",
     "quantization": "Q4_K_M"
+  },
+  "qwen2.5:7b": {
+    "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+    "num_ctx": 8192,
+    "ollama_version": "0.40.21",
+    "parameter_size": "7.6B",
+    "quantization": "Q4_K_M"
   }
 }

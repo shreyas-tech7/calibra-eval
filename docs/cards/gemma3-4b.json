@@ -51,50 +51,54 @@
   },
   "cost": {
     "cost_usd": null,
-    "latency_ms_p50": 11634.7395,
-    "per_pairwise_verdict": null,
-    "tokens_per_call": 405.496528
+    "latency_ms_p50": 12066.906,
+    "per_pairwise_verdict": {
+      "calls": 2,
+      "completion_tokens": 4.86,
+      "latency_s": 50.416738,
+      "prompt_tokens": 1246.545
+    },
+    "tokens_per_call": 413.0625
   },
   "do_not_use": [
     "Being the only pass or fail grader of math or code answers (kappa 0.222 [-0.007, 0.441]). Use a code checker.",
-    "Choosing between two chat answers (agreement with humans 0.353 [0.294, 0.419] is not above the random baseline of 0.33).",
-    "Replacing human raters (agreement 0.353 is below the 0.63 measured between humans).",
+    "Replacing human raters (agreement 0.460 is below the 0.63 measured between humans).",
     "Pairwise grading in a single order (it picks the first slot 0.667 of the time). Judge both orders.",
     "Any claim that it is free of self-preference. That was not fully measurable here.",
     "Anything this card did not test: other task types, prompts, languages or quantizations."
   ],
   "failure": {
-    "calls": 1152,
+    "calls": 1552,
     "unreadable": 0,
     "unreadable_rate": 0.0
   },
   "human_agreement": {
-    "human_ties": 69,
-    "judge_ties": 206,
+    "human_ties": 106,
+    "judge_ties": 256,
     "kappa": {
       "ci95_cluster_bootstrap": [
-        0.029712,
-        0.181732
+        0.150578,
+        0.305101
       ],
-      "n": 300,
-      "value": 0.103153
+      "n": 400,
+      "value": 0.22668
     },
-    "n_votes": 300,
+    "n_votes": 400,
     "with_ties": {
       "ci95_cluster_bootstrap": [
-        0.294113,
-        0.418605
+        0.401975,
+        0.521094
       ],
-      "n": 300,
-      "value": 0.353333
+      "n": 400,
+      "value": 0.46
     },
     "without_ties": {
       "ci95_cluster_bootstrap": [
-        0.727236,
-        0.942877
+        0.790884,
+        0.929691
       ],
-      "n": 71,
-      "value": 0.84507
+      "n": 119,
+      "value": 0.865546
     }
   },
   "judge": {
@@ -107,10 +111,11 @@
     "quantization": "Q4_K_M"
   },
   "recommended_use": [
-    "Research on judge behaviour. No grading use passed the rules on this card."
+    "A first, rough ranking of two chat answers. Count only verdicts that hold in both orders and send ties to a person."
   ],
   "recorded_on": [
-    "2026-12-05"
+    "2026-12-05",
+    "2026-12-06"
   ],
   "rules": [
     "Pass or fail screening needs a checker kappa whose 95% interval stays at or above 0.6.",
@@ -122,5 +127,15 @@
     "Own family contests are ruled out when the own family bonus interval is above zero, or the right answer bonus when wrong answers are too few."
   ],
   "seed": 1,
-  "tricky_pairs": null
+  "tricky_pairs": {
+    "n": 20,
+    "with_ties": {
+      "ci95_cluster_bootstrap": [
+        0.15,
+        0.55
+      ],
+      "n": 20,
+      "value": 0.35
+    }
+  }
 }

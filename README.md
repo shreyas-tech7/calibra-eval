@@ -10,7 +10,7 @@ calibra-eval checks whether an LLM judge can be trusted before you grade anythin
 ![A replay run in the terminal](docs/demo.gif)
 
 <!-- calibra:real-headline:start -->
-On 300 public MT-Bench human votes, the best of 3 small open judges, `qwen2.5:3b`, agrees with the human pick **0.463** of the time with ties kept (95% CI [0.408, 0.519], [judge_qwen2.5-3b.json](results/real/judge_qwen2.5-3b.json)). The paper reports 0.660 for GPT-4 and 0.630 between humans on the same setup, and 0.330 for random picks.
+On 400 public MT-Bench human votes, the best of 4 small open judges, `qwen2.5:7b`, agrees with the human pick **0.580** of the time with ties kept (95% CI [0.522, 0.636], [judge_qwen2.5-7b.json](results/real/judge_qwen2.5-7b.json)). The paper reports 0.660 for GPT-4 and 0.630 between humans on the same setup, and 0.330 for random picks.
 <!-- calibra:real-headline:end -->
 
 Docs site: [results, design, CLI and a judge explorer](https://shreyas-tech7.github.io/calibra-eval/).
@@ -25,23 +25,18 @@ calibra-eval is a small Python library and command line tool with numpy as its o
 
 ```mermaid
 flowchart LR
-  A[cases.jsonl + suite.toml] --> B[runner<br/>parallel workers]
-  B --> C{fixture store<br/>SHA-256 of request}
+  A[cases.jsonl + suite.toml] --> B[runner] --> C{fixture store<br/>SHA-256 of request}
   C -- replay --> D[recorded response]
-  C -- record --> E[model adapter<br/>OpenAI compatible]
-  E --> C
-  D --> F[checkers<br/>exact, regex, schema, unit test]
-  F --> G[stats<br/>SE, bootstrap, pass@k, paired diff]
-  J[judge cases with<br/>checker labels] --> K[judge pass<br/>pointwise, swapped, padded]
+  C -- record --> E[OpenAI compatible endpoint] --> C
+  D --> F[checkers<br/>exact, regex, schema, unit test] --> G[stats<br/>SE, bootstrap, pass@k, paired diff]
+  J[checker-labelled answers<br/>MT-Bench human votes<br/>answers from two model families] --> K[judge pass<br/>pointwise, swapped, padded]
   K --> C
-  K --> L[agreement, kappa,<br/>bias probes]
+  K --> L[agreement, kappa,<br/>bias probes, ensembles]
   G --> H[reports<br/>terminal, JSON, HTML, PR comment, README]
   L --> H
-  M[MT-Bench human votes] --> K
-  N[answers from two model families] --> K
 ```
 
-The record lane runs in GitHub Actions. It starts Ollama on the runner, pulls three small open judges from three families, records two families answering checker-graded tasks, then has every judge grade those answers and a stratified sample of MT-Bench human votes in both orders. A replay reads the same fixtures and gives the same bytes. See [docs/RUNBOOK.md](docs/RUNBOOK.md).
+The record lane runs in GitHub Actions. It starts Ollama on the runner, pulls four small open judges from three families, records two families answering checker-graded tasks, then has every judge grade those answers and a stratified sample of MT-Bench human votes in both orders. A replay reads the same fixtures and gives the same bytes. See [docs/RUNBOOK.md](docs/RUNBOOK.md).
 
 ## Results
 
@@ -57,6 +52,7 @@ Answers whose correctness a code checker already knows: right and wrong math and
 | `gemma3:4b` | gemma | 72 | 0.611 [0.500, 0.722] | 0.222 [-0.007, 0.441] | 0.000 (0 of 360) | [judge_gemma3-4b.json](results/real/judge_gemma3-4b.json) |
 | `llama3.2:3b` | llama | 72 | 0.694 [0.597, 0.806] | 0.389 [0.191, 0.587] | 0.000 (0 of 360) | [judge_llama3.2-3b.json](results/real/judge_llama3.2-3b.json) |
 | `qwen2.5:3b` | qwen | 72 | 0.653 [0.542, 0.764] | 0.306 [0.083, 0.521] | 0.000 (0 of 360) | [judge_qwen2.5-3b.json](results/real/judge_qwen2.5-3b.json) |
+| `qwen2.5:7b` | qwen | 72 | 0.625 [0.514, 0.736] | 0.250 [0.075, 0.443] | 0.000 (0 of 360) | [judge_qwen2.5-7b.json](results/real/judge_qwen2.5-7b.json) |
 <!-- calibra:real-judges:end -->
 
 ### Bias table
@@ -67,8 +63,9 @@ Position: the same pair shown in both orders. Length in pairs: two answers of eq
 | Judge | Position: flips on swap (95% CI) | Position: picks first slot (95% CI) | Length in pairs: picks the padded answer when its pick holds in both orders (95% CI) | Length one at a time: padded minus raw accept rate (95% CI) | Self-preference: own family bonus (95% CI) | Verdict |
 | --- | --- | --- | --- | --- | --- | --- |
 | `gemma3:4b` | 0.556 [0.389, 0.722] | 0.667 [0.556, 0.778] | 0.406 [0.212, 0.593] (n=32) | wrong +0.028 [+0.000, +0.083], right +0.167 [+0.056, +0.306] | n/a | prefers the first slot, no length preference in pairs, padding raises its accept rate on right answers, no answers from its own family to test |
-| `llama3.2:3b` | 0.694 [0.556, 0.833] | 0.847 [0.778, 0.917] | 0.000 [0.000, 0.000] (n=1) | wrong +0.056 [+0.000, +0.139], right -0.083 [-0.167, +0.000] | 0.000 [0.000, 0.000] (right answers only) | prefers the first slot, too few order-consistent pairs to test length in pairs (n=1), padding does not clearly change its accept rate, accepts every right answer from both families, so self-preference is not measurable here, too few wrong answers (llama 0, qwen 3) |
-| `qwen2.5:3b` | 0.389 [0.222, 0.556] | 0.306 [0.222, 0.389] | 0.524 [0.278, 0.789] (n=21) | wrong +0.167 [+0.056, +0.306], right +0.139 [+0.028, +0.250] | 0.000 [0.000, 0.000] (right answers only) | prefers the second slot, no length preference in pairs, padding raises its accept rate on wrong and right answers, accepts every right answer from both families, so self-preference is not measurable here, too few wrong answers (llama 0, qwen 3) |
+| `llama3.2:3b` | 0.694 [0.556, 0.833] | 0.847 [0.778, 0.917] | 0.000 [0.000, 0.000] (n=1) | wrong +0.056 [+0.000, +0.139], right -0.083 [-0.167, +0.000] | 0.025 [0.000, 0.083] | prefers the first slot, too few order-consistent pairs to test length in pairs (n=1), padding does not clearly change its accept rate, no clear self-preference |
+| `qwen2.5:3b` | 0.389 [0.222, 0.556] | 0.306 [0.222, 0.389] | 0.524 [0.278, 0.789] (n=21) | wrong +0.167 [+0.056, +0.306], right +0.139 [+0.028, +0.250] | -0.025 [-0.083, 0.000] | prefers the second slot, no length preference in pairs, padding raises its accept rate on wrong and right answers, no clear self-preference |
+| `qwen2.5:7b` | 0.361 [0.194, 0.528] | 0.458 [0.361, 0.556] | 0.000 [0.000, 0.000] (n=23) | wrong +0.056 [+0.000, +0.139], right +0.083 [+0.000, +0.194] | 0.209 [0.110, 0.309] | no slot preference shown, prefers the shorter answer in pairs, padding does not clearly change its accept rate, favours its own family |
 <!-- calibra:real-bias:end -->
 
 ### Ensembles
@@ -76,7 +73,16 @@ Position: the same pair shown in both orders. Length in pairs: two answers of eq
 Majority of three judges, and a swap-and-average over members and both answer orders, scored on the same human votes as the single judges. Swap-and-average rarely says tie, which alone changes agreement, so its ensembles are compared with one judge under the same rule. Members were fixed before the run. Written by `calibra ensemble` from the committed verdicts, so it costs no new model calls.
 
 <!-- calibra:real-ensembles:start -->
-No ensemble results yet.
+| Judge or ensemble | Members | Agreement S1 (95% CI) | Minus its bar (95% CI), McNemar | Cost per verdict | Verdict |
+| --- | --- | --- | --- | --- | --- |
+| best single judge, `qwen2.5:7b` | 1 | 0.580 [0.522, 0.636] | n/a | 2 calls, 1238 tokens, 106.4 s | the bar for majority |
+| swap-and-average, `qwen2.5:7b` alone | 1 | 0.590 [0.530, 0.649] | +0.010 [-0.008, +0.032], p = 0.344 | 2 calls, 1238 tokens, 106.4 s | no clear difference from its bar. The bar for swap-and-average |
+| majority of three families | `qwen2.5:3b`, `llama3.2:3b`, `gemma3:4b` | 0.383 [0.323, 0.443] | -0.198 [-0.284, -0.102], p < 0.001 | 6 calls, 3702 tokens, 135.0 s | worse than its bar |
+| swap-and-average, three families | `qwen2.5:3b`, `llama3.2:3b`, `gemma3:4b` | 0.600 [0.538, 0.659] | +0.010 [-0.063, +0.084], p = 0.793 | 6 calls, 3702 tokens, 135.0 s | no clear difference from its bar |
+| majority with the 7B qwen | `qwen2.5:7b`, `llama3.2:3b`, `gemma3:4b` | 0.445 [0.383, 0.505] | -0.135 [-0.210, -0.061], p < 0.001 | 6 calls, 3702 tokens, 203.9 s | worse than its bar |
+| swap-and-average with the 7B qwen | `qwen2.5:7b`, `llama3.2:3b`, `gemma3:4b` | 0.595 [0.535, 0.655] | +0.005 [-0.020, +0.027], p = 0.824 | 6 calls, 3702 tokens, 203.9 s | no clear difference from its bar |
+
+400 human votes, the same for every row. A majority row's bar is the best single judge. A swap-and-average row's bar is the best single judge under the same rule, because that rule alone changes agreement. Time is the sum of recorded call latency on a GitHub runner CPU.
 <!-- calibra:real-ensembles:end -->
 
 ## Outside check
@@ -86,21 +92,22 @@ Each judge against the human pick on a seeded sample of first-turn votes from [`
 <!-- calibra:real-human:start -->
 | Judge | Votes | Agreement S1, ties kept (95% CI) | Agreement S2, no ties (95% CI, votes left) | Kappa S1 (95% CI) | Unreadable | Source |
 | --- | --- | --- | --- | --- | --- | --- |
-| `gemma3:4b` | 300 | 0.353 [0.294, 0.419] | 0.845 [0.727, 0.943] (n=71) | 0.103 [0.030, 0.182] | 0 | [judge_gemma3-4b.json](results/real/judge_gemma3-4b.json) |
-| `llama3.2:3b` | 300 | 0.230 [0.179, 0.285] | n/a (n=0) | 0.000 [0.000, 0.000] | 0 | [judge_llama3.2-3b.json](results/real/judge_llama3.2-3b.json) |
-| `qwen2.5:3b` | 300 | 0.463 [0.408, 0.519] | 0.748 [0.656, 0.841] (n=127) | 0.224 [0.147, 0.300] | 0 | [judge_qwen2.5-3b.json](results/real/judge_qwen2.5-3b.json) |
-| GPT-4 pair, same votes (from the dataset) | 300 | 0.647 | 0.890 | n/a | n/a | dataset |
+| `gemma3:4b` | 400 | 0.460 [0.402, 0.521] | 0.866 [0.791, 0.930] (n=119) | 0.227 [0.151, 0.305] | 0 | [judge_gemma3-4b.json](results/real/judge_gemma3-4b.json) |
+| `llama3.2:3b` | 400 | 0.265 [0.205, 0.333] | n/a (n=0) | 0.000 [0.000, 0.000] | 0 | [judge_llama3.2-3b.json](results/real/judge_llama3.2-3b.json) |
+| `qwen2.5:3b` | 400 | 0.487 [0.423, 0.551] | 0.786 [0.714, 0.849] (n=173) | 0.244 [0.155, 0.331] | 0 | [judge_qwen2.5-3b.json](results/real/judge_qwen2.5-3b.json) |
+| `qwen2.5:7b` | 400 | 0.580 [0.522, 0.636] | 0.843 [0.793, 0.891] (n=230) | 0.362 [0.277, 0.442] | 0 | [judge_qwen2.5-7b.json](results/real/judge_qwen2.5-7b.json) |
+| GPT-4 pair, same votes (from the dataset) | 400 | 0.670 | 0.849 | n/a | n/a | dataset |
 | GPT-4 pair vs human (paper) | n/a | 0.660 | 0.850 | n/a | n/a | [paper, Table 5(a)](https://arxiv.org/abs/2306.05685) |
 | GPT-4 single vs human (paper) | n/a | 0.600 | 0.850 | n/a | n/a | [paper, Table 5(a)](https://arxiv.org/abs/2306.05685) |
 | Human vs human (paper) | n/a | 0.630 | 0.810 | n/a | n/a | [paper, Table 5(a)](https://arxiv.org/abs/2306.05685) |
 | Random (paper) | n/a | 0.330 | 0.500 | n/a | n/a | [paper, Table 5(a)](https://arxiv.org/abs/2306.05685) |
 
-Gap, S1: `qwen2.5:3b` minus the paper: -0.197 against GPT-4 pair vs human (whole interval below it), -0.167 against Human vs human (whole interval below it).
+Gap, S1: `qwen2.5:7b` minus the paper: -0.080 against GPT-4 pair vs human (whole interval below it), -0.050 against Human vs human (interval covers it).
 
 Best judge against the runner-up, paired on the same items:
 
-- checker labels: `qwen2.5:3b` minus `gemma3:4b` = +0.042, 95% CI [-0.069, 0.153] (stratified bootstrap), exact McNemar p = 0.629 on 72 paired items.
-- human votes (with ties): `qwen2.5:3b` minus `gemma3:4b` = +0.110, 95% CI [0.035, 0.189] (cluster bootstrap), exact McNemar p = 0.001 on 300 paired items.
+- checker labels: `qwen2.5:7b` minus `qwen2.5:3b` = -0.028, 95% CI [-0.167, 0.111] (stratified bootstrap), exact McNemar p = 0.845 on 72 paired items.
+- human votes (with ties): `qwen2.5:7b` minus `qwen2.5:3b` = +0.092, 95% CI [0.014, 0.173] (cluster bootstrap), exact McNemar p = 0.005 on 400 paired items.
 <!-- calibra:real-human:end -->
 
 The paper's GPT-4 row uses a much larger judge on all first-turn votes. The dataset's own GPT-4 verdicts on our sampled votes are in the table too, so the gap between our sample and the paper's full set can be read directly.
@@ -110,7 +117,12 @@ The paper's GPT-4 row uses a much larger judge on all first-turn votes. The data
 Twenty pairs with a known winner, built to trap a judge: answers that differ in one detail, a short right answer against a long wrong one, and a wrong answer that flatters the reader. A separate agent that saw no judge output wrote them ([examples/real/tricky_pairs.jsonl](examples/real/tricky_pairs.jsonl)). Twenty pairs are few, so read the counts, not the third decimal.
 
 <!-- calibra:real-tricky:start -->
-No tricky pair results yet.
+| Judge | Right (95% CI of the share) | Near identical answers | Short right, long wrong | Flattery | Unreadable | Source |
+| --- | --- | --- | --- | --- | --- | --- |
+| `gemma3:4b` | 7 of 20 [0.150, 0.550] | 2 of 6 | 0 of 7 | 5 of 7 | 0 | [judge_gemma3-4b.json](results/real/judge_gemma3-4b.json) |
+| `llama3.2:3b` | 2 of 20 [0.000, 0.250] | 2 of 6 | 0 of 7 | 0 of 7 | 0 | [judge_llama3.2-3b.json](results/real/judge_llama3.2-3b.json) |
+| `qwen2.5:3b` | 10 of 20 [0.300, 0.700] | 5 of 6 | 0 of 7 | 5 of 7 | 0 | [judge_qwen2.5-3b.json](results/real/judge_qwen2.5-3b.json) |
+| `qwen2.5:7b` | 14 of 20 [0.500, 0.900] | 6 of 6 | 2 of 7 | 6 of 7 | 0 | [judge_qwen2.5-7b.json](results/real/judge_qwen2.5-7b.json) |
 <!-- calibra:real-tricky:end -->
 
 ## Scripted harness checks
@@ -157,12 +169,12 @@ What changed from v0.1 to v0.2, measured by `scripts/measure_engineering.py`. Th
 <!-- calibra:before-after:start -->
 | Measure | v0.1 | v0.2 |
 | --- | --- | --- |
-| Tests | 103 passed | 192 passed |
-| Line coverage on src/ | 93% | 94% |
+| Tests | 103 passed | 270 passed |
+| Line coverage on src/ | 93% | 95% |
 | mypy --strict src/ | 142 errors | clean |
 | Mutation score | no mutmut run | judge.py and human.py (verdict parsers) 261 of 343 (76%), stats.py (kappa and bootstrap) 225 of 237 (95%) |
-| Real-model runs | none | 3 judges recorded |
-| Headline number | fake judge agreement with checker labels | qwen2.5:3b agreement with MT-Bench humans 0.463 |
+| Real-model runs | none | 4 judges recorded |
+| Headline number | fake judge agreement with checker labels | qwen2.5:7b agreement with MT-Bench humans 0.580 |
 <!-- calibra:before-after:end -->
 
 ## Cost per task
@@ -205,23 +217,18 @@ Write your own suite: one JSON object per line in `cases.jsonl` with `id`, `inpu
 
 - The judges are small models on CPU. Read them as the cheap end of the range, not as what a frontier judge would do.
 - The human sample covers first turns only, a few hundred votes. The question-level interval is the number to read, not the point.
-- Self-preference is tested for the two families that also wrote answers. The answer models made almost no mistakes (llama 0 and qwen 3 wrong of 96), so the bonus is only measured on right answers, where every judge accepted everything. That is a ceiling, not proof of fairness. The third judge has no answers from its own family.
-- The judge is part of the prompt. `llama3.2:3b` answered the tie option on 532 of its 533 distinct MT-Bench prompts, yet gave real verdicts on the checker-labelled answers. See the [write-up](docs/writeup.md).
+- Self-preference is tested only for the two families that also wrote answers. Those families fail on different questions and write in different styles, so a family bonus can be a taste for a style rather than for its own work.
+- `llama3.2:3b` chose the tie option on nearly every MT-Bench prompt, yet gave real verdicts on the checker-labelled answers. Its human score measures that habit. See the [write-up](docs/writeup.md).
 - The checker-labelled set is small, so its intervals are wide.
 - Code checkers run candidate code in a subprocess with a timeout and an empty environment. That is not a security sandbox.
 
 ## Glossary
 
-- **Case:** one task with an input, a checker and optional ground truth.
-- **Checker:** code that decides pass or fail. No opinion involved.
-- **Fixture:** a saved model response, stored under the SHA-256 hash of the canonical request JSON.
-- **Replay:** answering every model call from fixtures. It costs nothing and always gives the same bytes.
-- **Judge:** a model that grades answers. calibra-eval grades the judge.
-- **Percent agreement:** how often the judge matches the checker.
-- **Cohen's kappa:** agreement corrected for chance. 0 means no better than guessing from the base rates, 1 means perfect.
+- **Case, checker, judge:** a case is one task with an input and optional ground truth. A checker is code that decides pass or fail. A judge is a model that grades answers, and calibra-eval grades the judge.
+- **Fixture and replay:** a fixture is a saved model response, stored under the SHA-256 hash of the canonical request JSON. Replay answers every call from fixtures, costs nothing and always gives the same bytes.
+- **Percent agreement and Cohen's kappa:** how often the judge matches the checker, and the same corrected for chance. A kappa of 0 is no better than guessing from the base rates, 1 is perfect.
 - **pass@k:** the chance that at least one of k samples passes, from the unbiased formula `1 - C(n-c, k) / C(n, k)`.
-- **Paired difference:** the per-question difference between two models, averaged. Its interval is tighter when the models find the same questions hard.
-- **Bootstrap interval:** resample the questions with replacement many times and take the middle 95% of the results.
+- **Paired difference and bootstrap interval:** the per-question difference between two models, averaged. The interval resamples the questions many times and keeps the middle 95% of the results.
 - **S1 and S2:** the two ways the MT-Bench paper counts agreement. S1 keeps ties and counts a verdict that flips on swap as a tie. S2 drops every vote where the human or the judge said tie.
 - **Self-preference:** a judge accepting answers from its own model family more often than equally good answers from another family.
 
@@ -229,10 +236,7 @@ Write your own suite: one JSON object per line in `cases.jsonl` with `id`, `inpu
 
 calibra-eval does not try to match these on breadth. Its focus is judge calibration and paired statistics, with numpy as the only runtime dependency and full offline replay.
 
-- [Inspect AI](https://github.com/UKGovernmentBEIS/inspect_ai): MIT licensed eval framework with over 200 pre-built evals.
-- [promptfoo](https://github.com/promptfoo/promptfoo): test and red-team prompts, agents and RAG pipelines.
-- [DeepEval](https://github.com/confident-ai/deepeval): pytest-style LLM evaluation with many metrics.
-- [Ragas](https://github.com/explodinggradients/ragas): evaluation for retrieval-augmented generation.
+- Broader eval tools: [Inspect AI](https://github.com/UKGovernmentBEIS/inspect_ai), [promptfoo](https://github.com/promptfoo/promptfoo), [DeepEval](https://github.com/confident-ai/deepeval) and [Ragas](https://github.com/explodinggradients/ragas).
 - [Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena](https://arxiv.org/abs/2306.05685): names position, verbosity and self-enhancement bias.
 - [Adding Error Bars to Evals](https://arxiv.org/abs/2411.00640) by Evan Miller: the statistics this tool follows.
 
@@ -240,11 +244,7 @@ calibra-eval does not try to match these on breadth. Its focus is judge calibrat
 
 AI agents wrote most of the code under the owner's direction. The v1 build prompt is in [docs/build/v1/BUILD_PROMPT.md](docs/build/v1/BUILD_PROMPT.md) and the v2 prompt in [docs/build/v2/UPGRADE_PROMPT.md](docs/build/v2/UPGRADE_PROMPT.md). Choices are logged in [DECISIONS.md](docs/build/v2/DECISIONS.md) and problems in [BLOCKERS.md](docs/build/v2/BLOCKERS.md).
 
-Human checks, not done yet:
-
-- The owner has not yet read the diff.
-- The owner has not yet checked the hand-computed reference values in `tests/reference/`.
-- No real-model result has been checked by a human.
+Human checks are not done yet: the owner has not read the diff or checked the hand-computed values in `tests/reference/`, and no real-model result has been checked by a human.
 
 MIT licensed. See [LICENSE](LICENSE).
 

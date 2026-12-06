@@ -58,7 +58,7 @@ the result never depends on worker count. It asks four kinds of question:
 - swapped pairs (right first, then right second), for position bias
 - length-controlled pairs: the same answer against itself plus padding, in both orders
 
-`human.py` asks each judge about 300 MT-Bench human votes in both orders and applies the
+`human.py` asks each judge about 400 MT-Bench human votes in both orders and applies the
 conservative swap rule from the MT-Bench paper: a win counts only if it wins in both orders,
 anything else is a tie. `selfpref.py` asks each judge to grade answers written by two model
 families and reports the own-family bonus: how much more often the judge accepts its own family's
@@ -97,8 +97,8 @@ CI if the README drifts from the result files.
 - **Normal intervals everywhere.** Cheap, but wrong near 0 and 1 and blind to clustering. The
   bootstrap costs a few seconds and handles both.
 - **The full MT-Bench human set.** About 3,300 votes with both turns. Turn 2 doubles the prompt and
-  needs the turn 1 context. On 3B models that is slow and mostly measures context handling, so the
-  lane samples 300 turn 1 votes, stratified by category.
+  needs the turn 1 context. On small CPU models that is slow and mostly measures context handling, so the
+  lane samples 400 turn 1 votes, stratified by category.
 - **Storing fixtures as one JSON object.** Easy to read, but every change rewrites the file. JSON
   lines sorted by key give small diffs and gzip well.
 

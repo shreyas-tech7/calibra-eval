@@ -3,12 +3,12 @@
   {
    "measure": "Tests",
    "v0.1": "103 passed",
-   "v0.2": "192 passed"
+   "v0.2": "270 passed"
   },
   {
    "measure": "Line coverage on src/",
    "v0.1": "93%",
-   "v0.2": "94%"
+   "v0.2": "95%"
   },
   {
    "measure": "mypy --strict src/",
@@ -23,12 +23,12 @@
   {
    "measure": "Real-model runs",
    "v0.1": "none",
-   "v0.2": "3 judges recorded"
+   "v0.2": "4 judges recorded"
   },
   {
    "measure": "Headline number",
    "v0.1": "fake judge agreement with checker labels",
-   "v0.2": "qwen2.5:3b agreement with MT-Bench humans 0.463"
+   "v0.2": "qwen2.5:7b agreement with MT-Bench humans 0.580"
   }
  ]
 }

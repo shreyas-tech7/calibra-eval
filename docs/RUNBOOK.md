@@ -30,7 +30,7 @@ Nothing keeps running. Each command exits when it is done.
 The record lane is `.github/workflows/record.yml`. It runs Ollama on GitHub's free runners. It
 needs no key and costs nothing.
 
-1. Edit `examples/real/record_request.json`. Give it a new `run_id` (for example `v2-2`). The `plan`
+1. Edit `examples/real/record_request.json`. Give it a new `run_id` (for example `v2-3`). The `plan`
    job refuses a `run_id` that already has a `status.json`, so an old run is never overwritten. Set
    `hf_revision` to `f7d2896d2cc5d80f8b55c2bbc722613555233c25` to reuse the votes of run `v2-1`.
    Change the judges, answer models, shard count or sample size there if needed.

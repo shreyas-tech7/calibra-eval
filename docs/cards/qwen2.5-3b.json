@@ -28,8 +28,8 @@
       "verdict": "prefers the second slot"
     },
     "self_preference": {
-      "text": "0.000 [0.000, 0.000] (right answers only)",
-      "verdict": "accepts every right answer from both families, so self-preference is not measurable here, too few wrong answers (llama 0, qwen 3)"
+      "text": "-0.025 [-0.083, 0.000]",
+      "verdict": "no clear self-preference"
     }
   },
   "checker_agreement": {
@@ -51,50 +51,54 @@
   },
   "cost": {
     "cost_usd": null,
-    "latency_ms_p50": 5586.45,
-    "per_pairwise_verdict": null,
-    "tokens_per_call": 407.212674
+    "latency_ms_p50": 7346.148,
+    "per_pairwise_verdict": {
+      "calls": 2,
+      "completion_tokens": 4.0,
+      "latency_s": 37.5104,
+      "prompt_tokens": 1233.585
+    },
+    "tokens_per_call": 414.173325
   },
   "do_not_use": [
     "Being the only pass or fail grader of math or code answers (kappa 0.306 [0.083, 0.521]). Use a code checker.",
-    "Replacing human raters (agreement 0.463 is below the 0.63 measured between humans).",
+    "Replacing human raters (agreement 0.487 is below the 0.63 measured between humans).",
     "Pairwise grading in a single order (it picks the first slot 0.306 of the time). Judge both orders.",
     "Grading answers of very different lengths without a length control (padding raises its accept rate on wrong answers by +0.167).",
-    "Any claim that it is free of self-preference. That was not fully measurable here.",
     "Anything this card did not test: other task types, prompts, languages or quantizations."
   ],
   "failure": {
-    "calls": 1152,
+    "calls": 1552,
     "unreadable": 0,
     "unreadable_rate": 0.0
   },
   "human_agreement": {
-    "human_ties": 69,
-    "judge_ties": 148,
+    "human_ties": 106,
+    "judge_ties": 180,
     "kappa": {
       "ci95_cluster_bootstrap": [
-        0.146724,
-        0.300457
+        0.154646,
+        0.331353
       ],
-      "n": 300,
-      "value": 0.224134
+      "n": 400,
+      "value": 0.244379
     },
-    "n_votes": 300,
+    "n_votes": 400,
     "with_ties": {
       "ci95_cluster_bootstrap": [
-        0.4081,
-        0.519481
+        0.422967,
+        0.550697
       ],
-      "n": 300,
-      "value": 0.463333
+      "n": 400,
+      "value": 0.4875
     },
     "without_ties": {
       "ci95_cluster_bootstrap": [
-        0.655729,
-        0.840708
+        0.714266,
+        0.849162
       ],
-      "n": 127,
-      "value": 0.748031
+      "n": 173,
+      "value": 0.786127
     }
   },
   "judge": {
@@ -110,7 +114,8 @@
     "A first, rough ranking of two chat answers. Count only verdicts that hold in both orders and send ties to a person."
   ],
   "recorded_on": [
-    "2026-12-05"
+    "2026-12-05",
+    "2026-12-06"
   ],
   "rules": [
     "Pass or fail screening needs a checker kappa whose 95% interval stays at or above 0.6.",
@@ -122,5 +127,15 @@
     "Own family contests are ruled out when the own family bonus interval is above zero, or the right answer bonus when wrong answers are too few."
   ],
   "seed": 1,
-  "tricky_pairs": null
+  "tricky_pairs": {
+    "n": 20,
+    "with_ties": {
+      "ci95_cluster_bootstrap": [
+        0.3,
+        0.7
+      ],
+      "n": 20,
+      "value": 0.5
+    }
+  }
 }

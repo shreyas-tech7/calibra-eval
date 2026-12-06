@@ -2,12 +2,12 @@
 
 Ideas that the brief does not list. The owner picks what gets built.
 
-- Harder answer set for self-preference. The v0.2 probe exists, but the answer models made almost no
-  mistakes (llama 0, qwen 3 wrong of 96), so the bonus within wrong answers is empty. Harder math
-  (multi-step word problems) or harder code tasks would give both families wrong answers to compare.
-- A 7B or 8B judge in the record workflow, to see how agreement with humans grows with size.
+- Harder code tasks for self-preference. The wrong answers in v0.2 are all arithmetic, and the two
+  families lay out their working differently. Wrong code answers would test the bonus on a second
+  kind of task.
+- A second seed of the MT-Bench sample, to see how much the ranking moves.
 - A judge prompt that asks for one short reason before the verdict, to test whether it helps arithmetic,
-  where all three 3B judges sat near chance.
+  where all four judges sat near chance.
 - OpenTelemetry GenAI trace export (the brief's stretch item). Pin the semantic conventions
   version, because they are still marked as in development.
 

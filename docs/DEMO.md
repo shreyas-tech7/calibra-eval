@@ -1,6 +1,6 @@
 # Demo
 
-A real terminal session, captured by `scripts/make_demo.sh` on 2026-12-05
+A real terminal session, captured by `scripts/make_demo.sh` on 2026-12-06
 (3.13.18 on Linux).
 Nothing here needs a key or the network. Models named `fake:...` are simulators.
 
@@ -55,7 +55,7 @@ identical across runs: code_tasks.json (dbb4aae1ffaccd0e)
 matches committed results/code_tasks.json
 identical across runs: json_extract.json (b2ae84cae0e2d3c6)
 matches committed results/json_extract.json
-identical across runs: judge_calibration.json (2df436ac3de479dd)
+identical across runs: judge_calibration.json (35aaec5839b4373c)
 matches committed results/judge_calibration.json
 ```
 
