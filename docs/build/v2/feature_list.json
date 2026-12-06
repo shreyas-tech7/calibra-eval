@@ -11,7 +11,7 @@
       "grep -n 'Scripted harness checks' README.md",
       ".venv/bin/python -c \"import json,glob;fs=[json.load(open(f)) for f in glob.glob('results/real/judge_*.json')];assert len(fs)>=3 and all(f['judge']['kind']=='real' for f in fs)\""
     ],
-    "passes": false
+    "passes": true
   },
   {
     "id": "S02",
@@ -160,7 +160,7 @@
       ".venv/bin/python -c \"import json;assert not json.load(open('results/record/v2-2/status.json'))['failed']\"",
       "PATH=\"$PWD/.venv/bin:$PATH\" bash scripts/replay_real.sh"
     ],
-    "passes": false
+    "passes": true
   },
   {
     "id": "P02",
@@ -172,7 +172,7 @@
       "grep -n 'Unreadable verdict rate' README.md",
       ".venv/bin/calibra readme --check"
     ],
-    "passes": false
+    "passes": true
   },
   {
     "id": "P03",

@@ -2,8 +2,8 @@ Session: running since 2026-12-06T01:24:45Z
 
 | Phase | Name | State | Date |
 | --- | --- | --- | --- |
-| A | Real numbers | in progress | 2026-12-06 |
-| B | Depth and outside check | not started | |
+| A | Real numbers | done | 2026-12-06 |
+| B | Depth and outside check | in progress | 2026-12-06 |
 | C | Ship | not started | |
 | D | Prove and polish | not started | |
 
@@ -19,6 +19,10 @@ Branch: `upgrade/v2`. Started 2026-12-05.
   Expect a `record: v2-2` commit from `github-actions[bot]`. Check it with
   `cat results/record/v2-2/status.json` and `bash scripts/replay_real.sh`.
   Until that commit lands, CI's replay step fails on this branch because the new fixtures do not exist yet.
+- Run `v2-2` succeeded in every shard. Its collect job could not push, so the session collected the run
+  artifacts locally (see DECISIONS) and committed `record: v2-2` (dde3d71). Replay matches byte for byte.
+- Docs, write-up, interview answers and demo rewritten for four judges and 400 votes.
+- Phase A done: S01, P01 and P02 pass.
 
 ## First pass (2026-12-05, earlier prompt)
 
