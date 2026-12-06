@@ -1,0 +1,203 @@
+[
+  {
+    "id": "S01",
+    "area": "real numbers",
+    "description": "The record workflow ran on at least two model families. Results and the gzipped replay cache are committed under results/record/. The README headline and results table use real-model numbers with intervals. Scripted numbers sit in their own table titled 'Scripted harness checks'.",
+    "steps": [
+      "ls results/record/*.jsonl.gz",
+      "python -c \"import json;r=json.load(open('results/real/judge_qwen2.5-3b.json'));assert r['judge']['kind']=='real'\"",
+      ".venv/bin/calibra readme --check",
+      "grep -n 'Scripted harness checks' README.md"
+    ],
+    "passes": true
+  },
+  {
+    "id": "S02",
+    "area": "outside check",
+    "description": "README section 'Outside check' compares judge agreement with human labels from a public dataset against the range the source paper reports, and states the gap and a reason.",
+    "steps": [
+      "grep -n '## Outside check' README.md",
+      ".venv/bin/python -m pytest tests/test_readme_sync.py"
+    ],
+    "passes": true
+  },
+  {
+    "id": "S03",
+    "area": "before and after",
+    "description": "docs/build/v2/BASELINE.md and a README table compare v0.1 and v0.2: tests, coverage, mutation score, type check state and headline numbers.",
+    "steps": [
+      "test -f docs/build/v2/BASELINE.md",
+      "grep -n 'Before and after' README.md"
+    ],
+    "passes": true
+  },
+  {
+    "id": "S04",
+    "area": "package and release",
+    "description": "Version 0.2.0. python -m build and twine check pass. CI installs the wheel in a fresh venv and runs a CLI smoke test. release.yml builds on a published release, attaches files, and publishes to PyPI with trusted publishing only when vars.PUBLISH_PYPI == 'true'. PyPI name checked.",
+    "steps": [
+      ".venv/bin/python -m build",
+      ".venv/bin/twine check dist/*",
+      "grep -n PUBLISH_PYPI .github/workflows/release.yml",
+      "grep -n 'wheel' .github/workflows/ci.yml"
+    ],
+    "passes": true
+  },
+  {
+    "id": "S05",
+    "area": "engineering signals",
+    "description": "Line coverage >= 85% on src/ with a CI floor. Hypothesis property tests for the verdict parser and statistics. mutmut run on stats and the verdict parser with the score in the README. mypy --strict src/ passes. CodeQL, Scorecard and Dependabot (pip, github-actions). Every action pinned by SHA. zizmor clean at medium.",
+    "steps": [
+      ".venv/bin/python -m pytest --cov=src/calibra_eval --cov-fail-under=85",
+      ".venv/bin/mypy --strict src/",
+      "test -f .github/workflows/codeql.yml && test -f .github/workflows/scorecard.yml && test -f .github/dependabot.yml",
+      "zizmor --offline --min-severity medium .github/workflows",
+      "grep -n 'Mutation score' README.md"
+    ],
+    "passes": true
+  },
+  {
+    "id": "S06",
+    "area": "docs site",
+    "description": "GitHub Pages site built by a workflow with mkdocs-material: home, quickstart, results page generated from results files, design, CLI reference. docs/DESIGN.md is a design doc. docs/RUNBOOK.md covers run, record rerun and recovery.",
+    "steps": [
+      "test -f mkdocs.yml && test -f .github/workflows/docs.yml",
+      "test -f docs/DESIGN.md && test -f docs/RUNBOOK.md",
+      ".venv/bin/python scripts/build_site_pages.py && .venv/bin/mkdocs build --strict"
+    ],
+    "passes": true
+  },
+  {
+    "id": "S07",
+    "area": "write-up",
+    "description": "docs/writeup.md, 800 to 1500 words, first person plural, every number links to its results file.",
+    "steps": [
+      "wc -w docs/writeup.md",
+      "grep -c 'results/' docs/writeup.md"
+    ],
+    "passes": true
+  },
+  {
+    "id": "S08",
+    "area": "demo",
+    "description": "A terminal recording of a real replay run (animated SVG or GIF) near the top of the README, made by a script in scripts/.",
+    "steps": [
+      "test -f docs/demo.svg || test -f docs/demo.gif",
+      "test -f scripts/make_demo.sh",
+      "head -20 README.md | grep -n demo"
+    ],
+    "passes": true
+  },
+  {
+    "id": "S09",
+    "area": "clean repo",
+    "description": "Root holds only allowed files (plus the files the action and build need, logged in DECISIONS). v1 build files moved to docs/build/v1 with links fixed. README at most about 250 lines. Issue templates. 3 to 5 issues opened from PROPOSALS or written to docs/ISSUES.md.",
+    "steps": [
+      "ls",
+      "wc -l README.md",
+      ".venv/bin/python scripts/check_links.py",
+      "test -f docs/ISSUES.md || echo issues-opened"
+    ],
+    "passes": true
+  },
+  {
+    "id": "S10",
+    "area": "lab link",
+    "description": "README ends with a 'Part of the Agent Systems Lab' line linking the owner's profile, deskbench and skilltest.",
+    "steps": [
+      "tail -5 README.md | grep -n 'Agent Systems Lab'"
+    ],
+    "passes": true
+  },
+  {
+    "id": "S11",
+    "area": "study kit",
+    "description": "docs/WALKTHROUGH.md and docs/INTERVIEW_QA.md updated for v2, with at least 5 new answers tied to a file and a number.",
+    "steps": [
+      "grep -c '^\\*\\*[0-9]' docs/INTERVIEW_QA.md",
+      "grep -n '## v0.2' docs/INTERVIEW_QA.md",
+      "grep -n 'docs/build/v2' docs/WALKTHROUGH.md"
+    ],
+    "passes": true
+  },
+  {
+    "id": "S12",
+    "area": "release check and hand-off",
+    "description": "Release check (section 11) and hand-off (section 12) done. A pull request into main is open or its text is in docs/HUMAN_STEPS.md. docs/handoff/COWORK_PROMPT.md exists.",
+    "steps": [
+      "test -f docs/handoff/COWORK_PROMPT.md",
+      "grep -n 'v0.2.0' CHANGELOG.md",
+      "git status --short"
+    ],
+    "passes": true
+  },
+  {
+    "id": "P01",
+    "area": "record lane",
+    "description": "F15 and F16 pass: record runs done, replay cache committed, CI replays it and checks the README.",
+    "steps": [
+      "python -c \"import json;f=json.load(open('docs/build/v1/feature_list.json'));assert all(x['passes'] for x in f if x['id'] in ('F15','F16'))\"",
+      "grep -n 'replay_real.sh' .github/workflows/ci.yml && grep -n 'examples/real' scripts/replay_real.sh"
+    ],
+    "passes": true
+  },
+  {
+    "id": "P02",
+    "area": "real judge table",
+    "description": "Agreement and kappa with intervals vs checker labels for each real judge.",
+    "steps": [
+      "grep -n 'Real judges against checker labels' README.md"
+    ],
+    "passes": true
+  },
+  {
+    "id": "P03",
+    "area": "human agreement",
+    "description": "Each judge vs human labels on the public MT-Bench human judgments set, with intervals, next to the source paper's reported range. Ties handled as the paper did or the difference stated.",
+    "steps": [
+      "python -c \"import json;r=json.load(open('results/real/judge_qwen2.5-3b.json'));h=r['human_agreement'];assert h and h['n_votes']>=300\"",
+      "grep -n 'paper' README.md"
+    ],
+    "passes": true
+  },
+  {
+    "id": "P04",
+    "area": "bias table",
+    "description": "Position bias (flip rate on swap), verbosity bias (preference for the longer of two equal-correctness answers) and self-preference (each family judging its own vs the other family's answers), each with an interval and a plain verdict.",
+    "steps": [
+      "grep -n 'Bias table' README.md",
+      "python -c \"import json;r=json.load(open('results/real/judge_qwen2.5-3b.json'));[r[k] for k in ('position_probe','verbosity_pairs','verbosity_probe','self_preference')]\""
+    ],
+    "passes": true
+  },
+  {
+    "id": "P05",
+    "area": "calibra diff",
+    "description": "calibra diff a.json b.json with paired statistics. Stratified bootstrap by task type and cluster bootstrap for repeated samples. Hypothesis tests check interval coverage on synthetic data with a known answer.",
+    "steps": [
+      ".venv/bin/calibra diff results/real/judge_qwen2.5-3b.json results/real/judge_llama3.2-3b.json",
+      ".venv/bin/python -m pytest tests/test_diff.py tests/test_bootstrap_coverage.py"
+    ],
+    "passes": true
+  },
+  {
+    "id": "P06",
+    "area": "action",
+    "description": "The GitHub Action replays a committed cache and posts a table in this repo's own pull requests, proved on a pull request from the session branch.",
+    "steps": [
+      "grep -n 'examples/real' .github/workflows/eval-comment.yml",
+      "gh api repos/shreyas-tech7/calibra-eval/issues/8/comments --jq '.[].user.login' | grep -x 'github-actions\\[bot\\]'"
+    ],
+    "passes": true
+  },
+  {
+    "id": "P07",
+    "area": "interactive demo",
+    "description": "Judge-audit explorer on the Pages site: static HTML and JS that loads committed results and lets the reader pick a judge and see its disagreements with human labels.",
+    "steps": [
+      "test -f docs/explorer/index.html",
+      ".venv/bin/python scripts/build_site_pages.py && test -f docs/explorer/data.json"
+    ],
+    "passes": true
+  }
+]

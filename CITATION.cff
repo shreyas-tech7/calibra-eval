@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "If you use calibra-eval, please cite it as below."
+title: "calibra-eval: offline agent evals that measure how far their own LLM judges can be trusted"
+type: software
+authors:
+  - name: "calibra-eval maintainers"
+version: 0.2.0
+date-released: 2026-12-05
+license: MIT
+repository-code: "https://github.com/shreyas-tech7/calibra-eval"
+keywords:
+  - llm-as-a-judge
+  - evaluation
+  - bootstrap
+  - record-replay
+references:
+  - type: article
+    title: "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena"
+    authors:
+      - family-names: Zheng
+        given-names: Lianmin
+      - name: "et al."
+    year: 2023
+    url: "https://arxiv.org/abs/2306.05685"

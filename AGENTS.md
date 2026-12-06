@@ -23,7 +23,8 @@ AGENT-RULES END
 
 Put rules that are only for this project below this line. The installer keeps them.
 
-- Read PROJECT_CONTEXT.md next, then PROGRESS.md and DECISIONS.md.
+- Read docs/build/v2/PROGRESS.md next, then docs/build/v2/DECISIONS.md and docs/build/v2/feature_list.json.
+- The v2 upgrade prompt is docs/build/v2/UPGRADE_PROMPT.md. The v1 build files live in docs/build/v1/.
 - Run `./init.sh` before and after any change. It installs, lints and runs every test offline.
 - Never type numbers into the README. Run `calibra readme`.
 - Never change `tests/reference/` values to make a test pass.
@@ -48,4 +49,4 @@ Put rules that are only for this project below this line. The installer keeps th
 - `tests/`: offline tests. `tests/reference/` holds hand-computed values.
 - `scripts/`: case builders, README and preview generators, checks.
 - `action.yml`: the composite action that renders a results comment.
-- `evals/cases.jsonl`: checker inputs and verdicts, checked by `tests/test_evals.py`.
+- `tests/evals/cases.jsonl`: checker inputs and verdicts, checked by `tests/test_evals.py`.

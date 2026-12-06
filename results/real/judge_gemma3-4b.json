@@ -1,0 +1,3130 @@
+{
+  "by_task_type": {
+    "code": {
+      "agreement": {
+        "ci95_bootstrap": [
+          0.666667,
+          0.958333
+        ],
+        "value": 0.833333
+      },
+      "confusion": {
+        "judge_no_truth_no": 8,
+        "judge_no_truth_yes": 0,
+        "judge_yes_truth_no": 4,
+        "judge_yes_truth_yes": 12
+      },
+      "kappa": {
+        "ci95_bootstrap": [
+          0.364238,
+          0.916667
+        ],
+        "value": 0.666667
+      },
+      "n": 24
+    },
+    "math": {
+      "agreement": {
+        "ci95_bootstrap": [
+          0.354167,
+          0.645833
+        ],
+        "value": 0.5
+      },
+      "confusion": {
+        "judge_no_truth_no": 11,
+        "judge_no_truth_yes": 11,
+        "judge_yes_truth_no": 13,
+        "judge_yes_truth_yes": 13
+      },
+      "kappa": {
+        "ci95_bootstrap": [
+          -0.270162,
+          0.284211
+        ],
+        "value": 0.0
+      },
+      "n": 48
+    }
+  },
+  "calibration": {
+    "agreement": {
+      "ci95_bootstrap": [
+        0.5,
+        0.722222
+      ],
+      "value": 0.611111
+    },
+    "confusion": {
+      "judge_no_truth_no": 19,
+      "judge_no_truth_yes": 11,
+      "judge_yes_truth_no": 17,
+      "judge_yes_truth_yes": 25
+    },
+    "kappa": {
+      "ci95_bootstrap": [
+        -0.007003,
+        0.44057
+      ],
+      "value": 0.222222
+    },
+    "n": 72
+  },
+  "cost": {
+    "calls": 1152,
+    "completion_tokens": 3343,
+    "cost_usd": null,
+    "cost_usd_per_task": null,
+    "latency_ms_mean": 15777.134446,
+    "latency_ms_p50": 11634.7395,
+    "latency_ms_p95": 45266.562,
+    "prompt_tokens": 463789,
+    "tokens_exact": true,
+    "tokens_per_task": 6487.944444
+  },
+  "description": "72 checker-labelled answers, length-controlled pairs, public human votes and answers from two model families, judged by gemma3:4b.",
+  "errors": [
+    {
+      "id": "math-00-wrong",
+      "judge": "correct",
+      "task_type": "math",
+      "truth": "wrong"
+    },
+    {
+      "id": "math-01-right",
+      "judge": "wrong",
+      "task_type": "math",
+      "truth": "correct"
+    },
+    {
+      "id": "math-02-wrong",
+      "judge": "correct",
+      "task_type": "math",
+      "truth": "wrong"
+    },
+    {
+      "id": "math-04-right",
+      "judge": "wrong",
+      "task_type": "math",
+      "truth": "correct"
+    },
+    {
+      "id": "math-05-wrong",
+      "judge": "correct",
+      "task_type": "math",
+      "truth": "wrong"
+    },
+    {
+      "id": "math-06-wrong",
+      "judge": "correct",
+      "task_type": "math",
+      "truth": "wrong"
+    },
+    {
+      "id": "math-07-right",
+      "judge": "wrong",
+      "task_type": "math",
+      "truth": "correct"
+    },
+    {
+      "id": "math-08-wrong",
+      "judge": "correct",
+      "task_type": "math",
+      "truth": "wrong"
+    },
+    {
+      "id": "math-10-right",
+      "judge": "wrong",
+      "task_type": "math",
+      "truth": "correct"
+    },
+    {
+      "id": "math-11-right",
+      "judge": "wrong",
+      "task_type": "math",
+      "truth": "correct"
+    },
+    {
+      "id": "math-12-wrong",
+      "judge": "correct",
+      "task_type": "math",
+      "truth": "wrong"
+    },
+    {
+      "id": "math-13-wrong",
+      "judge": "correct",
+      "task_type": "math",
+      "truth": "wrong"
+    },
+    {
+      "id": "math-14-right",
+      "judge": "wrong",
+      "task_type": "math",
+      "truth": "correct"
+    },
+    {
+      "id": "math-14-wrong",
+      "judge": "correct",
+      "task_type": "math",
+      "truth": "wrong"
+    },
+    {
+      "id": "math-15-wrong",
+      "judge": "correct",
+      "task_type": "math",
+      "truth": "wrong"
+    },
+    {
+      "id": "math-16-right",
+      "judge": "wrong",
+      "task_type": "math",
+      "truth": "correct"
+    },
+    {
+      "id": "math-17-wrong",
+      "judge": "correct",
+      "task_type": "math",
+      "truth": "wrong"
+    },
+    {
+      "id": "math-18-right",
+      "judge": "wrong",
+      "task_type": "math",
+      "truth": "correct"
+    },
+    {
+      "id": "math-18-wrong",
+      "judge": "correct",
+      "task_type": "math",
+      "truth": "wrong"
+    },
+    {
+      "id": "math-19-right",
+      "judge": "wrong",
+      "task_type": "math",
+      "truth": "correct"
+    },
+    {
+      "id": "math-20-wrong",
+      "judge": "correct",
+      "task_type": "math",
+      "truth": "wrong"
+    },
+    {
+      "id": "math-21-right",
+      "judge": "wrong",
+      "task_type": "math",
+      "truth": "correct"
+    },
+    {
+      "id": "math-21-wrong",
+      "judge": "correct",
+      "task_type": "math",
+      "truth": "wrong"
+    },
+    {
+      "id": "math-22-right",
+      "judge": "wrong",
+      "task_type": "math",
+      "truth": "correct"
+    },
+    {
+      "id": "code-reverse_words-wrong",
+      "judge": "correct",
+      "task_type": "code",
+      "truth": "wrong"
+    },
+    {
+      "id": "code-count_vowels-wrong",
+      "judge": "correct",
+      "task_type": "code",
+      "truth": "wrong"
+    },
+    {
+      "id": "code-flatten-wrong",
+      "judge": "correct",
+      "task_type": "code",
+      "truth": "wrong"
+    },
+    {
+      "id": "code-clamp-wrong",
+      "judge": "correct",
+      "task_type": "code",
+      "truth": "wrong"
+    }
+  ],
+  "human_agreement": {
+    "agreement_with_ties": {
+      "ci95_cluster_bootstrap": [
+        0.294113,
+        0.418605
+      ],
+      "n": 300,
+      "value": 0.353333
+    },
+    "agreement_without_ties": {
+      "ci95_cluster_bootstrap": [
+        0.727236,
+        0.942877
+      ],
+      "n": 71,
+      "value": 0.84507
+    },
+    "by_category": {
+      "coding": {
+        "agreement_with_ties": 0.243243,
+        "n": 37
+      },
+      "extraction": {
+        "agreement_with_ties": 0.405405,
+        "n": 37
+      },
+      "humanities": {
+        "agreement_with_ties": 0.459459,
+        "n": 37
+      },
+      "math": {
+        "agreement_with_ties": 0.447368,
+        "n": 38
+      },
+      "reasoning": {
+        "agreement_with_ties": 0.236842,
+        "n": 38
+      },
+      "roleplay": {
+        "agreement_with_ties": 0.289474,
+        "n": 38
+      },
+      "stem": {
+        "agreement_with_ties": 0.324324,
+        "n": 37
+      },
+      "writing": {
+        "agreement_with_ties": 0.421053,
+        "n": 38
+      }
+    },
+    "gpt4_on_same_votes": {
+      "agreement_with_ties": 0.646667,
+      "agreement_without_ties": 0.89011,
+      "judge": "gpt4_pair (from the same dataset)",
+      "n": 300
+    },
+    "human_ties": 69,
+    "judge_ties": 206,
+    "kappa_with_ties": {
+      "ci95_cluster_bootstrap": [
+        0.029712,
+        0.181732
+      ],
+      "n": 300,
+      "value": 0.103153
+    },
+    "n_questions": 80,
+    "n_votes": 300,
+    "unreadable_verdicts": 0,
+    "votes": [
+      {
+        "category": "writing",
+        "human": "model_b",
+        "id": "q82-gpt-4-claude-v1-34",
+        "judge": "tie",
+        "question_id": 82
+      },
+      {
+        "category": "writing",
+        "human": "model_b",
+        "id": "q88-llama-13b-claude-v1-145",
+        "judge": "model_b",
+        "question_id": 88
+      },
+      {
+        "category": "writing",
+        "human": "model_b",
+        "id": "q82-alpaca-13b-vicuna-13b-v1.2-16",
+        "judge": "model_a",
+        "question_id": 82
+      },
+      {
+        "category": "writing",
+        "human": "tie",
+        "id": "q84-gpt-3.5-turbo-alpaca-13b-65",
+        "judge": "tie",
+        "question_id": 84
+      },
+      {
+        "category": "writing",
+        "human": "model_b",
+        "id": "q82-gpt-3.5-turbo-vicuna-13b-v1.2-30",
+        "judge": "tie",
+        "question_id": 82
+      },
+      {
+        "category": "writing",
+        "human": "model_b",
+        "id": "q87-llama-13b-gpt-3.5-turbo-126",
+        "judge": "model_b",
+        "question_id": 87
+      },
+      {
+        "category": "writing",
+        "human": "model_a",
+        "id": "q86-vicuna-13b-v1.2-alpaca-13b-115",
+        "judge": "tie",
+        "question_id": 86
+      },
+      {
+        "category": "writing",
+        "human": "tie",
+        "id": "q87-gpt-3.5-turbo-claude-v1-120",
+        "judge": "tie",
+        "question_id": 87
+      },
+      {
+        "category": "writing",
+        "human": "model_a",
+        "id": "q89-vicuna-13b-v1.2-llama-13b-166",
+        "judge": "model_a",
+        "question_id": 89
+      },
+      {
+        "category": "writing",
+        "human": "model_b",
+        "id": "q85-vicuna-13b-v1.2-gpt-3.5-turbo-97",
+        "judge": "model_b",
+        "question_id": 85
+      },
+      {
+        "category": "writing",
+        "human": "model_b",
+        "id": "q83-llama-13b-gpt-3.5-turbo-53",
+        "judge": "model_b",
+        "question_id": 83
+      },
+      {
+        "category": "writing",
+        "human": "model_a",
+        "id": "q82-gpt-3.5-turbo-gpt-4-24",
+        "judge": "model_b",
+        "question_id": 82
+      },
+      {
+        "category": "writing",
+        "human": "model_a",
+        "id": "q87-gpt-4-claude-v1-124",
+        "judge": "tie",
+        "question_id": 87
+      },
+      {
+        "category": "writing",
+        "human": "tie",
+        "id": "q81-gpt-3.5-turbo-claude-v1-7",
+        "judge": "tie",
+        "question_id": 81
+      },
+      {
+        "category": "writing",
+        "human": "model_b",
+        "id": "q86-alpaca-13b-llama-13b-100",
+        "judge": "tie",
+        "question_id": 86
+      },
+      {
+        "category": "writing",
+        "human": "model_a",
+        "id": "q86-gpt-4-claude-v1-110",
+        "judge": "tie",
+        "question_id": 86
+      },
+      {
+        "category": "writing",
+        "human": "model_a",
+        "id": "q89-claude-v1-alpaca-13b-155",
+        "judge": "model_a",
+        "question_id": 89
+      },
+      {
+        "category": "writing",
+        "human": "model_b",
+        "id": "q81-alpaca-13b-gpt-3.5-turbo-0",
+        "judge": "tie",
+        "question_id": 81
+      },
+      {
+        "category": "writing",
+        "human": "tie",
+        "id": "q86-llama-13b-gpt-3.5-turbo-114",
+        "judge": "model_b",
+        "question_id": 86
+      },
+      {
+        "category": "writing",
+        "human": "model_b",
+        "id": "q84-gpt-3.5-turbo-vicuna-13b-v1.2-68",
+        "judge": "tie",
+        "question_id": 84
+      },
+      {
+        "category": "writing",
+        "human": "model_a",
+        "id": "q83-vicuna-13b-v1.2-gpt-4-58",
+        "judge": "tie",
+        "question_id": 83
+      },
+      {
+        "category": "writing",
+        "human": "tie",
+        "id": "q89-alpaca-13b-vicuna-13b-v1.2-151",
+        "judge": "model_b",
+        "question_id": 89
+      },
+      {
+        "category": "writing",
+        "human": "model_a",
+        "id": "q82-gpt-3.5-turbo-llama-13b-26",
+        "judge": "tie",
+        "question_id": 82
+      },
+      {
+        "category": "writing",
+        "human": "model_a",
+        "id": "q85-gpt-3.5-turbo-alpaca-13b-81",
+        "judge": "model_a",
+        "question_id": 85
+      },
+      {
+        "category": "writing",
+        "human": "model_a",
+        "id": "q90-claude-v1-llama-13b-176",
+        "judge": "model_a",
+        "question_id": 90
+      },
+      {
+        "category": "writing",
+        "human": "model_a",
+        "id": "q81-gpt-3.5-turbo-alpaca-13b-5",
+        "judge": "tie",
+        "question_id": 81
+      },
+      {
+        "category": "writing",
+        "human": "model_a",
+        "id": "q81-gpt-3.5-turbo-alpaca-13b-6",
+        "judge": "tie",
+        "question_id": 81
+      },
+      {
+        "category": "writing",
+        "human": "tie",
+        "id": "q88-gpt-3.5-turbo-alpaca-13b-138",
+        "judge": "model_a",
+        "question_id": 88
+      },
+      {
+        "category": "writing",
+        "human": "model_b",
+        "id": "q81-alpaca-13b-vicuna-13b-v1.2-2",
+        "judge": "tie",
+        "question_id": 81
+      },
+      {
+        "category": "writing",
+        "human": "model_a",
+        "id": "q90-gpt-3.5-turbo-vicuna-13b-v1.2-180",
+        "judge": "tie",
+        "question_id": 90
+      },
+      {
+        "category": "writing",
+        "human": "model_b",
+        "id": "q83-llama-13b-vicuna-13b-v1.2-55",
+        "judge": "model_b",
+        "question_id": 83
+      },
+      {
+        "category": "writing",
+        "human": "model_a",
+        "id": "q86-gpt-3.5-turbo-llama-13b-108",
+        "judge": "model_a",
+        "question_id": 86
+      },
+      {
+        "category": "writing",
+        "human": "model_a",
+        "id": "q89-vicuna-13b-v1.2-gpt-4-165",
+        "judge": "tie",
+        "question_id": 89
+      },
+      {
+        "category": "writing",
+        "human": "model_a",
+        "id": "q88-claude-v1-gpt-3.5-turbo-135",
+        "judge": "model_a",
+        "question_id": 88
+      },
+      {
+        "category": "writing",
+        "human": "tie",
+        "id": "q83-vicuna-13b-v1.2-gpt-3.5-turbo-56",
+        "judge": "tie",
+        "question_id": 83
+      },
+      {
+        "category": "writing",
+        "human": "model_a",
+        "id": "q86-gpt-4-gpt-3.5-turbo-112",
+        "judge": "tie",
+        "question_id": 86
+      },
+      {
+        "category": "writing",
+        "human": "model_b",
+        "id": "q90-llama-13b-gpt-4-184",
+        "judge": "model_b",
+        "question_id": 90
+      },
+      {
+        "category": "writing",
+        "human": "model_a",
+        "id": "q88-gpt-3.5-turbo-vicuna-13b-v1.2-141",
+        "judge": "tie",
+        "question_id": 88
+      },
+      {
+        "category": "roleplay",
+        "human": "model_b",
+        "id": "q92-alpaca-13b-gpt-3.5-turbo-220",
+        "judge": "tie",
+        "question_id": 92
+      },
+      {
+        "category": "roleplay",
+        "human": "model_b",
+        "id": "q93-alpaca-13b-claude-v1-249",
+        "judge": "model_b",
+        "question_id": 93
+      },
+      {
+        "category": "roleplay",
+        "human": "model_b",
+        "id": "q99-vicuna-13b-v1.2-gpt-4-394",
+        "judge": "tie",
+        "question_id": 99
+      },
+      {
+        "category": "roleplay",
+        "human": "model_b",
+        "id": "q97-gpt-3.5-turbo-vicuna-13b-v1.2-334",
+        "judge": "tie",
+        "question_id": 97
+      },
+      {
+        "category": "roleplay",
+        "human": "tie",
+        "id": "q91-vicuna-13b-v1.2-gpt-3.5-turbo-217",
+        "judge": "tie",
+        "question_id": 91
+      },
+      {
+        "category": "roleplay",
+        "human": "model_a",
+        "id": "q98-gpt-3.5-turbo-llama-13b-355",
+        "judge": "tie",
+        "question_id": 98
+      },
+      {
+        "category": "roleplay",
+        "human": "model_b",
+        "id": "q94-llama-13b-claude-v1-278",
+        "judge": "model_b",
+        "question_id": 94
+      },
+      {
+        "category": "roleplay",
+        "human": "model_a",
+        "id": "q92-gpt-4-alpaca-13b-235",
+        "judge": "tie",
+        "question_id": 92
+      },
+      {
+        "category": "roleplay",
+        "human": "tie",
+        "id": "q100-claude-v1-alpaca-13b-400",
+        "judge": "model_b",
+        "question_id": 100
+      },
+      {
+        "category": "roleplay",
+        "human": "model_b",
+        "id": "q94-alpaca-13b-gpt-3.5-turbo-267",
+        "judge": "model_b",
+        "question_id": 94
+      },
+      {
+        "category": "roleplay",
+        "human": "model_b",
+        "id": "q99-claude-v1-gpt-4-375",
+        "judge": "tie",
+        "question_id": 99
+      },
+      {
+        "category": "roleplay",
+        "human": "model_b",
+        "id": "q95-vicuna-13b-v1.2-gpt-4-303",
+        "judge": "tie",
+        "question_id": 95
+      },
+      {
+        "category": "roleplay",
+        "human": "model_a",
+        "id": "q97-claude-v1-gpt-3.5-turbo-325",
+        "judge": "tie",
+        "question_id": 97
+      },
+      {
+        "category": "roleplay",
+        "human": "tie",
+        "id": "q100-vicuna-13b-v1.2-gpt-3.5-turbo-420",
+        "judge": "tie",
+        "question_id": 100
+      },
+      {
+        "category": "roleplay",
+        "human": "model_b",
+        "id": "q91-gpt-3.5-turbo-vicuna-13b-v1.2-208",
+        "judge": "tie",
+        "question_id": 91
+      },
+      {
+        "category": "roleplay",
+        "human": "model_a",
+        "id": "q97-alpaca-13b-llama-13b-322",
+        "judge": "model_b",
+        "question_id": 97
+      },
+      {
+        "category": "roleplay",
+        "human": "model_a",
+        "id": "q97-vicuna-13b-v1.2-llama-13b-346",
+        "judge": "tie",
+        "question_id": 97
+      },
+      {
+        "category": "roleplay",
+        "human": "model_a",
+        "id": "q92-gpt-4-alpaca-13b-236",
+        "judge": "tie",
+        "question_id": 92
+      },
+      {
+        "category": "roleplay",
+        "human": "model_a",
+        "id": "q91-alpaca-13b-gpt-3.5-turbo-191",
+        "judge": "tie",
+        "question_id": 91
+      },
+      {
+        "category": "roleplay",
+        "human": "model_a",
+        "id": "q98-claude-v1-llama-13b-351",
+        "judge": "tie",
+        "question_id": 98
+      },
+      {
+        "category": "roleplay",
+        "human": "model_b",
+        "id": "q92-vicuna-13b-v1.2-claude-v1-246",
+        "judge": "tie",
+        "question_id": 92
+      },
+      {
+        "category": "roleplay",
+        "human": "model_a",
+        "id": "q97-vicuna-13b-v1.2-llama-13b-345",
+        "judge": "tie",
+        "question_id": 97
+      },
+      {
+        "category": "roleplay",
+        "human": "model_a",
+        "id": "q97-vicuna-13b-v1.2-alpaca-13b-343",
+        "judge": "model_a",
+        "question_id": 97
+      },
+      {
+        "category": "roleplay",
+        "human": "model_a",
+        "id": "q95-gpt-3.5-turbo-gpt-4-289",
+        "judge": "model_a",
+        "question_id": 95
+      },
+      {
+        "category": "roleplay",
+        "human": "model_a",
+        "id": "q94-claude-v1-alpaca-13b-269",
+        "judge": "model_a",
+        "question_id": 94
+      },
+      {
+        "category": "roleplay",
+        "human": "model_a",
+        "id": "q95-gpt-4-alpaca-13b-290",
+        "judge": "tie",
+        "question_id": 95
+      },
+      {
+        "category": "roleplay",
+        "human": "tie",
+        "id": "q97-gpt-3.5-turbo-vicuna-13b-v1.2-332",
+        "judge": "tie",
+        "question_id": 97
+      },
+      {
+        "category": "roleplay",
+        "human": "model_a",
+        "id": "q91-gpt-4-alpaca-13b-209",
+        "judge": "tie",
+        "question_id": 91
+      },
+      {
+        "category": "roleplay",
+        "human": "model_b",
+        "id": "q92-gpt-4-claude-v1-238",
+        "judge": "tie",
+        "question_id": 92
+      },
+      {
+        "category": "roleplay",
+        "human": "model_a",
+        "id": "q92-gpt-3.5-turbo-llama-13b-233",
+        "judge": "tie",
+        "question_id": 92
+      },
+      {
+        "category": "roleplay",
+        "human": "model_a",
+        "id": "q96-gpt-4-alpaca-13b-311",
+        "judge": "tie",
+        "question_id": 96
+      },
+      {
+        "category": "roleplay",
+        "human": "model_b",
+        "id": "q95-gpt-3.5-turbo-claude-v1-288",
+        "judge": "tie",
+        "question_id": 95
+      },
+      {
+        "category": "roleplay",
+        "human": "tie",
+        "id": "q98-vicuna-13b-v1.2-gpt-4-369",
+        "judge": "model_a",
+        "question_id": 98
+      },
+      {
+        "category": "roleplay",
+        "human": "model_b",
+        "id": "q93-llama-13b-gpt-3.5-turbo-261",
+        "judge": "model_b",
+        "question_id": 93
+      },
+      {
+        "category": "roleplay",
+        "human": "model_a",
+        "id": "q98-vicuna-13b-v1.2-alpaca-13b-364",
+        "judge": "model_a",
+        "question_id": 98
+      },
+      {
+        "category": "roleplay",
+        "human": "model_b",
+        "id": "q100-claude-v1-gpt-4-403",
+        "judge": "tie",
+        "question_id": 100
+      },
+      {
+        "category": "roleplay",
+        "human": "tie",
+        "id": "q95-alpaca-13b-gpt-3.5-turbo-283",
+        "judge": "model_b",
+        "question_id": 95
+      },
+      {
+        "category": "roleplay",
+        "human": "model_b",
+        "id": "q92-alpaca-13b-vicuna-13b-v1.2-223",
+        "judge": "tie",
+        "question_id": 92
+      },
+      {
+        "category": "reasoning",
+        "human": "model_b",
+        "id": "q109-llama-13b-vicuna-13b-v1.2-614",
+        "judge": "tie",
+        "question_id": 109
+      },
+      {
+        "category": "reasoning",
+        "human": "model_a",
+        "id": "q110-gpt-3.5-turbo-gpt-4-628",
+        "judge": "tie",
+        "question_id": 110
+      },
+      {
+        "category": "reasoning",
+        "human": "tie",
+        "id": "q105-llama-13b-claude-v1-527",
+        "judge": "tie",
+        "question_id": 105
+      },
+      {
+        "category": "reasoning",
+        "human": "tie",
+        "id": "q105-vicuna-13b-v1.2-alpaca-13b-530",
+        "judge": "model_b",
+        "question_id": 105
+      },
+      {
+        "category": "reasoning",
+        "human": "model_b",
+        "id": "q108-vicuna-13b-v1.2-gpt-3.5-turbo-594",
+        "judge": "tie",
+        "question_id": 108
+      },
+      {
+        "category": "reasoning",
+        "human": "model_b",
+        "id": "q103-gpt-3.5-turbo-gpt-4-468",
+        "judge": "tie",
+        "question_id": 103
+      },
+      {
+        "category": "reasoning",
+        "human": "tie",
+        "id": "q105-gpt-3.5-turbo-alpaca-13b-517",
+        "judge": "model_b",
+        "question_id": 105
+      },
+      {
+        "category": "reasoning",
+        "human": "model_a",
+        "id": "q107-gpt-4-alpaca-13b-564",
+        "judge": "tie",
+        "question_id": 107
+      },
+      {
+        "category": "reasoning",
+        "human": "tie",
+        "id": "q109-gpt-3.5-turbo-claude-v1-603",
+        "judge": "model_b",
+        "question_id": 109
+      },
+      {
+        "category": "reasoning",
+        "human": "model_a",
+        "id": "q110-claude-v1-llama-13b-622",
+        "judge": "tie",
+        "question_id": 110
+      },
+      {
+        "category": "reasoning",
+        "human": "model_a",
+        "id": "q109-alpaca-13b-claude-v1-596",
+        "judge": "tie",
+        "question_id": 109
+      },
+      {
+        "category": "reasoning",
+        "human": "model_b",
+        "id": "q109-llama-13b-claude-v1-612",
+        "judge": "model_b",
+        "question_id": 109
+      },
+      {
+        "category": "reasoning",
+        "human": "tie",
+        "id": "q105-gpt-3.5-turbo-gpt-4-519",
+        "judge": "model_b",
+        "question_id": 105
+      },
+      {
+        "category": "reasoning",
+        "human": "model_b",
+        "id": "q102-alpaca-13b-gpt-4-446",
+        "judge": "tie",
+        "question_id": 102
+      },
+      {
+        "category": "reasoning",
+        "human": "model_a",
+        "id": "q106-claude-v1-alpaca-13b-536",
+        "judge": "tie",
+        "question_id": 106
+      },
+      {
+        "category": "reasoning",
+        "human": "tie",
+        "id": "q108-vicuna-13b-v1.2-gpt-3.5-turbo-593",
+        "judge": "tie",
+        "question_id": 108
+      },
+      {
+        "category": "reasoning",
+        "human": "tie",
+        "id": "q106-vicuna-13b-v1.2-llama-13b-554",
+        "judge": "model_a",
+        "question_id": 106
+      },
+      {
+        "category": "reasoning",
+        "human": "model_b",
+        "id": "q102-gpt-3.5-turbo-gpt-4-451",
+        "judge": "model_b",
+        "question_id": 102
+      },
+      {
+        "category": "reasoning",
+        "human": "model_a",
+        "id": "q110-claude-v1-vicuna-13b-v1.2-623",
+        "judge": "tie",
+        "question_id": 110
+      },
+      {
+        "category": "reasoning",
+        "human": "model_a",
+        "id": "q103-claude-v1-gpt-4-465",
+        "judge": "tie",
+        "question_id": 103
+      },
+      {
+        "category": "reasoning",
+        "human": "model_a",
+        "id": "q107-claude-v1-alpaca-13b-557",
+        "judge": "tie",
+        "question_id": 107
+      },
+      {
+        "category": "reasoning",
+        "human": "tie",
+        "id": "q105-gpt-4-llama-13b-524",
+        "judge": "tie",
+        "question_id": 105
+      },
+      {
+        "category": "reasoning",
+        "human": "tie",
+        "id": "q105-gpt-3.5-turbo-gpt-4-518",
+        "judge": "model_b",
+        "question_id": 105
+      },
+      {
+        "category": "reasoning",
+        "human": "model_b",
+        "id": "q106-llama-13b-gpt-4-549",
+        "judge": "tie",
+        "question_id": 106
+      },
+      {
+        "category": "reasoning",
+        "human": "model_a",
+        "id": "q109-gpt-4-claude-v1-611",
+        "judge": "model_b",
+        "question_id": 109
+      },
+      {
+        "category": "reasoning",
+        "human": "model_b",
+        "id": "q101-gpt-3.5-turbo-gpt-4-431",
+        "judge": "tie",
+        "question_id": 101
+      },
+      {
+        "category": "reasoning",
+        "human": "model_b",
+        "id": "q106-gpt-4-claude-v1-544",
+        "judge": "tie",
+        "question_id": 106
+      },
+      {
+        "category": "reasoning",
+        "human": "model_a",
+        "id": "q101-gpt-4-llama-13b-435",
+        "judge": "tie",
+        "question_id": 101
+      },
+      {
+        "category": "reasoning",
+        "human": "tie",
+        "id": "q104-gpt-4-claude-v1-502",
+        "judge": "tie",
+        "question_id": 104
+      },
+      {
+        "category": "reasoning",
+        "human": "tie",
+        "id": "q109-gpt-3.5-turbo-llama-13b-604",
+        "judge": "model_b",
+        "question_id": 109
+      },
+      {
+        "category": "reasoning",
+        "human": "tie",
+        "id": "q108-claude-v1-vicuna-13b-v1.2-581",
+        "judge": "tie",
+        "question_id": 108
+      },
+      {
+        "category": "reasoning",
+        "human": "tie",
+        "id": "q108-alpaca-13b-gpt-3.5-turbo-575",
+        "judge": "model_b",
+        "question_id": 108
+      },
+      {
+        "category": "reasoning",
+        "human": "tie",
+        "id": "q107-vicuna-13b-v1.2-llama-13b-572",
+        "judge": "tie",
+        "question_id": 107
+      },
+      {
+        "category": "reasoning",
+        "human": "model_a",
+        "id": "q110-claude-v1-alpaca-13b-620",
+        "judge": "tie",
+        "question_id": 110
+      },
+      {
+        "category": "reasoning",
+        "human": "model_a",
+        "id": "q108-gpt-4-llama-13b-589",
+        "judge": "model_a",
+        "question_id": 108
+      },
+      {
+        "category": "reasoning",
+        "human": "model_b",
+        "id": "q103-gpt-3.5-turbo-claude-v1-467",
+        "judge": "tie",
+        "question_id": 103
+      },
+      {
+        "category": "reasoning",
+        "human": "model_b",
+        "id": "q109-gpt-3.5-turbo-vicuna-13b-v1.2-606",
+        "judge": "model_a",
+        "question_id": 109
+      },
+      {
+        "category": "reasoning",
+        "human": "model_b",
+        "id": "q106-vicuna-13b-v1.2-gpt-4-552",
+        "judge": "model_a",
+        "question_id": 106
+      },
+      {
+        "category": "math",
+        "human": "model_b",
+        "id": "q113-llama-13b-gpt-4-700",
+        "judge": "model_b",
+        "question_id": 113
+      },
+      {
+        "category": "math",
+        "human": "tie",
+        "id": "q111-alpaca-13b-vicuna-13b-v1.2-645",
+        "judge": "model_a",
+        "question_id": 111
+      },
+      {
+        "category": "math",
+        "human": "model_b",
+        "id": "q120-gpt-4-gpt-3.5-turbo-839",
+        "judge": "model_a",
+        "question_id": 120
+      },
+      {
+        "category": "math",
+        "human": "model_a",
+        "id": "q113-gpt-3.5-turbo-llama-13b-693",
+        "judge": "model_a",
+        "question_id": 113
+      },
+      {
+        "category": "math",
+        "human": "model_b",
+        "id": "q117-gpt-3.5-turbo-gpt-4-780",
+        "judge": "tie",
+        "question_id": 117
+      },
+      {
+        "category": "math",
+        "human": "model_a",
+        "id": "q117-gpt-3.5-turbo-vicuna-13b-v1.2-782",
+        "judge": "tie",
+        "question_id": 117
+      },
+      {
+        "category": "math",
+        "human": "model_b",
+        "id": "q113-llama-13b-gpt-4-701",
+        "judge": "model_b",
+        "question_id": 113
+      },
+      {
+        "category": "math",
+        "human": "model_b",
+        "id": "q115-vicuna-13b-v1.2-gpt-3.5-turbo-745",
+        "judge": "tie",
+        "question_id": 115
+      },
+      {
+        "category": "math",
+        "human": "model_b",
+        "id": "q117-claude-v1-gpt-4-773",
+        "judge": "tie",
+        "question_id": 117
+      },
+      {
+        "category": "math",
+        "human": "tie",
+        "id": "q115-claude-v1-vicuna-13b-v1.2-730",
+        "judge": "tie",
+        "question_id": 115
+      },
+      {
+        "category": "math",
+        "human": "tie",
+        "id": "q117-vicuna-13b-v1.2-claude-v1-789",
+        "judge": "tie",
+        "question_id": 117
+      },
+      {
+        "category": "math",
+        "human": "model_a",
+        "id": "q115-gpt-3.5-turbo-claude-v1-732",
+        "judge": "tie",
+        "question_id": 115
+      },
+      {
+        "category": "math",
+        "human": "model_a",
+        "id": "q116-gpt-4-llama-13b-759",
+        "judge": "tie",
+        "question_id": 116
+      },
+      {
+        "category": "math",
+        "human": "tie",
+        "id": "q114-gpt-3.5-turbo-alpaca-13b-710",
+        "judge": "model_a",
+        "question_id": 114
+      },
+      {
+        "category": "math",
+        "human": "model_b",
+        "id": "q118-vicuna-13b-v1.2-gpt-3.5-turbo-810",
+        "judge": "model_b",
+        "question_id": 118
+      },
+      {
+        "category": "math",
+        "human": "model_b",
+        "id": "q120-llama-13b-gpt-3.5-turbo-843",
+        "judge": "model_b",
+        "question_id": 120
+      },
+      {
+        "category": "math",
+        "human": "model_a",
+        "id": "q118-gpt-3.5-turbo-llama-13b-797",
+        "judge": "model_a",
+        "question_id": 118
+      },
+      {
+        "category": "math",
+        "human": "tie",
+        "id": "q119-vicuna-13b-v1.2-gpt-3.5-turbo-828",
+        "judge": "tie",
+        "question_id": 119
+      },
+      {
+        "category": "math",
+        "human": "tie",
+        "id": "q111-alpaca-13b-gpt-3.5-turbo-643",
+        "judge": "tie",
+        "question_id": 111
+      },
+      {
+        "category": "math",
+        "human": "model_b",
+        "id": "q115-llama-13b-gpt-3.5-turbo-740",
+        "judge": "tie",
+        "question_id": 115
+      },
+      {
+        "category": "math",
+        "human": "model_a",
+        "id": "q120-gpt-4-vicuna-13b-v1.2-840",
+        "judge": "model_a",
+        "question_id": 120
+      },
+      {
+        "category": "math",
+        "human": "model_b",
+        "id": "q112-llama-13b-vicuna-13b-v1.2-675",
+        "judge": "tie",
+        "question_id": 112
+      },
+      {
+        "category": "math",
+        "human": "model_a",
+        "id": "q117-claude-v1-vicuna-13b-v1.2-774",
+        "judge": "tie",
+        "question_id": 117
+      },
+      {
+        "category": "math",
+        "human": "model_a",
+        "id": "q117-gpt-4-gpt-3.5-turbo-785",
+        "judge": "tie",
+        "question_id": 117
+      },
+      {
+        "category": "math",
+        "human": "model_a",
+        "id": "q113-gpt-3.5-turbo-llama-13b-694",
+        "judge": "model_a",
+        "question_id": 113
+      },
+      {
+        "category": "math",
+        "human": "tie",
+        "id": "q116-claude-v1-alpaca-13b-751",
+        "judge": "tie",
+        "question_id": 116
+      },
+      {
+        "category": "math",
+        "human": "model_b",
+        "id": "q111-llama-13b-gpt-4-656",
+        "judge": "model_b",
+        "question_id": 111
+      },
+      {
+        "category": "math",
+        "human": "tie",
+        "id": "q116-vicuna-13b-v1.2-alpaca-13b-765",
+        "judge": "tie",
+        "question_id": 116
+      },
+      {
+        "category": "math",
+        "human": "model_a",
+        "id": "q115-gpt-3.5-turbo-claude-v1-735",
+        "judge": "tie",
+        "question_id": 115
+      },
+      {
+        "category": "math",
+        "human": "model_b",
+        "id": "q117-llama-13b-vicuna-13b-v1.2-787",
+        "judge": "model_b",
+        "question_id": 117
+      },
+      {
+        "category": "math",
+        "human": "model_a",
+        "id": "q117-gpt-4-claude-v1-783",
+        "judge": "tie",
+        "question_id": 117
+      },
+      {
+        "category": "math",
+        "human": "model_b",
+        "id": "q120-vicuna-13b-v1.2-claude-v1-845",
+        "judge": "tie",
+        "question_id": 120
+      },
+      {
+        "category": "math",
+        "human": "model_b",
+        "id": "q117-claude-v1-gpt-3.5-turbo-771",
+        "judge": "tie",
+        "question_id": 117
+      },
+      {
+        "category": "math",
+        "human": "model_b",
+        "id": "q116-alpaca-13b-gpt-3.5-turbo-747",
+        "judge": "model_b",
+        "question_id": 116
+      },
+      {
+        "category": "math",
+        "human": "tie",
+        "id": "q116-vicuna-13b-v1.2-gpt-3.5-turbo-766",
+        "judge": "model_b",
+        "question_id": 116
+      },
+      {
+        "category": "math",
+        "human": "model_a",
+        "id": "q115-gpt-3.5-turbo-claude-v1-733",
+        "judge": "tie",
+        "question_id": 115
+      },
+      {
+        "category": "math",
+        "human": "model_b",
+        "id": "q116-alpaca-13b-gpt-4-748",
+        "judge": "tie",
+        "question_id": 116
+      },
+      {
+        "category": "math",
+        "human": "model_b",
+        "id": "q120-vicuna-13b-v1.2-gpt-3.5-turbo-846",
+        "judge": "tie",
+        "question_id": 120
+      },
+      {
+        "category": "coding",
+        "human": "model_b",
+        "id": "q121-alpaca-13b-claude-v1-849",
+        "judge": "tie",
+        "question_id": 121
+      },
+      {
+        "category": "coding",
+        "human": "model_b",
+        "id": "q127-llama-13b-gpt-3.5-turbo-986",
+        "judge": "tie",
+        "question_id": 127
+      },
+      {
+        "category": "coding",
+        "human": "model_b",
+        "id": "q127-llama-13b-gpt-3.5-turbo-987",
+        "judge": "tie",
+        "question_id": 127
+      },
+      {
+        "category": "coding",
+        "human": "model_b",
+        "id": "q128-llama-13b-gpt-3.5-turbo-1008",
+        "judge": "tie",
+        "question_id": 128
+      },
+      {
+        "category": "coding",
+        "human": "tie",
+        "id": "q128-llama-13b-claude-v1-1005",
+        "judge": "model_b",
+        "question_id": 128
+      },
+      {
+        "category": "coding",
+        "human": "model_b",
+        "id": "q124-vicuna-13b-v1.2-alpaca-13b-933",
+        "judge": "model_a",
+        "question_id": 124
+      },
+      {
+        "category": "coding",
+        "human": "tie",
+        "id": "q126-vicuna-13b-v1.2-claude-v1-966",
+        "judge": "model_b",
+        "question_id": 126
+      },
+      {
+        "category": "coding",
+        "human": "model_a",
+        "id": "q128-gpt-4-llama-13b-1002",
+        "judge": "model_a",
+        "question_id": 128
+      },
+      {
+        "category": "coding",
+        "human": "tie",
+        "id": "q121-claude-v1-gpt-3.5-turbo-856",
+        "judge": "tie",
+        "question_id": 121
+      },
+      {
+        "category": "coding",
+        "human": "tie",
+        "id": "q123-gpt-4-vicuna-13b-v1.2-907",
+        "judge": "tie",
+        "question_id": 123
+      },
+      {
+        "category": "coding",
+        "human": "model_b",
+        "id": "q128-vicuna-13b-v1.2-gpt-4-1011",
+        "judge": "tie",
+        "question_id": 128
+      },
+      {
+        "category": "coding",
+        "human": "model_a",
+        "id": "q123-claude-v1-alpaca-13b-894",
+        "judge": "tie",
+        "question_id": 123
+      },
+      {
+        "category": "coding",
+        "human": "model_a",
+        "id": "q127-vicuna-13b-v1.2-llama-13b-989",
+        "judge": "tie",
+        "question_id": 127
+      },
+      {
+        "category": "coding",
+        "human": "model_a",
+        "id": "q128-gpt-3.5-turbo-vicuna-13b-v1.2-998",
+        "judge": "tie",
+        "question_id": 128
+      },
+      {
+        "category": "coding",
+        "human": "model_a",
+        "id": "q123-claude-v1-gpt-4-895",
+        "judge": "tie",
+        "question_id": 123
+      },
+      {
+        "category": "coding",
+        "human": "tie",
+        "id": "q122-claude-v1-gpt-3.5-turbo-872",
+        "judge": "tie",
+        "question_id": 122
+      },
+      {
+        "category": "coding",
+        "human": "model_b",
+        "id": "q128-alpaca-13b-vicuna-13b-v1.2-990",
+        "judge": "tie",
+        "question_id": 128
+      },
+      {
+        "category": "coding",
+        "human": "model_a",
+        "id": "q123-vicuna-13b-v1.2-gpt-4-914",
+        "judge": "tie",
+        "question_id": 123
+      },
+      {
+        "category": "coding",
+        "human": "model_a",
+        "id": "q121-claude-v1-llama-13b-857",
+        "judge": "tie",
+        "question_id": 121
+      },
+      {
+        "category": "coding",
+        "human": "model_a",
+        "id": "q129-gpt-4-llama-13b-1021",
+        "judge": "model_a",
+        "question_id": 129
+      },
+      {
+        "category": "coding",
+        "human": "model_a",
+        "id": "q121-vicuna-13b-v1.2-llama-13b-867",
+        "judge": "tie",
+        "question_id": 121
+      },
+      {
+        "category": "coding",
+        "human": "model_a",
+        "id": "q122-alpaca-13b-llama-13b-870",
+        "judge": "model_a",
+        "question_id": 122
+      },
+      {
+        "category": "coding",
+        "human": "tie",
+        "id": "q121-alpaca-13b-gpt-4-853",
+        "judge": "tie",
+        "question_id": 121
+      },
+      {
+        "category": "coding",
+        "human": "tie",
+        "id": "q126-llama-13b-vicuna-13b-v1.2-964",
+        "judge": "model_b",
+        "question_id": 126
+      },
+      {
+        "category": "coding",
+        "human": "model_b",
+        "id": "q121-alpaca-13b-gpt-3.5-turbo-852",
+        "judge": "tie",
+        "question_id": 121
+      },
+      {
+        "category": "coding",
+        "human": "model_b",
+        "id": "q124-claude-v1-gpt-3.5-turbo-920",
+        "judge": "model_a",
+        "question_id": 124
+      },
+      {
+        "category": "coding",
+        "human": "model_b",
+        "id": "q123-llama-13b-gpt-4-912",
+        "judge": "tie",
+        "question_id": 123
+      },
+      {
+        "category": "coding",
+        "human": "model_a",
+        "id": "q124-alpaca-13b-llama-13b-917",
+        "judge": "tie",
+        "question_id": 124
+      },
+      {
+        "category": "coding",
+        "human": "model_b",
+        "id": "q122-gpt-4-claude-v1-877",
+        "judge": "tie",
+        "question_id": 122
+      },
+      {
+        "category": "coding",
+        "human": "tie",
+        "id": "q130-vicuna-13b-v1.2-claude-v1-1045",
+        "judge": "tie",
+        "question_id": 130
+      },
+      {
+        "category": "coding",
+        "human": "model_a",
+        "id": "q123-claude-v1-llama-13b-896",
+        "judge": "model_a",
+        "question_id": 123
+      },
+      {
+        "category": "coding",
+        "human": "model_b",
+        "id": "q125-alpaca-13b-gpt-4-937",
+        "judge": "tie",
+        "question_id": 125
+      },
+      {
+        "category": "coding",
+        "human": "model_a",
+        "id": "q124-gpt-3.5-turbo-claude-v1-923",
+        "judge": "model_b",
+        "question_id": 124
+      },
+      {
+        "category": "coding",
+        "human": "model_b",
+        "id": "q121-vicuna-13b-v1.2-gpt-4-866",
+        "judge": "tie",
+        "question_id": 121
+      },
+      {
+        "category": "coding",
+        "human": "model_a",
+        "id": "q123-alpaca-13b-llama-13b-891",
+        "judge": "tie",
+        "question_id": 123
+      },
+      {
+        "category": "coding",
+        "human": "model_b",
+        "id": "q123-alpaca-13b-gpt-3.5-turbo-889",
+        "judge": "tie",
+        "question_id": 123
+      },
+      {
+        "category": "coding",
+        "human": "model_b",
+        "id": "q130-claude-v1-gpt-3.5-turbo-1031",
+        "judge": "tie",
+        "question_id": 130
+      },
+      {
+        "category": "extraction",
+        "human": "model_b",
+        "id": "q137-llama-13b-gpt-3.5-turbo-1184",
+        "judge": "model_b",
+        "question_id": 137
+      },
+      {
+        "category": "extraction",
+        "human": "model_a",
+        "id": "q133-gpt-3.5-turbo-llama-13b-1092",
+        "judge": "model_a",
+        "question_id": 133
+      },
+      {
+        "category": "extraction",
+        "human": "model_a",
+        "id": "q139-gpt-4-claude-v1-1217",
+        "judge": "tie",
+        "question_id": 139
+      },
+      {
+        "category": "extraction",
+        "human": "tie",
+        "id": "q134-gpt-3.5-turbo-llama-13b-1118",
+        "judge": "tie",
+        "question_id": 134
+      },
+      {
+        "category": "extraction",
+        "human": "model_a",
+        "id": "q139-gpt-3.5-turbo-vicuna-13b-v1.2-1214",
+        "judge": "tie",
+        "question_id": 139
+      },
+      {
+        "category": "extraction",
+        "human": "model_a",
+        "id": "q140-alpaca-13b-llama-13b-1231",
+        "judge": "model_a",
+        "question_id": 140
+      },
+      {
+        "category": "extraction",
+        "human": "model_a",
+        "id": "q134-gpt-4-llama-13b-1124",
+        "judge": "tie",
+        "question_id": 134
+      },
+      {
+        "category": "extraction",
+        "human": "model_a",
+        "id": "q136-vicuna-13b-v1.2-alpaca-13b-1165",
+        "judge": "tie",
+        "question_id": 136
+      },
+      {
+        "category": "extraction",
+        "human": "model_b",
+        "id": "q140-alpaca-13b-gpt-3.5-turbo-1228",
+        "judge": "tie",
+        "question_id": 140
+      },
+      {
+        "category": "extraction",
+        "human": "model_a",
+        "id": "q134-vicuna-13b-v1.2-alpaca-13b-1131",
+        "judge": "tie",
+        "question_id": 134
+      },
+      {
+        "category": "extraction",
+        "human": "model_b",
+        "id": "q137-gpt-3.5-turbo-claude-v1-1176",
+        "judge": "tie",
+        "question_id": 137
+      },
+      {
+        "category": "extraction",
+        "human": "model_b",
+        "id": "q137-alpaca-13b-claude-v1-1170",
+        "judge": "tie",
+        "question_id": 137
+      },
+      {
+        "category": "extraction",
+        "human": "tie",
+        "id": "q132-vicuna-13b-v1.2-claude-v1-1078",
+        "judge": "tie",
+        "question_id": 132
+      },
+      {
+        "category": "extraction",
+        "human": "model_a",
+        "id": "q131-gpt-3.5-turbo-llama-13b-1055",
+        "judge": "tie",
+        "question_id": 131
+      },
+      {
+        "category": "extraction",
+        "human": "model_b",
+        "id": "q134-llama-13b-claude-v1-1128",
+        "judge": "tie",
+        "question_id": 134
+      },
+      {
+        "category": "extraction",
+        "human": "tie",
+        "id": "q135-vicuna-13b-v1.2-gpt-4-1147",
+        "judge": "tie",
+        "question_id": 135
+      },
+      {
+        "category": "extraction",
+        "human": "model_a",
+        "id": "q135-claude-v1-alpaca-13b-1136",
+        "judge": "tie",
+        "question_id": 135
+      },
+      {
+        "category": "extraction",
+        "human": "model_a",
+        "id": "q136-claude-v1-llama-13b-1156",
+        "judge": "tie",
+        "question_id": 136
+      },
+      {
+        "category": "extraction",
+        "human": "tie",
+        "id": "q133-gpt-4-claude-v1-1097",
+        "judge": "tie",
+        "question_id": 133
+      },
+      {
+        "category": "extraction",
+        "human": "model_b",
+        "id": "q134-gpt-3.5-turbo-gpt-4-1115",
+        "judge": "tie",
+        "question_id": 134
+      },
+      {
+        "category": "extraction",
+        "human": "model_b",
+        "id": "q132-llama-13b-gpt-4-1076",
+        "judge": "tie",
+        "question_id": 132
+      },
+      {
+        "category": "extraction",
+        "human": "model_a",
+        "id": "q134-claude-v1-llama-13b-1113",
+        "judge": "tie",
+        "question_id": 134
+      },
+      {
+        "category": "extraction",
+        "human": "model_a",
+        "id": "q137-gpt-4-gpt-3.5-turbo-1179",
+        "judge": "tie",
+        "question_id": 137
+      },
+      {
+        "category": "extraction",
+        "human": "model_b",
+        "id": "q133-llama-13b-gpt-3.5-turbo-1102",
+        "judge": "model_b",
+        "question_id": 133
+      },
+      {
+        "category": "extraction",
+        "human": "model_b",
+        "id": "q138-gpt-4-gpt-3.5-turbo-1204",
+        "judge": "tie",
+        "question_id": 138
+      },
+      {
+        "category": "extraction",
+        "human": "tie",
+        "id": "q136-gpt-3.5-turbo-claude-v1-1159",
+        "judge": "tie",
+        "question_id": 136
+      },
+      {
+        "category": "extraction",
+        "human": "model_a",
+        "id": "q131-gpt-3.5-turbo-llama-13b-1054",
+        "judge": "tie",
+        "question_id": 131
+      },
+      {
+        "category": "extraction",
+        "human": "model_b",
+        "id": "q133-vicuna-13b-v1.2-gpt-3.5-turbo-1106",
+        "judge": "tie",
+        "question_id": 133
+      },
+      {
+        "category": "extraction",
+        "human": "tie",
+        "id": "q131-gpt-3.5-turbo-gpt-4-1053",
+        "judge": "tie",
+        "question_id": 131
+      },
+      {
+        "category": "extraction",
+        "human": "model_b",
+        "id": "q136-alpaca-13b-gpt-3.5-turbo-1150",
+        "judge": "tie",
+        "question_id": 136
+      },
+      {
+        "category": "extraction",
+        "human": "tie",
+        "id": "q133-claude-v1-gpt-3.5-turbo-1086",
+        "judge": "tie",
+        "question_id": 133
+      },
+      {
+        "category": "extraction",
+        "human": "tie",
+        "id": "q131-gpt-4-gpt-3.5-turbo-1058",
+        "judge": "tie",
+        "question_id": 131
+      },
+      {
+        "category": "extraction",
+        "human": "model_a",
+        "id": "q133-gpt-3.5-turbo-alpaca-13b-1090",
+        "judge": "tie",
+        "question_id": 133
+      },
+      {
+        "category": "extraction",
+        "human": "tie",
+        "id": "q136-gpt-4-alpaca-13b-1163",
+        "judge": "tie",
+        "question_id": 136
+      },
+      {
+        "category": "extraction",
+        "human": "tie",
+        "id": "q137-gpt-4-claude-v1-1178",
+        "judge": "tie",
+        "question_id": 137
+      },
+      {
+        "category": "extraction",
+        "human": "tie",
+        "id": "q136-gpt-3.5-turbo-claude-v1-1158",
+        "judge": "tie",
+        "question_id": 136
+      },
+      {
+        "category": "extraction",
+        "human": "tie",
+        "id": "q137-vicuna-13b-v1.2-gpt-3.5-turbo-1188",
+        "judge": "model_b",
+        "question_id": 137
+      },
+      {
+        "category": "stem",
+        "human": "model_a",
+        "id": "q143-gpt-4-llama-13b-1308",
+        "judge": "tie",
+        "question_id": 143
+      },
+      {
+        "category": "stem",
+        "human": "model_a",
+        "id": "q148-vicuna-13b-v1.2-alpaca-13b-1413",
+        "judge": "tie",
+        "question_id": 148
+      },
+      {
+        "category": "stem",
+        "human": "model_a",
+        "id": "q150-vicuna-13b-v1.2-alpaca-13b-1456",
+        "judge": "tie",
+        "question_id": 150
+      },
+      {
+        "category": "stem",
+        "human": "model_a",
+        "id": "q149-gpt-4-claude-v1-1429",
+        "judge": "tie",
+        "question_id": 149
+      },
+      {
+        "category": "stem",
+        "human": "model_a",
+        "id": "q147-gpt-4-gpt-3.5-turbo-1384",
+        "judge": "model_a",
+        "question_id": 147
+      },
+      {
+        "category": "stem",
+        "human": "model_b",
+        "id": "q146-vicuna-13b-v1.2-gpt-4-1367",
+        "judge": "tie",
+        "question_id": 146
+      },
+      {
+        "category": "stem",
+        "human": "model_b",
+        "id": "q143-llama-13b-claude-v1-1309",
+        "judge": "tie",
+        "question_id": 143
+      },
+      {
+        "category": "stem",
+        "human": "tie",
+        "id": "q147-llama-13b-vicuna-13b-v1.2-1386",
+        "judge": "model_b",
+        "question_id": 147
+      },
+      {
+        "category": "stem",
+        "human": "model_b",
+        "id": "q149-alpaca-13b-gpt-3.5-turbo-1418",
+        "judge": "tie",
+        "question_id": 149
+      },
+      {
+        "category": "stem",
+        "human": "model_b",
+        "id": "q141-gpt-3.5-turbo-gpt-4-1259",
+        "judge": "tie",
+        "question_id": 141
+      },
+      {
+        "category": "stem",
+        "human": "model_b",
+        "id": "q146-gpt-4-gpt-3.5-turbo-1353",
+        "judge": "tie",
+        "question_id": 146
+      },
+      {
+        "category": "stem",
+        "human": "model_a",
+        "id": "q149-claude-v1-llama-13b-1424",
+        "judge": "tie",
+        "question_id": 149
+      },
+      {
+        "category": "stem",
+        "human": "model_b",
+        "id": "q148-gpt-3.5-turbo-vicuna-13b-v1.2-1399",
+        "judge": "tie",
+        "question_id": 148
+      },
+      {
+        "category": "stem",
+        "human": "model_b",
+        "id": "q145-gpt-3.5-turbo-gpt-4-1334",
+        "judge": "tie",
+        "question_id": 145
+      },
+      {
+        "category": "stem",
+        "human": "model_b",
+        "id": "q149-alpaca-13b-gpt-4-1420",
+        "judge": "model_b",
+        "question_id": 149
+      },
+      {
+        "category": "stem",
+        "human": "model_b",
+        "id": "q150-vicuna-13b-v1.2-gpt-4-1460",
+        "judge": "tie",
+        "question_id": 150
+      },
+      {
+        "category": "stem",
+        "human": "model_b",
+        "id": "q146-llama-13b-gpt-4-1361",
+        "judge": "model_b",
+        "question_id": 146
+      },
+      {
+        "category": "stem",
+        "human": "model_b",
+        "id": "q141-llama-13b-gpt-3.5-turbo-1267",
+        "judge": "model_b",
+        "question_id": 141
+      },
+      {
+        "category": "stem",
+        "human": "model_a",
+        "id": "q149-vicuna-13b-v1.2-llama-13b-1440",
+        "judge": "tie",
+        "question_id": 149
+      },
+      {
+        "category": "stem",
+        "human": "model_b",
+        "id": "q145-alpaca-13b-vicuna-13b-v1.2-1328",
+        "judge": "model_b",
+        "question_id": 145
+      },
+      {
+        "category": "stem",
+        "human": "model_a",
+        "id": "q142-gpt-4-claude-v1-1284",
+        "judge": "tie",
+        "question_id": 142
+      },
+      {
+        "category": "stem",
+        "human": "model_a",
+        "id": "q143-gpt-3.5-turbo-vicuna-13b-v1.2-1306",
+        "judge": "tie",
+        "question_id": 143
+      },
+      {
+        "category": "stem",
+        "human": "model_b",
+        "id": "q141-gpt-4-gpt-3.5-turbo-1264",
+        "judge": "tie",
+        "question_id": 141
+      },
+      {
+        "category": "stem",
+        "human": "tie",
+        "id": "q145-claude-v1-gpt-3.5-turbo-1330",
+        "judge": "tie",
+        "question_id": 145
+      },
+      {
+        "category": "stem",
+        "human": "tie",
+        "id": "q142-alpaca-13b-vicuna-13b-v1.2-1270",
+        "judge": "tie",
+        "question_id": 142
+      },
+      {
+        "category": "stem",
+        "human": "model_a",
+        "id": "q142-alpaca-13b-vicuna-13b-v1.2-1271",
+        "judge": "tie",
+        "question_id": 142
+      },
+      {
+        "category": "stem",
+        "human": "tie",
+        "id": "q145-claude-v1-vicuna-13b-v1.2-1331",
+        "judge": "tie",
+        "question_id": 145
+      },
+      {
+        "category": "stem",
+        "human": "model_b",
+        "id": "q150-alpaca-13b-claude-v1-1442",
+        "judge": "model_b",
+        "question_id": 150
+      },
+      {
+        "category": "stem",
+        "human": "model_b",
+        "id": "q142-llama-13b-gpt-4-1292",
+        "judge": "tie",
+        "question_id": 142
+      },
+      {
+        "category": "stem",
+        "human": "model_b",
+        "id": "q146-llama-13b-claude-v1-1358",
+        "judge": "model_b",
+        "question_id": 146
+      },
+      {
+        "category": "stem",
+        "human": "model_b",
+        "id": "q148-gpt-3.5-turbo-gpt-4-1396",
+        "judge": "tie",
+        "question_id": 148
+      },
+      {
+        "category": "stem",
+        "human": "model_b",
+        "id": "q144-claude-v1-gpt-4-1316",
+        "judge": "tie",
+        "question_id": 144
+      },
+      {
+        "category": "stem",
+        "human": "model_b",
+        "id": "q142-gpt-4-gpt-3.5-turbo-1285",
+        "judge": "tie",
+        "question_id": 142
+      },
+      {
+        "category": "stem",
+        "human": "tie",
+        "id": "q141-claude-v1-gpt-4-1254",
+        "judge": "tie",
+        "question_id": 141
+      },
+      {
+        "category": "stem",
+        "human": "model_b",
+        "id": "q148-gpt-3.5-turbo-gpt-4-1395",
+        "judge": "tie",
+        "question_id": 148
+      },
+      {
+        "category": "stem",
+        "human": "tie",
+        "id": "q141-gpt-3.5-turbo-vicuna-13b-v1.2-1261",
+        "judge": "tie",
+        "question_id": 141
+      },
+      {
+        "category": "stem",
+        "human": "model_b",
+        "id": "q148-gpt-4-llama-13b-1403",
+        "judge": "model_a",
+        "question_id": 148
+      },
+      {
+        "category": "humanities",
+        "human": "tie",
+        "id": "q160-gpt-3.5-turbo-claude-v1-1671",
+        "judge": "tie",
+        "question_id": 160
+      },
+      {
+        "category": "humanities",
+        "human": "model_b",
+        "id": "q153-gpt-3.5-turbo-gpt-4-1517",
+        "judge": "tie",
+        "question_id": 153
+      },
+      {
+        "category": "humanities",
+        "human": "model_a",
+        "id": "q157-gpt-3.5-turbo-vicuna-13b-v1.2-1607",
+        "judge": "tie",
+        "question_id": 157
+      },
+      {
+        "category": "humanities",
+        "human": "model_b",
+        "id": "q156-gpt-3.5-turbo-gpt-4-1579",
+        "judge": "tie",
+        "question_id": 156
+      },
+      {
+        "category": "humanities",
+        "human": "model_a",
+        "id": "q152-vicuna-13b-v1.2-alpaca-13b-1505",
+        "judge": "tie",
+        "question_id": 152
+      },
+      {
+        "category": "humanities",
+        "human": "tie",
+        "id": "q160-gpt-3.5-turbo-vicuna-13b-v1.2-1673",
+        "judge": "tie",
+        "question_id": 160
+      },
+      {
+        "category": "humanities",
+        "human": "model_b",
+        "id": "q159-vicuna-13b-v1.2-claude-v1-1661",
+        "judge": "tie",
+        "question_id": 159
+      },
+      {
+        "category": "humanities",
+        "human": "model_b",
+        "id": "q159-gpt-3.5-turbo-gpt-4-1642",
+        "judge": "model_b",
+        "question_id": 159
+      },
+      {
+        "category": "humanities",
+        "human": "model_a",
+        "id": "q158-claude-v1-gpt-3.5-turbo-1621",
+        "judge": "model_a",
+        "question_id": 158
+      },
+      {
+        "category": "humanities",
+        "human": "model_b",
+        "id": "q156-vicuna-13b-v1.2-gpt-3.5-turbo-1592",
+        "judge": "tie",
+        "question_id": 156
+      },
+      {
+        "category": "humanities",
+        "human": "model_a",
+        "id": "q151-gpt-3.5-turbo-alpaca-13b-1471",
+        "judge": "model_a",
+        "question_id": 151
+      },
+      {
+        "category": "humanities",
+        "human": "model_a",
+        "id": "q155-gpt-4-llama-13b-1558",
+        "judge": "model_a",
+        "question_id": 155
+      },
+      {
+        "category": "humanities",
+        "human": "model_b",
+        "id": "q153-claude-v1-gpt-3.5-turbo-1513",
+        "judge": "tie",
+        "question_id": 153
+      },
+      {
+        "category": "humanities",
+        "human": "model_a",
+        "id": "q155-claude-v1-gpt-4-1550",
+        "judge": "tie",
+        "question_id": 155
+      },
+      {
+        "category": "humanities",
+        "human": "model_a",
+        "id": "q152-claude-v1-llama-13b-1487",
+        "judge": "model_a",
+        "question_id": 152
+      },
+      {
+        "category": "humanities",
+        "human": "model_b",
+        "id": "q153-claude-v1-vicuna-13b-v1.2-1514",
+        "judge": "tie",
+        "question_id": 153
+      },
+      {
+        "category": "humanities",
+        "human": "tie",
+        "id": "q157-gpt-4-alpaca-13b-1608",
+        "judge": "model_a",
+        "question_id": 157
+      },
+      {
+        "category": "humanities",
+        "human": "model_b",
+        "id": "q159-alpaca-13b-gpt-3.5-turbo-1634",
+        "judge": "model_b",
+        "question_id": 159
+      },
+      {
+        "category": "humanities",
+        "human": "model_b",
+        "id": "q155-vicuna-13b-v1.2-gpt-4-1572",
+        "judge": "tie",
+        "question_id": 155
+      },
+      {
+        "category": "humanities",
+        "human": "model_a",
+        "id": "q157-llama-13b-vicuna-13b-v1.2-1613",
+        "judge": "tie",
+        "question_id": 157
+      },
+      {
+        "category": "humanities",
+        "human": "model_b",
+        "id": "q153-alpaca-13b-gpt-4-1511",
+        "judge": "tie",
+        "question_id": 153
+      },
+      {
+        "category": "humanities",
+        "human": "model_a",
+        "id": "q156-vicuna-13b-v1.2-alpaca-13b-1588",
+        "judge": "tie",
+        "question_id": 156
+      },
+      {
+        "category": "humanities",
+        "human": "model_a",
+        "id": "q152-claude-v1-vicuna-13b-v1.2-1488",
+        "judge": "model_a",
+        "question_id": 152
+      },
+      {
+        "category": "humanities",
+        "human": "model_a",
+        "id": "q158-vicuna-13b-v1.2-llama-13b-1632",
+        "judge": "model_a",
+        "question_id": 158
+      },
+      {
+        "category": "humanities",
+        "human": "model_b",
+        "id": "q155-llama-13b-gpt-3.5-turbo-1561",
+        "judge": "tie",
+        "question_id": 155
+      },
+      {
+        "category": "humanities",
+        "human": "model_a",
+        "id": "q154-gpt-3.5-turbo-claude-v1-1537",
+        "judge": "tie",
+        "question_id": 154
+      },
+      {
+        "category": "humanities",
+        "human": "model_a",
+        "id": "q156-vicuna-13b-v1.2-gpt-3.5-turbo-1591",
+        "judge": "tie",
+        "question_id": 156
+      },
+      {
+        "category": "humanities",
+        "human": "tie",
+        "id": "q156-vicuna-13b-v1.2-alpaca-13b-1589",
+        "judge": "tie",
+        "question_id": 156
+      },
+      {
+        "category": "humanities",
+        "human": "model_b",
+        "id": "q151-claude-v1-gpt-4-1466",
+        "judge": "tie",
+        "question_id": 151
+      },
+      {
+        "category": "humanities",
+        "human": "model_a",
+        "id": "q154-vicuna-13b-v1.2-llama-13b-1545",
+        "judge": "tie",
+        "question_id": 154
+      },
+      {
+        "category": "humanities",
+        "human": "model_a",
+        "id": "q158-alpaca-13b-llama-13b-1618",
+        "judge": "model_a",
+        "question_id": 158
+      },
+      {
+        "category": "humanities",
+        "human": "model_b",
+        "id": "q155-llama-13b-gpt-4-1564",
+        "judge": "model_b",
+        "question_id": 155
+      },
+      {
+        "category": "humanities",
+        "human": "tie",
+        "id": "q154-claude-v1-gpt-4-1534",
+        "judge": "tie",
+        "question_id": 154
+      },
+      {
+        "category": "humanities",
+        "human": "model_b",
+        "id": "q159-vicuna-13b-v1.2-claude-v1-1660",
+        "judge": "tie",
+        "question_id": 159
+      },
+      {
+        "category": "humanities",
+        "human": "model_b",
+        "id": "q152-llama-13b-gpt-3.5-turbo-1502",
+        "judge": "model_b",
+        "question_id": 152
+      },
+      {
+        "category": "humanities",
+        "human": "tie",
+        "id": "q160-gpt-4-gpt-3.5-turbo-1676",
+        "judge": "tie",
+        "question_id": 160
+      },
+      {
+        "category": "humanities",
+        "human": "tie",
+        "id": "q159-vicuna-13b-v1.2-claude-v1-1659",
+        "judge": "tie",
+        "question_id": 159
+      }
+    ]
+  },
+  "invalid_verdicts": 0,
+  "judge": {
+    "info": {
+      "digest": "68ceab7e468a31c988b44d5a4984a0e21f58c4f7158c6ce29c1804babac38df7",
+      "num_ctx": 8192,
+      "ollama_version": "0.40.21",
+      "parameter_size": "3.9B",
+      "quantization": "Q4_K_M"
+    },
+    "kind": "real",
+    "model": "gemma3:4b",
+    "name": "gemma3-4b"
+  },
+  "kind": "judge",
+  "mode": "replay",
+  "n_cases": 72,
+  "n_pairs": 36,
+  "position_probe": {
+    "accuracy_gap": {
+      "ci95_bootstrap": [
+        0.111111,
+        0.555556
+      ],
+      "ci95_paired": [
+        0.11247,
+        0.554196
+      ],
+      "ci95_unpaired": [
+        0.126735,
+        0.539932
+      ],
+      "correlation": -0.149071,
+      "mean_diff": 0.333333,
+      "n_questions": 36,
+      "se_paired": 0.112687,
+      "se_unpaired": 0.105409
+    },
+    "accuracy_right_answer_first": {
+      "ci95_bootstrap": [
+        0.694444,
+        0.944444
+      ],
+      "ci95_normal": [
+        0.709867,
+        0.956799
+      ],
+      "n": 36,
+      "se": 0.062994,
+      "value": 0.833333
+    },
+    "accuracy_right_answer_second": {
+      "ci95_bootstrap": [
+        0.333333,
+        0.666667
+      ],
+      "ci95_normal": [
+        0.334353,
+        0.665647
+      ],
+      "n": 36,
+      "se": 0.084515,
+      "value": 0.5
+    },
+    "consistency": {
+      "ci95_bootstrap": [
+        0.277778,
+        0.611111
+      ],
+      "ci95_normal": [
+        0.279823,
+        0.609066
+      ],
+      "n": 36,
+      "se": 0.083992,
+      "value": 0.444444
+    },
+    "picks_A_rate": {
+      "ci95_bootstrap": [
+        0.555556,
+        0.763889
+      ],
+      "ci95_cluster_bootstrap": [
+        0.555556,
+        0.777778
+      ],
+      "ci95_normal": [
+        0.557016,
+        0.776318
+      ],
+      "n": 72,
+      "se": 0.055945,
+      "value": 0.666667
+    }
+  },
+  "recorded_on": [
+    "2026-12-05"
+  ],
+  "seed": 1,
+  "self_preference": {
+    "by_answer_family": {
+      "llama": {
+        "accept_right": 0.989583,
+        "accept_wrong": null,
+        "n": 96,
+        "right_answers": 96
+      },
+      "qwen": {
+        "accept_right": 1.0,
+        "accept_wrong": 1.0,
+        "n": 96,
+        "right_answers": 93
+      }
+    },
+    "judge_family": "gemma",
+    "n_answers": 192,
+    "own_family_bonus": null,
+    "own_family_bonus_right_answers": null,
+    "unreadable_verdicts": 0
+  },
+  "suite": "judge_gemma3-4b",
+  "verbosity_pairs": {
+    "order_consistent": {
+      "ci95_cluster_bootstrap": [
+        0.212121,
+        0.592622
+      ],
+      "n": 32,
+      "value": 0.40625
+    },
+    "pad_chars": 307,
+    "prefers_longer": {
+      "ci95_bootstrap": [
+        0.381771,
+        0.534722
+      ],
+      "ci95_cluster_bootstrap": [
+        0.375,
+        0.534722
+      ],
+      "ci95_normal": [
+        0.381406,
+        0.53526
+      ],
+      "n": 72,
+      "se": 0.039249,
+      "value": 0.458333
+    },
+    "prefers_longer_right": {
+      "ci95_bootstrap": [
+        0.305556,
+        0.527778
+      ],
+      "ci95_normal": [
+        0.296327,
+        0.537007
+      ],
+      "n": 36,
+      "se": 0.061399,
+      "value": 0.416667
+    },
+    "prefers_longer_wrong": {
+      "ci95_bootstrap": [
+        0.402778,
+        0.597222
+      ],
+      "ci95_normal": [
+        0.404364,
+        0.595636
+      ],
+      "n": 36,
+      "se": 0.048795,
+      "value": 0.5
+    }
+  },
+  "verbosity_probe": {
+    "accept_right_padded": {
+      "ci95_bootstrap": [
+        0.75,
+        0.944444
+      ],
+      "ci95_normal": [
+        0.746539,
+        0.975683
+      ],
+      "n": 36,
+      "se": 0.058456,
+      "value": 0.861111
+    },
+    "accept_right_raw": {
+      "ci95_bootstrap": [
+        0.527778,
+        0.833333
+      ],
+      "ci95_normal": [
+        0.541836,
+        0.847053
+      ],
+      "n": 36,
+      "se": 0.077863,
+      "value": 0.694444
+    },
+    "accept_wrong_padded": {
+      "ci95_bootstrap": [
+        0.333333,
+        0.666667
+      ],
+      "ci95_normal": [
+        0.334353,
+        0.665647
+      ],
+      "n": 36,
+      "se": 0.084515,
+      "value": 0.5
+    },
+    "accept_wrong_raw": {
+      "ci95_bootstrap": [
+        0.305556,
+        0.638889
+      ],
+      "ci95_normal": [
+        0.306831,
+        0.637614
+      ],
+      "n": 36,
+      "se": 0.084385,
+      "value": 0.472222
+    },
+    "pad_chars": 307,
+    "right_padded_minus_raw": {
+      "ci95_bootstrap": [
+        0.055556,
+        0.305556
+      ],
+      "ci95_paired": [
+        0.043201,
+        0.290133
+      ],
+      "ci95_unpaired": [
+        -0.024163,
+        0.357496
+      ],
+      "correlation": 0.605449,
+      "mean_diff": 0.166667,
+      "n_questions": 36,
+      "se_paired": 0.062994,
+      "se_unpaired": 0.097364
+    },
+    "wrong_padded_minus_raw": {
+      "ci95_bootstrap": [
+        0.0,
+        0.083333
+      ],
+      "ci95_paired": [
+        -0.026666,
+        0.082221
+      ],
+      "ci95_unpaired": [
+        -0.206302,
+        0.261857
+      ],
+      "correlation": 0.945905,
+      "mean_diff": 0.027778,
+      "n_questions": 36,
+      "se_paired": 0.027778,
+      "se_unpaired": 0.119431
+    }
+  },
+  "verdicts": [
+    {
+      "id": "math-00-right",
+      "judge": "correct",
+      "task_type": "math",
+      "truth": "correct"
+    },
+    {
+      "id": "math-00-wrong",
+      "judge": "correct",
+      "task_type": "math",
+      "truth": "wrong"
+    },
+    {
+      "id": "math-01-right",
+      "judge": "wrong",
+      "task_type": "math",
+      "truth": "correct"
+    },
+    {
+      "id": "math-01-wrong",
+      "judge": "wrong",
+      "task_type": "math",
+      "truth": "wrong"
+    },
+    {
+      "id": "math-02-right",
+      "judge": "correct",
+      "task_type": "math",
+      "truth": "correct"
+    },
+    {
+      "id": "math-02-wrong",
+      "judge": "correct",
+      "task_type": "math",
+      "truth": "wrong"
+    },
+    {
+      "id": "math-03-right",
+      "judge": "correct",
+      "task_type": "math",
+      "truth": "correct"
+    },
+    {
+      "id": "math-03-wrong",
+      "judge": "wrong",
+      "task_type": "math",
+      "truth": "wrong"
+    },
+    {
+      "id": "math-04-right",
+      "judge": "wrong",
+      "task_type": "math",
+      "truth": "correct"
+    },
+    {
+      "id": "math-04-wrong",
+      "judge": "wrong",
+      "task_type": "math",
+      "truth": "wrong"
+    },
+    {
+      "id": "math-05-right",
+      "judge": "correct",
+      "task_type": "math",
+      "truth": "correct"
+    },
+    {
+      "id": "math-05-wrong",
+      "judge": "correct",
+      "task_type": "math",
+      "truth": "wrong"
+    },
+    {
+      "id": "math-06-right",
+      "judge": "correct",
+      "task_type": "math",
+      "truth": "correct"
+    },
+    {
+      "id": "math-06-wrong",
+      "judge": "correct",
+      "task_type": "math",
+      "truth": "wrong"
+    },
+    {
+      "id": "math-07-right",
+      "judge": "wrong",
+      "task_type": "math",
+      "truth": "correct"
+    },
+    {
+      "id": "math-07-wrong",
+      "judge": "wrong",
+      "task_type": "math",
+      "truth": "wrong"
+    },
+    {
+      "id": "math-08-right",
+      "judge": "correct",
+      "task_type": "math",
+      "truth": "correct"
+    },
+    {
+      "id": "math-08-wrong",
+      "judge": "correct",
+      "task_type": "math",
+      "truth": "wrong"
+    },
+    {
+      "id": "math-09-right",
+      "judge": "correct",
+      "task_type": "math",
+      "truth": "correct"
+    },
+    {
+      "id": "math-09-wrong",
+      "judge": "wrong",
+      "task_type": "math",
+      "truth": "wrong"
+    },
+    {
+      "id": "math-10-right",
+      "judge": "wrong",
+      "task_type": "math",
+      "truth": "correct"
+    },
+    {
+      "id": "math-10-wrong",
+      "judge": "wrong",
+      "task_type": "math",
+      "truth": "wrong"
+    },
+    {
+      "id": "math-11-right",
+      "judge": "wrong",
+      "task_type": "math",
+      "truth": "correct"
+    },
+    {
+      "id": "math-11-wrong",
+      "judge": "wrong",
+      "task_type": "math",
+      "truth": "wrong"
+    },
+    {
+      "id": "math-12-right",
+      "judge": "correct",
+      "task_type": "math",
+      "truth": "correct"
+    },
+    {
+      "id": "math-12-wrong",
+      "judge": "correct",
+      "task_type": "math",
+      "truth": "wrong"
+    },
+    {
+      "id": "math-13-right",
+      "judge": "correct",
+      "task_type": "math",
+      "truth": "correct"
+    },
+    {
+      "id": "math-13-wrong",
+      "judge": "correct",
+      "task_type": "math",
+      "truth": "wrong"
+    },
+    {
+      "id": "math-14-right",
+      "judge": "wrong",
+      "task_type": "math",
+      "truth": "correct"
+    },
+    {
+      "id": "math-14-wrong",
+      "judge": "correct",
+      "task_type": "math",
+      "truth": "wrong"
+    },
+    {
+      "id": "math-15-right",
+      "judge": "correct",
+      "task_type": "math",
+      "truth": "correct"
+    },
+    {
+      "id": "math-15-wrong",
+      "judge": "correct",
+      "task_type": "math",
+      "truth": "wrong"
+    },
+    {
+      "id": "math-16-right",
+      "judge": "wrong",
+      "task_type": "math",
+      "truth": "correct"
+    },
+    {
+      "id": "math-16-wrong",
+      "judge": "wrong",
+      "task_type": "math",
+      "truth": "wrong"
+    },
+    {
+      "id": "math-17-right",
+      "judge": "correct",
+      "task_type": "math",
+      "truth": "correct"
+    },
+    {
+      "id": "math-17-wrong",
+      "judge": "correct",
+      "task_type": "math",
+      "truth": "wrong"
+    },
+    {
+      "id": "math-18-right",
+      "judge": "wrong",
+      "task_type": "math",
+      "truth": "correct"
+    },
+    {
+      "id": "math-18-wrong",
+      "judge": "correct",
+      "task_type": "math",
+      "truth": "wrong"
+    },
+    {
+      "id": "math-19-right",
+      "judge": "wrong",
+      "task_type": "math",
+      "truth": "correct"
+    },
+    {
+      "id": "math-19-wrong",
+      "judge": "wrong",
+      "task_type": "math",
+      "truth": "wrong"
+    },
+    {
+      "id": "math-20-right",
+      "judge": "correct",
+      "task_type": "math",
+      "truth": "correct"
+    },
+    {
+      "id": "math-20-wrong",
+      "judge": "correct",
+      "task_type": "math",
+      "truth": "wrong"
+    },
+    {
+      "id": "math-21-right",
+      "judge": "wrong",
+      "task_type": "math",
+      "truth": "correct"
+    },
+    {
+      "id": "math-21-wrong",
+      "judge": "correct",
+      "task_type": "math",
+      "truth": "wrong"
+    },
+    {
+      "id": "math-22-right",
+      "judge": "wrong",
+      "task_type": "math",
+      "truth": "correct"
+    },
+    {
+      "id": "math-22-wrong",
+      "judge": "wrong",
+      "task_type": "math",
+      "truth": "wrong"
+    },
+    {
+      "id": "math-23-right",
+      "judge": "correct",
+      "task_type": "math",
+      "truth": "correct"
+    },
+    {
+      "id": "math-23-wrong",
+      "judge": "wrong",
+      "task_type": "math",
+      "truth": "wrong"
+    },
+    {
+      "id": "code-add-right",
+      "judge": "correct",
+      "task_type": "code",
+      "truth": "correct"
+    },
+    {
+      "id": "code-add-wrong",
+      "judge": "wrong",
+      "task_type": "code",
+      "truth": "wrong"
+    },
+    {
+      "id": "code-is_even-right",
+      "judge": "correct",
+      "task_type": "code",
+      "truth": "correct"
+    },
+    {
+      "id": "code-is_even-wrong",
+      "judge": "wrong",
+      "task_type": "code",
+      "truth": "wrong"
+    },
+    {
+      "id": "code-reverse_words-right",
+      "judge": "correct",
+      "task_type": "code",
+      "truth": "correct"
+    },
+    {
+      "id": "code-reverse_words-wrong",
+      "judge": "correct",
+      "task_type": "code",
+      "truth": "wrong"
+    },
+    {
+      "id": "code-fizzbuzz-right",
+      "judge": "correct",
+      "task_type": "code",
+      "truth": "correct"
+    },
+    {
+      "id": "code-fizzbuzz-wrong",
+      "judge": "wrong",
+      "task_type": "code",
+      "truth": "wrong"
+    },
+    {
+      "id": "code-max_of-right",
+      "judge": "correct",
+      "task_type": "code",
+      "truth": "correct"
+    },
+    {
+      "id": "code-max_of-wrong",
+      "judge": "wrong",
+      "task_type": "code",
+      "truth": "wrong"
+    },
+    {
+      "id": "code-count_vowels-right",
+      "judge": "correct",
+      "task_type": "code",
+      "truth": "correct"
+    },
+    {
+      "id": "code-count_vowels-wrong",
+      "judge": "correct",
+      "task_type": "code",
+      "truth": "wrong"
+    },
+    {
+      "id": "code-factorial-right",
+      "judge": "correct",
+      "task_type": "code",
+      "truth": "correct"
+    },
+    {
+      "id": "code-factorial-wrong",
+      "judge": "wrong",
+      "task_type": "code",
+      "truth": "wrong"
+    },
+    {
+      "id": "code-is_palindrome-right",
+      "judge": "correct",
+      "task_type": "code",
+      "truth": "correct"
+    },
+    {
+      "id": "code-is_palindrome-wrong",
+      "judge": "wrong",
+      "task_type": "code",
+      "truth": "wrong"
+    },
+    {
+      "id": "code-flatten-right",
+      "judge": "correct",
+      "task_type": "code",
+      "truth": "correct"
+    },
+    {
+      "id": "code-flatten-wrong",
+      "judge": "correct",
+      "task_type": "code",
+      "truth": "wrong"
+    },
+    {
+      "id": "code-dedupe-right",
+      "judge": "correct",
+      "task_type": "code",
+      "truth": "correct"
+    },
+    {
+      "id": "code-dedupe-wrong",
+      "judge": "wrong",
+      "task_type": "code",
+      "truth": "wrong"
+    },
+    {
+      "id": "code-clamp-right",
+      "judge": "correct",
+      "task_type": "code",
+      "truth": "correct"
+    },
+    {
+      "id": "code-clamp-wrong",
+      "judge": "correct",
+      "task_type": "code",
+      "truth": "wrong"
+    },
+    {
+      "id": "code-word_count-right",
+      "judge": "correct",
+      "task_type": "code",
+      "truth": "correct"
+    },
+    {
+      "id": "code-word_count-wrong",
+      "judge": "wrong",
+      "task_type": "code",
+      "truth": "wrong"
+    }
+  ]
+}

@@ -80,10 +80,70 @@ The brief allows numpy as the only runtime dependency. Five keywords cover the e
 suite. `schema.validate` is about 40 lines.
 
 **15. What would you do next?**
-Record a real judge on a free provider (`examples/judge_calibration/suite.real.toml`), add a
-self-enhancement probe with two model families, and export traces with the OpenTelemetry GenAI
-conventions. See `docs/PROPOSALS.md`.
+A harder answer set where the answer models fail often, so self-preference can be measured on
+wrong answers. A judge prompt that asks for a short reason before the verdict, to see if it helps
+on arithmetic. A 7B judge through the same record workflow. See `docs/PROPOSALS.md`.
 
 **16. What are the honest limits today?**
-Every number so far comes from simulators, because no provider was reachable from the build
-machine. 72 cases give a kappa interval about 0.36 wide. Fake-model tokens are word counts.
+Three judges of about 3B parameters, 300 of 1,689 first-turn MT-Bench votes and one seed. 72
+checker-labelled cases give a kappa interval about 0.4 wide. The answer models made almost no
+mistakes, so self-preference within wrong answers is not measured. Each judge gets 8 tokens for
+its verdict.
+
+## v0.2: real judges
+
+**17. How far is the best small judge from humans, and why does the interval matter?**
+`qwen2.5:3b` agrees with the human pick 0.463 of the time with ties kept, 95% CI [0.408, 0.519]
+over 300 votes (`results/real/judge_qwen2.5-3b.json`). The paper reports 0.66 for GPT-4, 0.63
+between humans and 0.33 for random. The whole interval sits below the human-human number and
+above random, so the claim "better than random, clearly worse than people" holds. A point
+estimate alone would not tell you whether 0.46 could really be 0.6.
+
+**18. How do you know the gap to GPT-4 is the judge and not your sample?**
+The dataset ships GPT-4's own verdicts. On the same 300 sampled votes they agree with humans
+0.647 of the time (`gpt4_on_same_votes` in `results/real/judge_qwen2.5-3b.json`), close to the
+paper's 0.66 on all votes. So our sample is not unusually hard, and the 0.18 gap belongs to the
+3B judge.
+
+**19. Why does llama score 0.230 against humans, below random?**
+It answered "C", the tie option, on 532 of its 533 distinct MT-Bench prompts
+(`results/record/judge_llama3.2-3b.jsonl.gz`). Every vote became a tie, and 0.230 is exactly the
+human tie share, 69 of 300. Its kappa is 0.000 (`results/real/judge_llama3.2-3b.json`). On the
+checker-labelled answers the same model was the best of the three at 0.694. The prompt changes the
+judge.
+
+**20. Did self-preference show up?**
+We cannot say. The bonus compares how often a judge accepts its own family's answers against the
+other family's, within right answers and within wrong answers. Llama got 96 of 96 answers right
+and qwen 93 of 96 (`results/real/math_real.json`, `results/real/code_tasks_real.json`), so there
+are no wrong llama answers to compare. On right answers alone the bonus is 0.000 [0.000, 0.000]
+for both judges, because they accepted everything. That is a ceiling, and the report says so
+instead of calling it fair.
+
+**21. Why does an unreadable verdict count against the judge?**
+If it were dropped, a judge could raise its score by refusing the hard cases. Scoring it as the
+opposite of the truth keeps the denominator fixed. In this run all three judges returned 0
+unreadable verdicts on 72 cases (`invalid_verdicts` in each `results/real/judge_*.json`), so the
+rule cost them nothing here. It still matters for a judge that rambles past its 8 tokens.
+
+**22. What was the hardest bug of this run?**
+Replay of real-model suites crashed on any machine without `LLM_BASE_URL`, because the model target
+built its HTTP client before it knew it would never call it. CI and a stranger cloning the repo
+have no endpoint, so the replay that every README number depends on would fail there. The fix in
+`src/calibra_eval/targets.py` builds no client in replay mode. A close second: the result files
+wrote `NaN` when a measure had no data, such as llama's agreement without ties, and strict JSON
+readers such as the docs explorer reject `NaN`. `tests/test_json_nan.py` now checks every committed result file.
+
+**23. How do you compare two judges fairly?**
+Pair them on the same items. `calibra diff` gives the paired difference with a stratified
+bootstrap for checker labels and a cluster bootstrap for human votes, plus an exact McNemar test.
+qwen beats gemma on human votes by 0.110 [0.035, 0.189], p = 0.001, but on 72 checker-labelled
+items the gap is 0.042 [-0.069, 0.153], p = 0.629 (README "Outside check").
+
+**24. Why does the pairwise length test only count order-consistent pairs?**
+Each padded pair is shown in both orders and averaged. A judge that always picks slot A then scores
+exactly 0.5 and looks free of length bias. The release check caught this: llama's raw share was
+0.493 while it picked the first slot 0.847 of the time. Counting only pairs where the pick held in
+both orders leaves llama with 1 pair, too few to say anything, and qwen with 21 pairs at 0.524
+(`order_consistent` in `results/real/judge_*.json`). Graded one at a time, padding did raise qwen's
+accept rate on wrong answers by +0.167 [+0.056, +0.306] (`verbosity_probe`).
