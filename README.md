@@ -256,4 +256,4 @@ MIT licensed. See [LICENSE](LICENSE).
 - [tracefault](https://github.com/shreyas-tech7/tracefault): which agent runs went wrong, and why?
 - [calibra-eval](https://github.com/shreyas-tech7/calibra-eval): how far can you trust the judge that grades your evals?
 
-More from the owner: [shreyas-tech7](https://github.com/shreyas-tech7).
+Part of the Agent Systems Lab by [shreyas-tech7](https://github.com/shreyas-tech7). Related: [deskbench](https://github.com/shreyas-tech7/deskbench), [skilltest](https://github.com/shreyas-tech7/skilltest).
