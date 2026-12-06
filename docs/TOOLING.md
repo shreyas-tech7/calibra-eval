@@ -36,8 +36,10 @@ uv run --no-project --with inspect_ai==0.3.295 --with numpy python scripts/check
 .venv/bin/mutmut results
 ```
 
-The score is in the README. Surviving mutants are listed in `docs/build/v2/mutmut.md` with a note
-on each.
+Run the same for `judge.py` and `human.py`, then `python scripts/mutmut_report.py` with each saved
+`.mutmut-cache`. The score is in the README and the surviving lines are listed in
+`docs/build/v2/mutmut.md`. Most are prompt text, which only the committed fixtures pin, and report
+keys. Run mutmut in a copy of the repo, because it edits files in place.
 
 ## Every action is pinned
 

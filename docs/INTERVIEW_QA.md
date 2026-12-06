@@ -90,6 +90,8 @@ checker-labelled set has 72 cases, so its intervals are wide. Every wrong answer
 self-preference is arithmetic. Each judge gets 8 tokens for its verdict, and no human has checked
 any real-model output.
 
+## v0.2: real judges
+
 **17. How far is the best small judge from humans, and why does the interval matter?**
 `qwen2.5:7b` agrees with the human pick 0.580 of the time with ties kept, 95% CI [0.522, 0.636]
 over 400 votes (`results/real/judge_qwen2.5-7b.json`). The paper reports 0.66 for GPT-4, 0.63

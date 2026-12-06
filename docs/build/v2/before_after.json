@@ -18,7 +18,7 @@
   {
    "measure": "Mutation score",
    "v0.1": "no mutmut run",
-   "v0.2": "judge.py and human.py (verdict parsers) 261 of 343 (76%), stats.py (kappa and bootstrap) 225 of 237 (95%)"
+   "v0.2": "judge.py and human.py (verdict parsers) 293 of 393 (75%), stats.py (kappa and bootstrap) 224 of 237 (95%)"
   },
   {
    "measure": "Real-model runs",

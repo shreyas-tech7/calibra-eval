@@ -110,7 +110,7 @@ Best judge against the runner-up, paired on the same items:
 - human votes (with ties): `qwen2.5:7b` minus `qwen2.5:3b` = +0.092, 95% CI [0.014, 0.173] (cluster bootstrap), exact McNemar p = 0.005 on 400 paired items.
 <!-- calibra:real-human:end -->
 
-The paper's GPT-4 row uses a much larger judge on all first-turn votes. The dataset's own GPT-4 verdicts on our sampled votes are in the table too, so the gap between our sample and the paper's full set can be read directly.
+The likely reason for the gap to GPT-4 is the size of the judge, not the sample: the dataset's own GPT-4 verdicts on our sampled votes are in the table and sit close to the paper's number.
 
 ### Tricky pairs
 
@@ -172,7 +172,7 @@ What changed from v0.1 to v0.2, measured by `scripts/measure_engineering.py`. Th
 | Tests | 103 passed | 270 passed |
 | Line coverage on src/ | 93% | 95% |
 | mypy --strict src/ | 142 errors | clean |
-| Mutation score | no mutmut run | judge.py and human.py (verdict parsers) 261 of 343 (76%), stats.py (kappa and bootstrap) 225 of 237 (95%) |
+| Mutation score | no mutmut run | judge.py and human.py (verdict parsers) 293 of 393 (75%), stats.py (kappa and bootstrap) 224 of 237 (95%) |
 | Real-model runs | none | 4 judges recorded |
 | Headline number | fake judge agreement with checker labels | qwen2.5:7b agreement with MT-Bench humans 0.580 |
 <!-- calibra:before-after:end -->
