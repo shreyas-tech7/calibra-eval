@@ -37,8 +37,12 @@ def build(n: int = 80, seed: int = 7) -> list[dict]:
 HARD_TIERS = [("{a} * {b} - {c}", (13, 99), (13, 99)),
               ("{a} * {b} + {c}", (103, 999), (13, 99)),
               ("{a} * {b} - {c} * {d}", (13, 99), (13, 99))]
-# The last integer on the "Final answer" line, with or without thousands commas.
-HARD_PATTERN = r"(?m)Final answer:[^\n]*?(-?\d[\d,]*)[^\d\n]*$"
+# The number given as the final answer: after the label (any case, maybe bold or on the next line),
+# after any "a + b =" working, with or without thousands commas, "$", \boxed{} or a trailing ".0".
+HARD_PATTERN = (r"(?i)final answer\**(?:\s*:|\s+is\b)[\s*]*"
+                r"(?:(?:\\times|\\cdot|[-+*/×·x()\d\s,{}$])*=[\s*]*)*"
+                r"(?:\$|\\boxed\{|\\\(|[\s*])*"
+                r"(-?\d(?:\d|,\d|\{,\}\d)*)(?:\.0+)?(?!\d|[.,]\d|\{,\}|\s*=)")
 
 
 def build_hard(n: int = 80, seed: int = 11) -> list[dict]:

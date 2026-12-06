@@ -5,6 +5,8 @@ import json
 from collections import Counter
 from pathlib import Path
 
+import pytest
+
 from calibra_eval import targets
 from calibra_eval.checkers import check
 from calibra_eval.fake import safe_eval
@@ -54,3 +56,25 @@ def test_judge_suite_scores_tricky_pairs(tmp_path, monkeypatch):
     assert res["tricky_pairs"]["n_votes"] == 2
     assert res["tricky_pairs"]["agreement_with_ties"]["value"] == 0.5  # "C" matches only the tie
     assert "human_agreement" not in res
+
+
+HARD = {"type": "regex", "pattern": brc.HARD_PATTERN, "ignore_commas": True}
+
+
+@pytest.mark.parametrize("output", [
+    "Final answer: 54861", "**Final answer**: 54861", "**Final answer:** 54861", "Final Answer: 54861",
+    "Final answer:\n54861", "Final answer: 54{,}861", "Final answer: 54,861.", "Final answer: 54861.0",
+    "Final answer: 54861 (from 54824 plus 37)", "Final answer: 247 * 222 + 27 = 54861",
+    "Final answer: $\\boxed{54861}$", "The final answer is 54861.",
+])
+def test_hard_pattern_accepts_the_ways_a_right_answer_is_written(output):
+    """Broken case: a right answer graded wrong turns into a false self-preference label."""
+    assert check(HARD, output, "54861").passed
+
+
+@pytest.mark.parametrize("output", [
+    "Final answer: 54862", "Final answer: 54861.5", "Final answer: 861", "Final answer: 5486",
+    "54861", "Final answer: 54861 = 54860", "Final answer: unknown\nScratch: 54861",
+])
+def test_hard_pattern_rejects_wrong_or_missing_answers(output):
+    assert not check(HARD, output, "54861").passed
