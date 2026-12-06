@@ -68,14 +68,20 @@ def judges_of(results: list[dict[str, Any]]) -> list[dict[str, Any]]:
     return [r for r in results if r["kind"] == "judge" and r["judge"]["kind"] != "fake"]
 
 
+def _unreadable(r: dict[str, Any]) -> str:
+    """Rate over every checker-label call: each case raw and padded, then six paired calls per pair."""
+    calls = 2 * r["n_cases"] + 6 * r["n_pairs"]
+    return f"{r['invalid_verdicts'] / calls:.3f} ({r['invalid_verdicts']} of {calls})"
+
+
 def judge_table(judges: list[dict[str, Any]]) -> str:
     head = ["Judge", "Family", "Cases", "Agreement (95% CI)", "Cohen's kappa (95% CI)",
-            "Unreadable verdicts", "Source"]
+            "Unreadable verdict rate", "Source"]
     rows = []
     for r in judges:
         cal = r["calibration"]
         rows.append([f"`{r['judge']['model']}`", family(r["judge"]["model"]), str(r["n_cases"]),
-                     _vc(cal["agreement"]), _vc(cal["kappa"]), str(r["invalid_verdicts"]), _link(r)])
+                     _vc(cal["agreement"]), _vc(cal["kappa"]), _unreadable(r), _link(r)])
     return md_table(head, rows)
 
 

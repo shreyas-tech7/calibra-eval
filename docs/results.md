@@ -28,11 +28,11 @@ Best judge against the runner-up, paired on the same items:
 
 ### Real judges against checker labels
 
-| Judge | Family | Cases | Agreement (95% CI) | Cohen's kappa (95% CI) | Unreadable verdicts | Source |
+| Judge | Family | Cases | Agreement (95% CI) | Cohen's kappa (95% CI) | Unreadable verdict rate | Source |
 | --- | --- | --- | --- | --- | --- | --- |
-| `gemma3:4b` | gemma | 72 | 0.611 [0.500, 0.722] | 0.222 [-0.007, 0.441] | 0 | [judge_gemma3-4b.json](https://github.com/shreyas-tech7/calibra-eval/blob/main/results/real/judge_gemma3-4b.json) |
-| `llama3.2:3b` | llama | 72 | 0.694 [0.597, 0.806] | 0.389 [0.191, 0.587] | 0 | [judge_llama3.2-3b.json](https://github.com/shreyas-tech7/calibra-eval/blob/main/results/real/judge_llama3.2-3b.json) |
-| `qwen2.5:3b` | qwen | 72 | 0.653 [0.542, 0.764] | 0.306 [0.083, 0.521] | 0 | [judge_qwen2.5-3b.json](https://github.com/shreyas-tech7/calibra-eval/blob/main/results/real/judge_qwen2.5-3b.json) |
+| `gemma3:4b` | gemma | 72 | 0.611 [0.500, 0.722] | 0.222 [-0.007, 0.441] | 0.000 (0 of 360) | [judge_gemma3-4b.json](https://github.com/shreyas-tech7/calibra-eval/blob/main/results/real/judge_gemma3-4b.json) |
+| `llama3.2:3b` | llama | 72 | 0.694 [0.597, 0.806] | 0.389 [0.191, 0.587] | 0.000 (0 of 360) | [judge_llama3.2-3b.json](https://github.com/shreyas-tech7/calibra-eval/blob/main/results/real/judge_llama3.2-3b.json) |
+| `qwen2.5:3b` | qwen | 72 | 0.653 [0.542, 0.764] | 0.306 [0.083, 0.521] | 0.000 (0 of 360) | [judge_qwen2.5-3b.json](https://github.com/shreyas-tech7/calibra-eval/blob/main/results/real/judge_qwen2.5-3b.json) |
 
 ### Bias table
 

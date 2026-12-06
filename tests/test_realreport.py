@@ -14,7 +14,7 @@ def judge(model, s1, picks_a=(0.5, 0.4, 0.6), longer=(0.7, 0.6, 0.8), bonus=(0.1
               "human": "model_a", "judge": "model_a" if i < 3 else "model_b"} for i in range(4)]
     return {
         "kind": "judge", "suite": f"judge_{model}", "_file": f"results/real/judge_{model}.json",
-        "judge": {"model": model, "kind": "local"}, "n_cases": 72, "invalid_verdicts": 1,
+        "judge": {"model": model, "kind": "local"}, "n_cases": 72, "n_pairs": 36, "invalid_verdicts": 9,
         "calibration": {"agreement": prop(0.8, 0.7, 0.9), "kappa": prop(0.6, 0.4, 0.75)},
         "verdicts": [{"id": f"c{i}", "task_type": "math", "truth": "correct",
                       "judge": "correct" if i % 2 else "wrong"} for i in range(6)],
@@ -142,3 +142,10 @@ def test_gap_line_states_the_gap_to_the_paper():
     assert "-0.200 against GPT-4 pair vs human (whole interval below it)" in line
     assert "-0.170 against Human vs human (whole interval below it)" in line
     assert rr.gap_line([judge("qwen2.5:3b", 0.46)], None) == ""
+
+
+def test_judge_table_shows_the_unreadable_rate_over_every_checker_label_call():
+    """Broken case: a bare count hides that 9 means 9 of 360 calls (72 raw, 72 padded, 216 paired)."""
+    table = rr.judge_table([judge("m", 0.5)])
+    assert "Unreadable verdict rate" in table
+    assert "0.025 (9 of 360)" in table
