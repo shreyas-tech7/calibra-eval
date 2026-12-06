@@ -15,6 +15,7 @@ from .canon import canonical_json, sha256_hex
 from .cost import summarize_calls
 from .stats import pass_at_k_summary, proportion_summary
 
+TARGET = "model"  # one name for every imported log, so two models on one task pair up in `diff`
 PASS_STRINGS = {"C": True, "I": False, "P": False, "N": False, "yes": True, "no": False,
                 "true": True, "false": False}
 SCORER = "calibra"
@@ -38,6 +39,12 @@ def _read_log(path: Path) -> dict[str, Any]:
     log = json.loads(raw)
     if not isinstance(log, dict) or "eval" not in log or not log.get("samples"):
         raise ValueError(f"{path.name} is not an Inspect eval log with samples")
+    if log.get("status", "success") != "success":
+        raise ValueError(f"{path.name} did not finish (status {log['status']}). Its pass rate would only "
+                         "cover the samples that ran")
+    total = (log.get("results") or {}).get("total_samples")
+    if total and len(log["samples"]) < total:
+        raise ValueError(f"{path.name} holds {len(log['samples'])} of {total} samples")
     return log
 
 
@@ -87,7 +94,7 @@ def import_log(path: str | Path, scorer: str | None = None, seed: int = 1,
         "recorded_on": [str(spec["created"])[:10]] if spec.get("created") else [],
         "unscored": unscored,
         "targets": [{
-            "name": model,
+            "name": TARGET,
             "model": model,
             "model_kind": "imported",
             "model_info": None,
@@ -96,7 +103,7 @@ def import_log(path: str | Path, scorer: str | None = None, seed: int = 1,
             "cost": summarize_calls(calls, model, len(calls), None),
         }],
         "paired": None,
-        "cases": [{"id": c, model: f"{hits[c]}/{totals[c]}"} for c in cases],
+        "cases": [{"id": c, TARGET: f"{hits[c]}/{totals[c]}"} for c in cases],
     }
 
 
@@ -133,7 +140,8 @@ def export_log(result: dict[str, Any], which: str = "checker", target: str | Non
     per log, one epoch per sample."""
     if result.get("kind") == "judge":
         model = result["judge"]["model"]
-        model = model if "/" in model or model.startswith("fake:") else f"ollama/{model}"
+        if (result["judge"].get("info") or {}).get("ollama_version") and "/" not in model:
+            model = f"ollama/{model}"
         task = f"{result['suite']}_{which}"
         samples = _judge_samples(result, which)
     elif result.get("kind") == "eval":

@@ -129,6 +129,13 @@ def diff_evals(a: dict[str, Any], b: dict[str, Any], target_a: str | None = None
     return out
 
 
+def _eval_label(r: dict[str, Any]) -> str:
+    text = f"{r.get('suite')} (seed {r.get('seed')})"
+    if r.get("mode") == "imported":  # the target is always called "model", so name the model here
+        text += f", {r['targets'][0]['model']}"
+    return text
+
+
 def diff_results(a: dict[str, Any], b: dict[str, Any], target_a: str | None = None,
                  target_b: str | None = None, seed: int = 1, n_boot: int = 2000) -> dict[str, Any]:
     if a.get("kind") != b.get("kind"):
@@ -138,8 +145,7 @@ def diff_results(a: dict[str, Any], b: dict[str, Any], target_a: str | None = No
         label_a, label_b = _judge_label(a), _judge_label(b)
     else:
         rows = diff_evals(a, b, target_a, target_b, seed, n_boot)
-        label_a = f"{a.get('suite')} (seed {a.get('seed')})"
-        label_b = f"{b.get('suite')} (seed {b.get('seed')})"
+        label_a, label_b = _eval_label(a), _eval_label(b)
     if not rows:
         raise ValueError("the two files share no items to compare")
     return {"kind": a.get("kind"), "a": label_a, "b": label_b, "comparisons": rows}

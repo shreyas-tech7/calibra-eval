@@ -70,8 +70,11 @@ def cmd_card(args: argparse.Namespace) -> int:
 def cmd_import_inspect(args: argparse.Namespace) -> int:
     from .inspect_io import import_log
 
-    write_json(_round(import_log(args.log, args.scorer, args.seed)), args.out)
-    print(f"wrote {args.out}")
+    res = import_log(args.log, args.scorer, args.seed)
+    write_json(_round(res), args.out)
+    n = res["unscored"]
+    note = f", {n} unscored sample{'' if n == 1 else 's'} counted as a failure{'' if n == 1 else ' each'}"
+    print(f"wrote {args.out}{note if n else ''}")
     return 0
 
 
