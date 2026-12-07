@@ -1,11 +1,11 @@
-Session: running since 2026-12-06T01:24:45Z
+Session: idle
 
 | Phase | Name | State | Date |
 | --- | --- | --- | --- |
 | A | Real numbers | done | 2026-12-06 |
 | B | Depth and outside check | done | 2026-12-06 |
 | C | Ship | done | 2026-12-06 |
-| D | Prove and polish | in progress | 2026-12-06 |
+| D | Prove and polish | done | 2026-12-06 |
 
 # Progress (v2)
 
@@ -24,7 +24,9 @@ Branch: `upgrade/v2`. Started 2026-12-05.
 - Docs, write-up, interview answers and demo rewritten for four judges and 400 votes.
 - Phase A done: S01, P01 and P02 pass.
 - Phases B and C done: S02 to S10 and P03 to P10 pass. Draft pull request #9 opened. Its eval comment ran.
-- Phase D: S11 and P11 pass. The release check (section 11) and S12 are next.
+- Phase D: S11 and P11 pass. Release check done: two fresh reviewers (full diff, outside check), gitleaks history, pip-audit, ruff S, actionlint, zizmor and the link checker. Fixes: easy arithmetic grader, `calibra diff` shortcut, wording. PR #9 marked ready.
+
+All phases done.
 
 ## First pass (2026-12-05, earlier prompt)
 

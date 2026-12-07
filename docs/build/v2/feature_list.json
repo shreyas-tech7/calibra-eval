@@ -146,7 +146,7 @@
       "head -1 docs/handoff/COWORK_PROMPT.md | grep -n 'AGENTS.md'",
       "gh api 'repos/shreyas-tech7/calibra-eval/pulls?head=shreyas-tech7:upgrade/v2&state=open' --jq '.[0].draft' | grep -x false"
     ],
-    "passes": false
+    "passes": true
   },
   {
     "id": "P01",

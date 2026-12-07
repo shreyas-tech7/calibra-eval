@@ -24,7 +24,7 @@ Open https://github.com/shreyas-tech7/calibra-eval/actions after the merge.
 
 - **CodeQL** and **Scorecard** have not run on `main` yet. Both start on the push to `main` and then weekly. Check that both are green.
 - **docs** should deploy the site (step 2).
-- **record** ran on the branch as runs `v2-1` and `v2-2` (see `status.json` under `results/record/`). It does not run again on merge. It only starts when `examples/real/record_request.json` changes or when you start it by hand.
+- **record** ran on the branch as runs `v2-1` and `v2-2` (see `status.json` under `results/record/`). Run `v2-2` shows red in the Actions tab: every shard succeeded, but its last job could not push, so the session committed the results from the run's artifacts (see `docs/build/v2/DECISIONS.md`). It does not run again on merge. It only starts when `examples/real/record_request.json` changes or when you start it by hand.
 
 ## 4. Spot-check 20 labeled cases
 
