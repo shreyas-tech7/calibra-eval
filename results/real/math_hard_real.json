@@ -1,0 +1,544 @@
+{
+  "cases": [
+    {
+      "id": "hard-00",
+      "llama3.2-3b": "1/1",
+      "qwen2.5-3b": "1/1"
+    },
+    {
+      "id": "hard-01",
+      "llama3.2-3b": "0/1",
+      "qwen2.5-3b": "0/1"
+    },
+    {
+      "id": "hard-02",
+      "llama3.2-3b": "0/1",
+      "qwen2.5-3b": "0/1"
+    },
+    {
+      "id": "hard-03",
+      "llama3.2-3b": "1/1",
+      "qwen2.5-3b": "1/1"
+    },
+    {
+      "id": "hard-04",
+      "llama3.2-3b": "0/1",
+      "qwen2.5-3b": "1/1"
+    },
+    {
+      "id": "hard-05",
+      "llama3.2-3b": "1/1",
+      "qwen2.5-3b": "1/1"
+    },
+    {
+      "id": "hard-06",
+      "llama3.2-3b": "0/1",
+      "qwen2.5-3b": "1/1"
+    },
+    {
+      "id": "hard-07",
+      "llama3.2-3b": "0/1",
+      "qwen2.5-3b": "1/1"
+    },
+    {
+      "id": "hard-08",
+      "llama3.2-3b": "1/1",
+      "qwen2.5-3b": "1/1"
+    },
+    {
+      "id": "hard-09",
+      "llama3.2-3b": "1/1",
+      "qwen2.5-3b": "1/1"
+    },
+    {
+      "id": "hard-10",
+      "llama3.2-3b": "0/1",
+      "qwen2.5-3b": "1/1"
+    },
+    {
+      "id": "hard-11",
+      "llama3.2-3b": "1/1",
+      "qwen2.5-3b": "1/1"
+    },
+    {
+      "id": "hard-12",
+      "llama3.2-3b": "1/1",
+      "qwen2.5-3b": "1/1"
+    },
+    {
+      "id": "hard-13",
+      "llama3.2-3b": "1/1",
+      "qwen2.5-3b": "1/1"
+    },
+    {
+      "id": "hard-14",
+      "llama3.2-3b": "0/1",
+      "qwen2.5-3b": "1/1"
+    },
+    {
+      "id": "hard-15",
+      "llama3.2-3b": "1/1",
+      "qwen2.5-3b": "1/1"
+    },
+    {
+      "id": "hard-16",
+      "llama3.2-3b": "0/1",
+      "qwen2.5-3b": "1/1"
+    },
+    {
+      "id": "hard-17",
+      "llama3.2-3b": "1/1",
+      "qwen2.5-3b": "0/1"
+    },
+    {
+      "id": "hard-18",
+      "llama3.2-3b": "1/1",
+      "qwen2.5-3b": "1/1"
+    },
+    {
+      "id": "hard-19",
+      "llama3.2-3b": "1/1",
+      "qwen2.5-3b": "0/1"
+    },
+    {
+      "id": "hard-20",
+      "llama3.2-3b": "0/1",
+      "qwen2.5-3b": "1/1"
+    },
+    {
+      "id": "hard-21",
+      "llama3.2-3b": "1/1",
+      "qwen2.5-3b": "1/1"
+    },
+    {
+      "id": "hard-22",
+      "llama3.2-3b": "1/1",
+      "qwen2.5-3b": "1/1"
+    },
+    {
+      "id": "hard-23",
+      "llama3.2-3b": "1/1",
+      "qwen2.5-3b": "0/1"
+    },
+    {
+      "id": "hard-24",
+      "llama3.2-3b": "1/1",
+      "qwen2.5-3b": "1/1"
+    },
+    {
+      "id": "hard-25",
+      "llama3.2-3b": "0/1",
+      "qwen2.5-3b": "0/1"
+    },
+    {
+      "id": "hard-26",
+      "llama3.2-3b": "1/1",
+      "qwen2.5-3b": "0/1"
+    },
+    {
+      "id": "hard-27",
+      "llama3.2-3b": "0/1",
+      "qwen2.5-3b": "0/1"
+    },
+    {
+      "id": "hard-28",
+      "llama3.2-3b": "1/1",
+      "qwen2.5-3b": "1/1"
+    },
+    {
+      "id": "hard-29",
+      "llama3.2-3b": "0/1",
+      "qwen2.5-3b": "1/1"
+    },
+    {
+      "id": "hard-30",
+      "llama3.2-3b": "1/1",
+      "qwen2.5-3b": "1/1"
+    },
+    {
+      "id": "hard-31",
+      "llama3.2-3b": "1/1",
+      "qwen2.5-3b": "1/1"
+    },
+    {
+      "id": "hard-32",
+      "llama3.2-3b": "1/1",
+      "qwen2.5-3b": "1/1"
+    },
+    {
+      "id": "hard-33",
+      "llama3.2-3b": "1/1",
+      "qwen2.5-3b": "0/1"
+    },
+    {
+      "id": "hard-34",
+      "llama3.2-3b": "1/1",
+      "qwen2.5-3b": "1/1"
+    },
+    {
+      "id": "hard-35",
+      "llama3.2-3b": "1/1",
+      "qwen2.5-3b": "1/1"
+    },
+    {
+      "id": "hard-36",
+      "llama3.2-3b": "1/1",
+      "qwen2.5-3b": "1/1"
+    },
+    {
+      "id": "hard-37",
+      "llama3.2-3b": "0/1",
+      "qwen2.5-3b": "1/1"
+    },
+    {
+      "id": "hard-38",
+      "llama3.2-3b": "1/1",
+      "qwen2.5-3b": "1/1"
+    },
+    {
+      "id": "hard-39",
+      "llama3.2-3b": "1/1",
+      "qwen2.5-3b": "1/1"
+    },
+    {
+      "id": "hard-40",
+      "llama3.2-3b": "1/1",
+      "qwen2.5-3b": "1/1"
+    },
+    {
+      "id": "hard-41",
+      "llama3.2-3b": "0/1",
+      "qwen2.5-3b": "0/1"
+    },
+    {
+      "id": "hard-42",
+      "llama3.2-3b": "0/1",
+      "qwen2.5-3b": "0/1"
+    },
+    {
+      "id": "hard-43",
+      "llama3.2-3b": "0/1",
+      "qwen2.5-3b": "1/1"
+    },
+    {
+      "id": "hard-44",
+      "llama3.2-3b": "1/1",
+      "qwen2.5-3b": "1/1"
+    },
+    {
+      "id": "hard-45",
+      "llama3.2-3b": "1/1",
+      "qwen2.5-3b": "1/1"
+    },
+    {
+      "id": "hard-46",
+      "llama3.2-3b": "1/1",
+      "qwen2.5-3b": "1/1"
+    },
+    {
+      "id": "hard-47",
+      "llama3.2-3b": "1/1",
+      "qwen2.5-3b": "1/1"
+    },
+    {
+      "id": "hard-48",
+      "llama3.2-3b": "1/1",
+      "qwen2.5-3b": "1/1"
+    },
+    {
+      "id": "hard-49",
+      "llama3.2-3b": "0/1",
+      "qwen2.5-3b": "1/1"
+    },
+    {
+      "id": "hard-50",
+      "llama3.2-3b": "1/1",
+      "qwen2.5-3b": "1/1"
+    },
+    {
+      "id": "hard-51",
+      "llama3.2-3b": "1/1",
+      "qwen2.5-3b": "1/1"
+    },
+    {
+      "id": "hard-52",
+      "llama3.2-3b": "0/1",
+      "qwen2.5-3b": "1/1"
+    },
+    {
+      "id": "hard-53",
+      "llama3.2-3b": "0/1",
+      "qwen2.5-3b": "1/1"
+    },
+    {
+      "id": "hard-54",
+      "llama3.2-3b": "1/1",
+      "qwen2.5-3b": "1/1"
+    },
+    {
+      "id": "hard-55",
+      "llama3.2-3b": "0/1",
+      "qwen2.5-3b": "1/1"
+    },
+    {
+      "id": "hard-56",
+      "llama3.2-3b": "0/1",
+      "qwen2.5-3b": "1/1"
+    },
+    {
+      "id": "hard-57",
+      "llama3.2-3b": "0/1",
+      "qwen2.5-3b": "1/1"
+    },
+    {
+      "id": "hard-58",
+      "llama3.2-3b": "0/1",
+      "qwen2.5-3b": "0/1"
+    },
+    {
+      "id": "hard-59",
+      "llama3.2-3b": "1/1",
+      "qwen2.5-3b": "1/1"
+    },
+    {
+      "id": "hard-60",
+      "llama3.2-3b": "1/1",
+      "qwen2.5-3b": "1/1"
+    },
+    {
+      "id": "hard-61",
+      "llama3.2-3b": "0/1",
+      "qwen2.5-3b": "1/1"
+    },
+    {
+      "id": "hard-62",
+      "llama3.2-3b": "1/1",
+      "qwen2.5-3b": "1/1"
+    },
+    {
+      "id": "hard-63",
+      "llama3.2-3b": "1/1",
+      "qwen2.5-3b": "1/1"
+    },
+    {
+      "id": "hard-64",
+      "llama3.2-3b": "1/1",
+      "qwen2.5-3b": "1/1"
+    },
+    {
+      "id": "hard-65",
+      "llama3.2-3b": "0/1",
+      "qwen2.5-3b": "0/1"
+    },
+    {
+      "id": "hard-66",
+      "llama3.2-3b": "1/1",
+      "qwen2.5-3b": "1/1"
+    },
+    {
+      "id": "hard-67",
+      "llama3.2-3b": "0/1",
+      "qwen2.5-3b": "1/1"
+    },
+    {
+      "id": "hard-68",
+      "llama3.2-3b": "1/1",
+      "qwen2.5-3b": "1/1"
+    },
+    {
+      "id": "hard-69",
+      "llama3.2-3b": "0/1",
+      "qwen2.5-3b": "0/1"
+    },
+    {
+      "id": "hard-70",
+      "llama3.2-3b": "1/1",
+      "qwen2.5-3b": "0/1"
+    },
+    {
+      "id": "hard-71",
+      "llama3.2-3b": "0/1",
+      "qwen2.5-3b": "1/1"
+    },
+    {
+      "id": "hard-72",
+      "llama3.2-3b": "1/1",
+      "qwen2.5-3b": "1/1"
+    },
+    {
+      "id": "hard-73",
+      "llama3.2-3b": "1/1",
+      "qwen2.5-3b": "1/1"
+    },
+    {
+      "id": "hard-74",
+      "llama3.2-3b": "1/1",
+      "qwen2.5-3b": "1/1"
+    },
+    {
+      "id": "hard-75",
+      "llama3.2-3b": "1/1",
+      "qwen2.5-3b": "0/1"
+    },
+    {
+      "id": "hard-76",
+      "llama3.2-3b": "0/1",
+      "qwen2.5-3b": "1/1"
+    },
+    {
+      "id": "hard-77",
+      "llama3.2-3b": "1/1",
+      "qwen2.5-3b": "0/1"
+    },
+    {
+      "id": "hard-78",
+      "llama3.2-3b": "1/1",
+      "qwen2.5-3b": "1/1"
+    },
+    {
+      "id": "hard-79",
+      "llama3.2-3b": "0/1",
+      "qwen2.5-3b": "1/1"
+    }
+  ],
+  "description": "80 larger arithmetic questions graded by their final line, answered by two open model families on CPU.",
+  "kind": "eval",
+  "mode": "replay",
+  "n_cases": 80,
+  "paired": {
+    "a": "qwen2.5-3b",
+    "b": "llama3.2-3b",
+    "ci95_bootstrap": [
+      0.0375,
+      0.2875
+    ],
+    "ci95_paired": [
+      0.034661,
+      0.290339
+    ],
+    "ci95_unpaired": [
+      0.022736,
+      0.302264
+    ],
+    "correlation": 0.165683,
+    "mean_diff": 0.1625,
+    "metric": "per-question pass rate",
+    "n_questions": 80,
+    "se_paired": 0.065225,
+    "se_unpaired": 0.07131
+  },
+  "recorded_on": [
+    "2026-12-06"
+  ],
+  "samples": 1,
+  "seed": 1,
+  "suite": "math_hard_real",
+  "targets": [
+    {
+      "cost": {
+        "calls": 80,
+        "completion_tokens": 12203,
+        "cost_usd": null,
+        "cost_usd_per_task": null,
+        "latency_ms_mean": 24040.263675,
+        "latency_ms_p50": 21978.4195,
+        "latency_ms_p95": 37985.18815,
+        "prompt_tokens": 5811,
+        "tokens_exact": true,
+        "tokens_per_task": 225.175
+      },
+      "model": "qwen2.5:3b",
+      "model_info": {
+        "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+        "num_ctx": 8192,
+        "ollama_version": "0.40.21",
+        "parameter_size": "3.1B",
+        "quantization": "Q4_K_M"
+      },
+      "model_kind": "real",
+      "name": "qwen2.5-3b",
+      "pass_at_k": [
+        {
+          "ci95_bootstrap": [
+            0.7,
+            0.875
+          ],
+          "ci95_normal": [
+            0.697293,
+            0.877707
+          ],
+          "k": 1,
+          "n_questions": 80,
+          "se": 0.046025,
+          "value": 0.7875
+        }
+      ],
+      "pass_rate": {
+        "ci95_bootstrap": [
+          0.7,
+          0.875
+        ],
+        "ci95_normal": [
+          0.697293,
+          0.877707
+        ],
+        "n": 80,
+        "se": 0.046025,
+        "value": 0.7875
+      }
+    },
+    {
+      "cost": {
+        "calls": 80,
+        "completion_tokens": 5628,
+        "cost_usd": null,
+        "cost_usd_per_task": null,
+        "latency_ms_mean": 12580.676087,
+        "latency_ms_p50": 11851.709,
+        "latency_ms_p95": 14866.65195,
+        "prompt_tokens": 6478,
+        "tokens_exact": true,
+        "tokens_per_task": 151.325
+      },
+      "model": "llama3.2:3b",
+      "model_info": {
+        "digest": "a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72",
+        "num_ctx": 8192,
+        "ollama_version": "0.40.21",
+        "parameter_size": "3.2B",
+        "quantization": "Q4_K_M"
+      },
+      "model_kind": "real",
+      "name": "llama3.2-3b",
+      "pass_at_k": [
+        {
+          "ci95_bootstrap": [
+            0.525,
+            0.725
+          ],
+          "ci95_normal": [
+            0.518245,
+            0.731755
+          ],
+          "k": 1,
+          "n_questions": 80,
+          "se": 0.054468,
+          "value": 0.625
+        }
+      ],
+      "pass_rate": {
+        "ci95_bootstrap": [
+          0.525,
+          0.725
+        ],
+        "ci95_normal": [
+          0.518245,
+          0.731755
+        ],
+        "n": 80,
+        "se": 0.054468,
+        "value": 0.625
+      }
+    }
+  ]
+}

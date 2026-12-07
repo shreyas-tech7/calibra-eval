@@ -1,0 +1,224 @@
+{
+  "cases": [
+    {
+      "id": "code-add",
+      "llama3.2-3b": "1/1",
+      "qwen2.5-3b": "1/1"
+    },
+    {
+      "id": "code-is_even",
+      "llama3.2-3b": "1/1",
+      "qwen2.5-3b": "1/1"
+    },
+    {
+      "id": "code-reverse_words",
+      "llama3.2-3b": "1/1",
+      "qwen2.5-3b": "1/1"
+    },
+    {
+      "id": "code-fizzbuzz",
+      "llama3.2-3b": "1/1",
+      "qwen2.5-3b": "1/1"
+    },
+    {
+      "id": "code-max_of",
+      "llama3.2-3b": "1/1",
+      "qwen2.5-3b": "1/1"
+    },
+    {
+      "id": "code-count_vowels",
+      "llama3.2-3b": "1/1",
+      "qwen2.5-3b": "1/1"
+    },
+    {
+      "id": "code-factorial",
+      "llama3.2-3b": "1/1",
+      "qwen2.5-3b": "1/1"
+    },
+    {
+      "id": "code-is_palindrome",
+      "llama3.2-3b": "1/1",
+      "qwen2.5-3b": "1/1"
+    },
+    {
+      "id": "code-flatten",
+      "llama3.2-3b": "1/1",
+      "qwen2.5-3b": "1/1"
+    },
+    {
+      "id": "code-dedupe",
+      "llama3.2-3b": "1/1",
+      "qwen2.5-3b": "1/1"
+    },
+    {
+      "id": "code-clamp",
+      "llama3.2-3b": "1/1",
+      "qwen2.5-3b": "1/1"
+    },
+    {
+      "id": "code-word_count",
+      "llama3.2-3b": "1/1",
+      "qwen2.5-3b": "1/1"
+    },
+    {
+      "id": "code-median",
+      "llama3.2-3b": "1/1",
+      "qwen2.5-3b": "1/1"
+    },
+    {
+      "id": "code-title_case",
+      "llama3.2-3b": "1/1",
+      "qwen2.5-3b": "1/1"
+    },
+    {
+      "id": "code-gcd",
+      "llama3.2-3b": "1/1",
+      "qwen2.5-3b": "1/1"
+    },
+    {
+      "id": "code-second_largest",
+      "llama3.2-3b": "1/1",
+      "qwen2.5-3b": "1/1"
+    }
+  ],
+  "description": "16 small Python functions with hidden unit tests, answered by two open model families on CPU.",
+  "kind": "eval",
+  "mode": "replay",
+  "n_cases": 16,
+  "paired": {
+    "a": "qwen2.5-3b",
+    "b": "llama3.2-3b",
+    "ci95_bootstrap": [
+      0.0,
+      0.0
+    ],
+    "ci95_paired": [
+      0.0,
+      0.0
+    ],
+    "ci95_unpaired": [
+      0.0,
+      0.0
+    ],
+    "correlation": null,
+    "mean_diff": 0.0,
+    "metric": "per-question pass rate",
+    "n_questions": 16,
+    "se_paired": 0.0,
+    "se_unpaired": 0.0
+  },
+  "recorded_on": [
+    "2026-12-05"
+  ],
+  "samples": 1,
+  "seed": 1,
+  "suite": "code_tasks_real",
+  "targets": [
+    {
+      "cost": {
+        "calls": 16,
+        "completion_tokens": 992,
+        "cost_usd": null,
+        "cost_usd_per_task": null,
+        "latency_ms_mean": 11929.852375,
+        "latency_ms_p50": 11418.1745,
+        "latency_ms_p95": 19764.6675,
+        "prompt_tokens": 1284,
+        "tokens_exact": true,
+        "tokens_per_task": 142.25
+      },
+      "model": "qwen2.5:3b",
+      "model_info": {
+        "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+        "num_ctx": 8192,
+        "ollama_version": "0.40.21",
+        "parameter_size": "3.1B",
+        "quantization": "Q4_K_M"
+      },
+      "model_kind": "real",
+      "name": "qwen2.5-3b",
+      "pass_at_k": [
+        {
+          "ci95_bootstrap": [
+            1.0,
+            1.0
+          ],
+          "ci95_normal": [
+            1.0,
+            1.0
+          ],
+          "k": 1,
+          "n_questions": 16,
+          "se": 0.0,
+          "value": 1.0
+        }
+      ],
+      "pass_rate": {
+        "ci95_bootstrap": [
+          1.0,
+          1.0
+        ],
+        "ci95_normal": [
+          1.0,
+          1.0
+        ],
+        "n": 16,
+        "se": 0.0,
+        "value": 1.0
+      }
+    },
+    {
+      "cost": {
+        "calls": 16,
+        "completion_tokens": 507,
+        "cost_usd": null,
+        "cost_usd_per_task": null,
+        "latency_ms_mean": 8521.414125,
+        "latency_ms_p50": 7620.584,
+        "latency_ms_p95": 14201.8975,
+        "prompt_tokens": 1468,
+        "tokens_exact": true,
+        "tokens_per_task": 123.4375
+      },
+      "model": "llama3.2:3b",
+      "model_info": {
+        "digest": "a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72",
+        "num_ctx": 8192,
+        "ollama_version": "0.40.21",
+        "parameter_size": "3.2B",
+        "quantization": "Q4_K_M"
+      },
+      "model_kind": "real",
+      "name": "llama3.2-3b",
+      "pass_at_k": [
+        {
+          "ci95_bootstrap": [
+            1.0,
+            1.0
+          ],
+          "ci95_normal": [
+            1.0,
+            1.0
+          ],
+          "k": 1,
+          "n_questions": 16,
+          "se": 0.0,
+          "value": 1.0
+        }
+      ],
+      "pass_rate": {
+        "ci95_bootstrap": [
+          1.0,
+          1.0
+        ],
+        "ci95_normal": [
+          1.0,
+          1.0
+        ],
+        "n": 16,
+        "se": 0.0,
+        "value": 1.0
+      }
+    }
+  ]
+}

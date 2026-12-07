@@ -1,0 +1,44 @@
+site_name: calibra-eval
+site_description: Small offline evaluation harness that checks whether an LLM judge can be trusted.
+repo_url: https://github.com/shreyas-tech7/calibra-eval
+edit_uri: ""
+docs_dir: docs
+site_dir: site
+strict: true
+theme:
+  name: material
+  features:
+    - content.code.copy
+    - navigation.sections
+nav:
+  - Home: index.md
+  - Quickstart: quickstart.md
+  - Results: results.md
+  - Judge explorer: explorer/index.html
+  - Judge cards: cards/index.md
+  - Design: DESIGN.md
+  - Write-up: writeup.md
+  - CLI reference: cli.md
+  - Runbook: RUNBOOK.md
+  - Data: DATA.md
+  - Tooling: TOOLING.md
+exclude_docs: |
+  build/
+  handoff/
+  report.html
+  PROPOSALS.md
+  HUMAN_STEPS.md
+  GITHUB_ABOUT.md
+  INTERVIEW_QA.md
+  WALKTHROUGH.md
+  ENVIRONMENT.md
+  DEMO.md
+  ISSUES.md
+not_in_nav: |
+  /explorer/data.json
+  /cards/
+markdown_extensions:
+  - tables
+  - admonition
+  - toc:
+      permalink: true

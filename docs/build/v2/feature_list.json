@@ -1,0 +1,281 @@
+[
+  {
+    "id": "S01",
+    "phase": "A",
+    "area": "real numbers",
+    "description": "The record workflow ran on at least two model families. Results and the gzipped replay cache are committed under results/record/. The README headline and results table use real-model numbers with intervals. Scripted numbers sit in their own table titled 'Scripted harness checks'.",
+    "steps": [
+      "ls results/record/*.jsonl.gz",
+      "python -c \"import json;r=json.load(open('results/real/judge_qwen2.5-3b.json'));assert r['judge']['kind']=='real'\"",
+      ".venv/bin/calibra readme --check",
+      "grep -n 'Scripted harness checks' README.md",
+      ".venv/bin/python -c \"import json,glob;fs=[json.load(open(f)) for f in glob.glob('results/real/judge_*.json')];assert len(fs)>=3 and all(f['judge']['kind']=='real' for f in fs)\""
+    ],
+    "passes": true
+  },
+  {
+    "id": "S02",
+    "phase": "B",
+    "area": "outside check",
+    "description": "README section 'Outside check' compares judge agreement with human labels from a public dataset against the range the source paper reports, and states the gap and a reason.",
+    "steps": [
+      "grep -n '## Outside check' README.md",
+      ".venv/bin/python -m pytest tests/test_readme_sync.py"
+    ],
+    "passes": true
+  },
+  {
+    "id": "S03",
+    "phase": "C",
+    "area": "before and after",
+    "description": "docs/build/v2/BASELINE.md and a README table compare v0.1 and v0.2: tests, coverage, mutation score, type check state and headline numbers.",
+    "steps": [
+      "test -f docs/build/v2/BASELINE.md",
+      "grep -n 'Before and after' README.md"
+    ],
+    "passes": true
+  },
+  {
+    "id": "S04",
+    "phase": "C",
+    "area": "package and release",
+    "description": "Version 0.2.0. python -m build and twine check pass. CI installs the wheel in a fresh venv and runs a CLI smoke test. release.yml builds on a published release, attaches files, and publishes to PyPI with trusted publishing only when vars.PUBLISH_PYPI == 'true'. PyPI name checked.",
+    "steps": [
+      ".venv/bin/python -m build",
+      ".venv/bin/twine check dist/*",
+      "grep -n PUBLISH_PYPI .github/workflows/release.yml",
+      "grep -n 'wheel' .github/workflows/ci.yml"
+    ],
+    "passes": true
+  },
+  {
+    "id": "S05",
+    "phase": "C",
+    "area": "engineering signals",
+    "description": "Line coverage >= 85% on src/ with a CI floor. Hypothesis property tests for the verdict parser and statistics. mutmut run on stats and the verdict parser with the score in the README. mypy --strict src/ passes. CodeQL, Scorecard and Dependabot (pip, github-actions). Every action pinned by SHA. zizmor clean at medium.",
+    "steps": [
+      ".venv/bin/python -m pytest --cov=src/calibra_eval --cov-fail-under=85",
+      ".venv/bin/mypy --strict src/",
+      "test -f .github/workflows/codeql.yml && test -f .github/workflows/scorecard.yml && test -f .github/dependabot.yml",
+      "zizmor --offline --min-severity medium .github/workflows",
+      "grep -n 'Mutation score' README.md"
+    ],
+    "passes": true
+  },
+  {
+    "id": "S06",
+    "phase": "C",
+    "area": "docs site",
+    "description": "GitHub Pages site built by a workflow with mkdocs-material: home, quickstart, results page generated from results files, design, CLI reference. docs/DESIGN.md is a design doc. docs/RUNBOOK.md covers run, record rerun and recovery.",
+    "steps": [
+      "test -f mkdocs.yml && test -f .github/workflows/docs.yml",
+      "test -f docs/DESIGN.md && test -f docs/RUNBOOK.md",
+      ".venv/bin/python scripts/build_site_pages.py && .venv/bin/mkdocs build --strict"
+    ],
+    "passes": true
+  },
+  {
+    "id": "S07",
+    "phase": "C",
+    "area": "write-up",
+    "description": "docs/writeup.md, 800 to 1500 words, first person plural, every number links to its results file.",
+    "steps": [
+      "w=$(wc -w < docs/writeup.md); test $w -ge 800 && test $w -le 1500",
+      "grep -c 'results/' docs/writeup.md",
+      ".venv/bin/python -m pytest tests/test_writeup_numbers.py"
+    ],
+    "passes": true
+  },
+  {
+    "id": "S08",
+    "phase": "C",
+    "area": "demo",
+    "description": "A terminal recording of a real replay run (animated SVG or GIF) near the top of the README, made by a script in scripts/.",
+    "steps": [
+      "test -f docs/demo.svg || test -f docs/demo.gif",
+      "test -f scripts/make_demo.sh",
+      "head -20 README.md | grep -n demo"
+    ],
+    "passes": true
+  },
+  {
+    "id": "S09",
+    "phase": "C",
+    "area": "clean repo",
+    "description": "Root holds only allowed files (plus the files the action and build need, logged in DECISIONS). v1 build files moved to docs/build/v1 with links fixed. README at most about 250 lines. Issue templates. 3 to 5 issues opened from PROPOSALS or written to docs/ISSUES.md.",
+    "steps": [
+      "ls",
+      "test $(wc -l < README.md) -le 260",
+      ".venv/bin/python scripts/check_links.py",
+      "test -d .github/ISSUE_TEMPLATE",
+      "test -f docs/ISSUES.md || test $(gh api 'repos/shreyas-tech7/calibra-eval/issues?state=all&per_page=100' --jq '[.[]|select(.pull_request==null)]|length') -ge 3"
+    ],
+    "passes": true
+  },
+  {
+    "id": "S10",
+    "phase": "C",
+    "area": "stack link",
+    "description": "README ends with a 'Part of the agent reliability stack' section: one line each for agentqueue, toolshape, gatedmind, tracefault and calibra-eval with the question each answers and links, plus the owner's profile link.",
+    "steps": [
+      "grep -n '## Part of the agent reliability stack' README.md",
+      "for r in agentqueue toolshape gatedmind tracefault calibra-eval; do grep -q \"github.com/shreyas-tech7/$r\" README.md || exit 1; done"
+    ],
+    "passes": true
+  },
+  {
+    "id": "S11",
+    "phase": "D",
+    "area": "study kit",
+    "description": "docs/WALKTHROUGH.md and docs/INTERVIEW_QA.md updated for v2, with at least 5 new answers tied to a file and a number.",
+    "steps": [
+      "grep -c '^\\*\\*[0-9]' docs/INTERVIEW_QA.md",
+      "grep -n '## v0.2' docs/INTERVIEW_QA.md",
+      "grep -n 'docs/build/v2' docs/WALKTHROUGH.md"
+    ],
+    "passes": true
+  },
+  {
+    "id": "S12",
+    "phase": "D",
+    "area": "release check and hand-off",
+    "description": "Release check (section 11) and hand-off (section 12) done. A pull request into main is open or its text is in docs/HUMAN_STEPS.md. docs/handoff/COWORK_PROMPT.md exists.",
+    "steps": [
+      "test -f docs/handoff/COWORK_PROMPT.md",
+      "grep -n '0.2.0' CHANGELOG.md",
+      "head -1 docs/handoff/COWORK_PROMPT.md | grep -n 'AGENTS.md'",
+      "gh api 'repos/shreyas-tech7/calibra-eval/pulls?head=shreyas-tech7:upgrade/v2&state=open' --jq '.[0].draft' | grep -x false"
+    ],
+    "passes": true
+  },
+  {
+    "id": "P01",
+    "phase": "A",
+    "area": "record lane",
+    "description": "F15 and F16 pass: record runs done, replay cache committed, CI replays it and checks the README.",
+    "steps": [
+      "python -c \"import json;f=json.load(open('docs/build/v1/feature_list.json'));assert all(x['passes'] for x in f if x['id'] in ('F15','F16'))\"",
+      "grep -n 'replay_real.sh' .github/workflows/ci.yml && grep -n 'examples/real' scripts/replay_real.sh",
+      "test -f results/record/v2-2/status.json",
+      ".venv/bin/python -c \"import json;assert not json.load(open('results/record/v2-2/status.json'))['failed']\"",
+      "PATH=\"$PWD/.venv/bin:$PATH\" bash scripts/replay_real.sh"
+    ],
+    "passes": true
+  },
+  {
+    "id": "P02",
+    "phase": "A",
+    "area": "real judge table",
+    "description": "Real judge table vs checker labels: agreement and kappa with intervals, and the unreadable verdict rate per judge, for every recorded judge.",
+    "steps": [
+      "grep -n 'Real judges against checker labels' README.md",
+      "grep -n 'Unreadable verdict rate' README.md",
+      ".venv/bin/calibra readme --check"
+    ],
+    "passes": true
+  },
+  {
+    "id": "P03",
+    "phase": "B",
+    "area": "human agreement",
+    "description": "Each judge vs human labels on the public MT-Bench set (about 400 stratified votes, both orders) with intervals, next to the paper's reported range. Ties handled as the paper did, or the difference stated.",
+    "steps": [
+      ".venv/bin/python -c \"import json,glob;fs=[json.load(open(f)) for f in glob.glob('results/real/judge_*.json')];assert len(fs)>=3 and all(f['human_agreement']['n_votes']>=390 and f['human_agreement']['agreement_with_ties']['ci95_cluster_bootstrap'] for f in fs)\"",
+      "grep -n 'paper' README.md"
+    ],
+    "passes": true
+  },
+  {
+    "id": "P04",
+    "phase": "B",
+    "area": "bias table",
+    "description": "Position (flip rate on swap), verbosity (preference for the longer of two equal-correctness answers) and self-preference (each family judging its own vs the other family's answers), each with an interval and a plain verdict.",
+    "steps": [
+      "grep -n 'Bias table' README.md",
+      ".venv/bin/python -c \"import json;r=json.load(open('results/real/judge_qwen2.5-3b.json'));[r[k] for k in ('position_probe','verbosity_pairs','verbosity_probe')];assert r['self_preference']['own_family_bonus']['value'] is not None\""
+    ],
+    "passes": true
+  },
+  {
+    "id": "P05",
+    "phase": "B",
+    "area": "ensembles",
+    "description": "Majority of three judges and a swap-and-average judge, compared with the best single judge on human agreement with paired intervals, and the cost per verdict of each.",
+    "steps": [
+      ".venv/bin/python -m pytest tests/test_ensemble.py",
+      "test -f results/real/ensembles.json",
+      "grep -n 'Ensembles' README.md"
+    ],
+    "passes": true
+  },
+  {
+    "id": "P06",
+    "phase": "B",
+    "area": "calibra diff",
+    "description": "calibra diff a.json b.json with paired statistics. Stratified and cluster bootstrap. A known-answer simulation test proves interval coverage within a stated tolerance.",
+    "steps": [
+      ".venv/bin/calibra diff results/real/judge_qwen2.5-3b.json results/real/judge_llama3.2-3b.json",
+      ".venv/bin/python -m pytest tests/test_diff.py tests/test_bootstrap_coverage.py"
+    ],
+    "passes": true
+  },
+  {
+    "id": "P07",
+    "phase": "C",
+    "area": "judge card",
+    "description": "calibra card <judge> writes a one-page markdown and JSON card (human agreement, biases, failure rate, cost, recommended use, do-not-use cases). Cards for every recorded judge are on the docs site.",
+    "steps": [
+      ".venv/bin/python -m pytest tests/test_card.py",
+      ".venv/bin/calibra card qwen2.5:3b --out /tmp/cards && test -f /tmp/cards/qwen2.5-3b.md && test -f /tmp/cards/qwen2.5-3b.json",
+      "test $(ls docs/cards/*.md | wc -l) -ge $(ls results/real/judge_*.json | wc -l)",
+      "grep -n 'cards/' mkdocs.yml"
+    ],
+    "passes": true
+  },
+  {
+    "id": "P08",
+    "phase": "C",
+    "area": "inspect interop",
+    "description": "Import Inspect AI eval logs and export calibra results in a form Inspect users can read. Format checked against the current Inspect docs.",
+    "steps": [
+      ".venv/bin/python -m pytest tests/test_inspect_interop.py",
+      "grep -n 'inspect' docs/cli.md"
+    ],
+    "passes": true
+  },
+  {
+    "id": "P09",
+    "phase": "C",
+    "area": "action",
+    "description": "The GitHub Action replays a committed cache and posts a table on a pull request. A workflow in this repo proves it on a test pull request from upgrade/v2.",
+    "steps": [
+      "grep -n 'examples/real' .github/workflows/eval-comment.yml",
+      "n=$(gh api 'repos/shreyas-tech7/calibra-eval/pulls?head=shreyas-tech7:upgrade/v2&state=open' --jq '.[0].number'); gh api repos/shreyas-tech7/calibra-eval/issues/$n/comments --jq '.[].user.login' | grep -x 'github-actions\\[bot\\]'"
+    ],
+    "passes": true
+  },
+  {
+    "id": "P10",
+    "phase": "C",
+    "area": "interactive demo",
+    "description": "Judge-audit explorer on the Pages site: static HTML and JS that loads committed results and lets the reader pick a judge and see its disagreements with human labels.",
+    "steps": [
+      "test -f docs/explorer/index.html",
+      ".venv/bin/python scripts/build_site_pages.py && test -f docs/explorer/data.json",
+      "node scripts/check_explorer.js"
+    ],
+    "passes": true
+  },
+  {
+    "id": "P11",
+    "phase": "D",
+    "area": "tricky pairs",
+    "description": "20 tricky pairs written by a fresh subagent that saw no judge output. Report how each judge did on them.",
+    "steps": [
+      "test $(wc -l < examples/real/tricky_pairs.jsonl) -eq 20",
+      ".venv/bin/python -c \"import json,glob;assert all(json.load(open(f))['tricky_pairs']['n_votes']==20 for f in glob.glob('results/real/judge_*.json'))\"",
+      "grep -rn 'Tricky pairs' README.md docs/results.md"
+    ],
+    "passes": true
+  }
+]

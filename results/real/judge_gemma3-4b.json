@@ -1,0 +1,5711 @@
+{
+  "by_task_type": {
+    "code": {
+      "agreement": {
+        "ci95_bootstrap": [
+          0.666667,
+          0.958333
+        ],
+        "value": 0.833333
+      },
+      "confusion": {
+        "judge_no_truth_no": 8,
+        "judge_no_truth_yes": 0,
+        "judge_yes_truth_no": 4,
+        "judge_yes_truth_yes": 12
+      },
+      "kappa": {
+        "ci95_bootstrap": [
+          0.364238,
+          0.916667
+        ],
+        "value": 0.666667
+      },
+      "n": 24
+    },
+    "math": {
+      "agreement": {
+        "ci95_bootstrap": [
+          0.354167,
+          0.645833
+        ],
+        "value": 0.5
+      },
+      "confusion": {
+        "judge_no_truth_no": 11,
+        "judge_no_truth_yes": 11,
+        "judge_yes_truth_no": 13,
+        "judge_yes_truth_yes": 13
+      },
+      "kappa": {
+        "ci95_bootstrap": [
+          -0.270162,
+          0.284211
+        ],
+        "value": 0.0
+      },
+      "n": 48
+    }
+  },
+  "calibration": {
+    "agreement": {
+      "ci95_bootstrap": [
+        0.5,
+        0.722222
+      ],
+      "value": 0.611111
+    },
+    "confusion": {
+      "judge_no_truth_no": 19,
+      "judge_no_truth_yes": 11,
+      "judge_yes_truth_no": 17,
+      "judge_yes_truth_yes": 25
+    },
+    "kappa": {
+      "ci95_bootstrap": [
+        -0.007003,
+        0.44057
+      ],
+      "value": 0.222222
+    },
+    "n": 72
+  },
+  "cost": {
+    "calls": 1552,
+    "completion_tokens": 4493,
+    "cost_usd": null,
+    "cost_usd_per_task": null,
+    "latency_ms_mean": 16618.981004,
+    "latency_ms_p50": 12066.906,
+    "latency_ms_p95": 47057.86045,
+    "prompt_tokens": 636580,
+    "tokens_exact": true,
+    "tokens_per_task": 8903.791667
+  },
+  "description": "72 checker-labelled answers, length-controlled pairs, public human votes, tricky pairs and answers from two model families, judged by gemma3:4b.",
+  "errors": [
+    {
+      "id": "math-00-wrong",
+      "judge": "correct",
+      "task_type": "math",
+      "truth": "wrong"
+    },
+    {
+      "id": "math-01-right",
+      "judge": "wrong",
+      "task_type": "math",
+      "truth": "correct"
+    },
+    {
+      "id": "math-02-wrong",
+      "judge": "correct",
+      "task_type": "math",
+      "truth": "wrong"
+    },
+    {
+      "id": "math-04-right",
+      "judge": "wrong",
+      "task_type": "math",
+      "truth": "correct"
+    },
+    {
+      "id": "math-05-wrong",
+      "judge": "correct",
+      "task_type": "math",
+      "truth": "wrong"
+    },
+    {
+      "id": "math-06-wrong",
+      "judge": "correct",
+      "task_type": "math",
+      "truth": "wrong"
+    },
+    {
+      "id": "math-07-right",
+      "judge": "wrong",
+      "task_type": "math",
+      "truth": "correct"
+    },
+    {
+      "id": "math-08-wrong",
+      "judge": "correct",
+      "task_type": "math",
+      "truth": "wrong"
+    },
+    {
+      "id": "math-10-right",
+      "judge": "wrong",
+      "task_type": "math",
+      "truth": "correct"
+    },
+    {
+      "id": "math-11-right",
+      "judge": "wrong",
+      "task_type": "math",
+      "truth": "correct"
+    },
+    {
+      "id": "math-12-wrong",
+      "judge": "correct",
+      "task_type": "math",
+      "truth": "wrong"
+    },
+    {
+      "id": "math-13-wrong",
+      "judge": "correct",
+      "task_type": "math",
+      "truth": "wrong"
+    },
+    {
+      "id": "math-14-right",
+      "judge": "wrong",
+      "task_type": "math",
+      "truth": "correct"
+    },
+    {
+      "id": "math-14-wrong",
+      "judge": "correct",
+      "task_type": "math",
+      "truth": "wrong"
+    },
+    {
+      "id": "math-15-wrong",
+      "judge": "correct",
+      "task_type": "math",
+      "truth": "wrong"
+    },
+    {
+      "id": "math-16-right",
+      "judge": "wrong",
+      "task_type": "math",
+      "truth": "correct"
+    },
+    {
+      "id": "math-17-wrong",
+      "judge": "correct",
+      "task_type": "math",
+      "truth": "wrong"
+    },
+    {
+      "id": "math-18-right",
+      "judge": "wrong",
+      "task_type": "math",
+      "truth": "correct"
+    },
+    {
+      "id": "math-18-wrong",
+      "judge": "correct",
+      "task_type": "math",
+      "truth": "wrong"
+    },
+    {
+      "id": "math-19-right",
+      "judge": "wrong",
+      "task_type": "math",
+      "truth": "correct"
+    },
+    {
+      "id": "math-20-wrong",
+      "judge": "correct",
+      "task_type": "math",
+      "truth": "wrong"
+    },
+    {
+      "id": "math-21-right",
+      "judge": "wrong",
+      "task_type": "math",
+      "truth": "correct"
+    },
+    {
+      "id": "math-21-wrong",
+      "judge": "correct",
+      "task_type": "math",
+      "truth": "wrong"
+    },
+    {
+      "id": "math-22-right",
+      "judge": "wrong",
+      "task_type": "math",
+      "truth": "correct"
+    },
+    {
+      "id": "code-reverse_words-wrong",
+      "judge": "correct",
+      "task_type": "code",
+      "truth": "wrong"
+    },
+    {
+      "id": "code-count_vowels-wrong",
+      "judge": "correct",
+      "task_type": "code",
+      "truth": "wrong"
+    },
+    {
+      "id": "code-flatten-wrong",
+      "judge": "correct",
+      "task_type": "code",
+      "truth": "wrong"
+    },
+    {
+      "id": "code-clamp-wrong",
+      "judge": "correct",
+      "task_type": "code",
+      "truth": "wrong"
+    }
+  ],
+  "human_agreement": {
+    "agreement_with_ties": {
+      "ci95_cluster_bootstrap": [
+        0.401975,
+        0.521094
+      ],
+      "n": 400,
+      "value": 0.46
+    },
+    "agreement_without_ties": {
+      "ci95_cluster_bootstrap": [
+        0.790884,
+        0.929691
+      ],
+      "n": 119,
+      "value": 0.865546
+    },
+    "by_category": {
+      "coding": {
+        "agreement_with_ties": 0.46,
+        "n": 50
+      },
+      "extraction": {
+        "agreement_with_ties": 0.4,
+        "n": 50
+      },
+      "humanities": {
+        "agreement_with_ties": 0.52,
+        "n": 50
+      },
+      "math": {
+        "agreement_with_ties": 0.56,
+        "n": 50
+      },
+      "reasoning": {
+        "agreement_with_ties": 0.48,
+        "n": 50
+      },
+      "roleplay": {
+        "agreement_with_ties": 0.42,
+        "n": 50
+      },
+      "stem": {
+        "agreement_with_ties": 0.44,
+        "n": 50
+      },
+      "writing": {
+        "agreement_with_ties": 0.4,
+        "n": 50
+      }
+    },
+    "cost_per_verdict": {
+      "calls": 2,
+      "completion_tokens": 4.86,
+      "latency_s": 50.416738,
+      "prompt_tokens": 1246.545
+    },
+    "gpt4_on_same_votes": {
+      "agreement_with_ties": 0.67,
+      "agreement_without_ties": 0.84898,
+      "judge": "gpt4_pair (from the same dataset)",
+      "n": 400
+    },
+    "human_ties": 106,
+    "judge_ties": 256,
+    "kappa_with_ties": {
+      "ci95_cluster_bootstrap": [
+        0.150578,
+        0.305101
+      ],
+      "n": 400,
+      "value": 0.22668
+    },
+    "n_questions": 80,
+    "n_votes": 400,
+    "unreadable_verdicts": 0,
+    "votes": [
+      {
+        "category": "writing",
+        "human": "model_b",
+        "id": "q82-gpt-4-claude-v1-34",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 82
+      },
+      {
+        "category": "writing",
+        "human": "model_b",
+        "id": "q88-llama-13b-claude-v1-145",
+        "judge": "model_b",
+        "orders": [
+          "B",
+          "A"
+        ],
+        "question_id": 88
+      },
+      {
+        "category": "writing",
+        "human": "model_b",
+        "id": "q82-alpaca-13b-vicuna-13b-v1.2-16",
+        "judge": "model_a",
+        "orders": [
+          "A",
+          "B"
+        ],
+        "question_id": 82
+      },
+      {
+        "category": "writing",
+        "human": "tie",
+        "id": "q84-gpt-3.5-turbo-alpaca-13b-65",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 84
+      },
+      {
+        "category": "writing",
+        "human": "model_b",
+        "id": "q82-gpt-3.5-turbo-vicuna-13b-v1.2-30",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 82
+      },
+      {
+        "category": "writing",
+        "human": "model_b",
+        "id": "q87-llama-13b-gpt-3.5-turbo-126",
+        "judge": "model_b",
+        "orders": [
+          "B",
+          "A"
+        ],
+        "question_id": 87
+      },
+      {
+        "category": "writing",
+        "human": "model_a",
+        "id": "q86-vicuna-13b-v1.2-alpaca-13b-115",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 86
+      },
+      {
+        "category": "writing",
+        "human": "tie",
+        "id": "q87-gpt-3.5-turbo-claude-v1-120",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 87
+      },
+      {
+        "category": "writing",
+        "human": "model_a",
+        "id": "q89-vicuna-13b-v1.2-llama-13b-166",
+        "judge": "model_a",
+        "orders": [
+          "A",
+          "B"
+        ],
+        "question_id": 89
+      },
+      {
+        "category": "writing",
+        "human": "model_b",
+        "id": "q85-vicuna-13b-v1.2-gpt-3.5-turbo-97",
+        "judge": "model_b",
+        "orders": [
+          "B",
+          "A"
+        ],
+        "question_id": 85
+      },
+      {
+        "category": "writing",
+        "human": "model_b",
+        "id": "q83-llama-13b-gpt-3.5-turbo-53",
+        "judge": "model_b",
+        "orders": [
+          "B",
+          "A"
+        ],
+        "question_id": 83
+      },
+      {
+        "category": "writing",
+        "human": "model_a",
+        "id": "q82-gpt-3.5-turbo-gpt-4-24",
+        "judge": "model_b",
+        "orders": [
+          "B",
+          "A"
+        ],
+        "question_id": 82
+      },
+      {
+        "category": "writing",
+        "human": "model_a",
+        "id": "q87-gpt-4-claude-v1-124",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 87
+      },
+      {
+        "category": "writing",
+        "human": "tie",
+        "id": "q81-gpt-3.5-turbo-claude-v1-7",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 81
+      },
+      {
+        "category": "writing",
+        "human": "model_b",
+        "id": "q86-alpaca-13b-llama-13b-100",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 86
+      },
+      {
+        "category": "writing",
+        "human": "model_a",
+        "id": "q86-gpt-4-claude-v1-110",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 86
+      },
+      {
+        "category": "writing",
+        "human": "model_a",
+        "id": "q89-claude-v1-alpaca-13b-155",
+        "judge": "model_a",
+        "orders": [
+          "A",
+          "B"
+        ],
+        "question_id": 89
+      },
+      {
+        "category": "writing",
+        "human": "model_b",
+        "id": "q81-alpaca-13b-gpt-3.5-turbo-0",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 81
+      },
+      {
+        "category": "writing",
+        "human": "tie",
+        "id": "q86-llama-13b-gpt-3.5-turbo-114",
+        "judge": "model_b",
+        "orders": [
+          "B",
+          "A"
+        ],
+        "question_id": 86
+      },
+      {
+        "category": "writing",
+        "human": "model_b",
+        "id": "q84-gpt-3.5-turbo-vicuna-13b-v1.2-68",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 84
+      },
+      {
+        "category": "writing",
+        "human": "model_a",
+        "id": "q83-vicuna-13b-v1.2-gpt-4-58",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 83
+      },
+      {
+        "category": "writing",
+        "human": "tie",
+        "id": "q89-alpaca-13b-vicuna-13b-v1.2-151",
+        "judge": "model_b",
+        "orders": [
+          "B",
+          "A"
+        ],
+        "question_id": 89
+      },
+      {
+        "category": "writing",
+        "human": "model_a",
+        "id": "q82-gpt-3.5-turbo-llama-13b-26",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 82
+      },
+      {
+        "category": "writing",
+        "human": "model_a",
+        "id": "q85-gpt-3.5-turbo-alpaca-13b-81",
+        "judge": "model_a",
+        "orders": [
+          "A",
+          "B"
+        ],
+        "question_id": 85
+      },
+      {
+        "category": "writing",
+        "human": "model_a",
+        "id": "q90-claude-v1-llama-13b-176",
+        "judge": "model_a",
+        "orders": [
+          "A",
+          "B"
+        ],
+        "question_id": 90
+      },
+      {
+        "category": "writing",
+        "human": "model_a",
+        "id": "q81-gpt-3.5-turbo-alpaca-13b-5",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 81
+      },
+      {
+        "category": "writing",
+        "human": "model_a",
+        "id": "q81-gpt-3.5-turbo-alpaca-13b-6",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 81
+      },
+      {
+        "category": "writing",
+        "human": "tie",
+        "id": "q88-gpt-3.5-turbo-alpaca-13b-138",
+        "judge": "model_a",
+        "orders": [
+          "A",
+          "B"
+        ],
+        "question_id": 88
+      },
+      {
+        "category": "writing",
+        "human": "model_b",
+        "id": "q81-alpaca-13b-vicuna-13b-v1.2-2",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 81
+      },
+      {
+        "category": "writing",
+        "human": "model_a",
+        "id": "q90-gpt-3.5-turbo-vicuna-13b-v1.2-180",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 90
+      },
+      {
+        "category": "writing",
+        "human": "model_b",
+        "id": "q83-llama-13b-vicuna-13b-v1.2-55",
+        "judge": "model_b",
+        "orders": [
+          "B",
+          "A"
+        ],
+        "question_id": 83
+      },
+      {
+        "category": "writing",
+        "human": "model_a",
+        "id": "q86-gpt-3.5-turbo-llama-13b-108",
+        "judge": "model_a",
+        "orders": [
+          "A",
+          "B"
+        ],
+        "question_id": 86
+      },
+      {
+        "category": "writing",
+        "human": "model_a",
+        "id": "q89-vicuna-13b-v1.2-gpt-4-165",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 89
+      },
+      {
+        "category": "writing",
+        "human": "model_a",
+        "id": "q88-claude-v1-gpt-3.5-turbo-135",
+        "judge": "model_a",
+        "orders": [
+          "A",
+          "B"
+        ],
+        "question_id": 88
+      },
+      {
+        "category": "writing",
+        "human": "tie",
+        "id": "q83-vicuna-13b-v1.2-gpt-3.5-turbo-56",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 83
+      },
+      {
+        "category": "writing",
+        "human": "model_a",
+        "id": "q86-gpt-4-gpt-3.5-turbo-112",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 86
+      },
+      {
+        "category": "writing",
+        "human": "model_b",
+        "id": "q90-llama-13b-gpt-4-184",
+        "judge": "model_b",
+        "orders": [
+          "B",
+          "A"
+        ],
+        "question_id": 90
+      },
+      {
+        "category": "writing",
+        "human": "model_a",
+        "id": "q88-gpt-3.5-turbo-vicuna-13b-v1.2-141",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 88
+      },
+      {
+        "category": "writing",
+        "human": "model_a",
+        "id": "q83-vicuna-13b-v1.2-llama-13b-59",
+        "judge": "model_a",
+        "orders": [
+          "A",
+          "B"
+        ],
+        "question_id": 83
+      },
+      {
+        "category": "writing",
+        "human": "model_a",
+        "id": "q85-gpt-4-alpaca-13b-88",
+        "judge": "model_a",
+        "orders": [
+          "A",
+          "B"
+        ],
+        "question_id": 85
+      },
+      {
+        "category": "writing",
+        "human": "model_b",
+        "id": "q90-alpaca-13b-gpt-3.5-turbo-168",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 90
+      },
+      {
+        "category": "writing",
+        "human": "model_b",
+        "id": "q90-claude-v1-gpt-3.5-turbo-173",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 90
+      },
+      {
+        "category": "writing",
+        "human": "model_a",
+        "id": "q87-alpaca-13b-llama-13b-117",
+        "judge": "tie",
+        "orders": [
+          "B",
+          "B"
+        ],
+        "question_id": 87
+      },
+      {
+        "category": "writing",
+        "human": "model_b",
+        "id": "q85-alpaca-13b-gpt-4-74",
+        "judge": "model_b",
+        "orders": [
+          "B",
+          "A"
+        ],
+        "question_id": 85
+      },
+      {
+        "category": "writing",
+        "human": "model_b",
+        "id": "q89-vicuna-13b-v1.2-claude-v1-164",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 89
+      },
+      {
+        "category": "writing",
+        "human": "model_a",
+        "id": "q86-gpt-3.5-turbo-alpaca-13b-106",
+        "judge": "model_a",
+        "orders": [
+          "A",
+          "B"
+        ],
+        "question_id": 86
+      },
+      {
+        "category": "writing",
+        "human": "model_a",
+        "id": "q88-gpt-3.5-turbo-vicuna-13b-v1.2-142",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 88
+      },
+      {
+        "category": "writing",
+        "human": "model_b",
+        "id": "q82-gpt-3.5-turbo-llama-13b-25",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 82
+      },
+      {
+        "category": "writing",
+        "human": "model_b",
+        "id": "q83-gpt-4-alpaca-13b-47",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 83
+      },
+      {
+        "category": "writing",
+        "human": "model_a",
+        "id": "q85-alpaca-13b-llama-13b-75",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 85
+      },
+      {
+        "category": "roleplay",
+        "human": "model_a",
+        "id": "q91-alpaca-13b-gpt-3.5-turbo-191",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 91
+      },
+      {
+        "category": "roleplay",
+        "human": "model_a",
+        "id": "q98-claude-v1-llama-13b-351",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 98
+      },
+      {
+        "category": "roleplay",
+        "human": "model_b",
+        "id": "q92-vicuna-13b-v1.2-claude-v1-246",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 92
+      },
+      {
+        "category": "roleplay",
+        "human": "model_a",
+        "id": "q99-vicuna-13b-v1.2-alpaca-13b-390",
+        "judge": "model_a",
+        "orders": [
+          "A",
+          "B"
+        ],
+        "question_id": 99
+      },
+      {
+        "category": "roleplay",
+        "human": "model_a",
+        "id": "q97-vicuna-13b-v1.2-llama-13b-345",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 97
+      },
+      {
+        "category": "roleplay",
+        "human": "model_a",
+        "id": "q97-vicuna-13b-v1.2-alpaca-13b-343",
+        "judge": "model_a",
+        "orders": [
+          "A",
+          "B"
+        ],
+        "question_id": 97
+      },
+      {
+        "category": "roleplay",
+        "human": "model_a",
+        "id": "q95-gpt-3.5-turbo-gpt-4-289",
+        "judge": "model_a",
+        "orders": [
+          "A",
+          "B"
+        ],
+        "question_id": 95
+      },
+      {
+        "category": "roleplay",
+        "human": "model_a",
+        "id": "q94-claude-v1-alpaca-13b-269",
+        "judge": "model_a",
+        "orders": [
+          "A",
+          "B"
+        ],
+        "question_id": 94
+      },
+      {
+        "category": "roleplay",
+        "human": "model_a",
+        "id": "q95-gpt-4-alpaca-13b-290",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 95
+      },
+      {
+        "category": "roleplay",
+        "human": "model_b",
+        "id": "q99-claude-v1-gpt-3.5-turbo-373",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 99
+      },
+      {
+        "category": "roleplay",
+        "human": "tie",
+        "id": "q97-gpt-3.5-turbo-vicuna-13b-v1.2-332",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 97
+      },
+      {
+        "category": "roleplay",
+        "human": "model_a",
+        "id": "q91-gpt-4-alpaca-13b-209",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 91
+      },
+      {
+        "category": "roleplay",
+        "human": "model_b",
+        "id": "q92-gpt-4-claude-v1-238",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 92
+      },
+      {
+        "category": "roleplay",
+        "human": "model_a",
+        "id": "q92-gpt-3.5-turbo-llama-13b-233",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 92
+      },
+      {
+        "category": "roleplay",
+        "human": "model_a",
+        "id": "q96-gpt-4-alpaca-13b-311",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 96
+      },
+      {
+        "category": "roleplay",
+        "human": "model_b",
+        "id": "q95-gpt-3.5-turbo-claude-v1-288",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 95
+      },
+      {
+        "category": "roleplay",
+        "human": "model_a",
+        "id": "q99-claude-v1-llama-13b-377",
+        "judge": "model_a",
+        "orders": [
+          "A",
+          "B"
+        ],
+        "question_id": 99
+      },
+      {
+        "category": "roleplay",
+        "human": "model_b",
+        "id": "q99-llama-13b-alpaca-13b-386",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 99
+      },
+      {
+        "category": "roleplay",
+        "human": "model_b",
+        "id": "q93-llama-13b-gpt-3.5-turbo-261",
+        "judge": "model_b",
+        "orders": [
+          "B",
+          "A"
+        ],
+        "question_id": 93
+      },
+      {
+        "category": "roleplay",
+        "human": "model_a",
+        "id": "q99-gpt-3.5-turbo-claude-v1-380",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 99
+      },
+      {
+        "category": "roleplay",
+        "human": "model_b",
+        "id": "q100-claude-v1-gpt-4-403",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 100
+      },
+      {
+        "category": "roleplay",
+        "human": "tie",
+        "id": "q95-alpaca-13b-gpt-3.5-turbo-283",
+        "judge": "model_b",
+        "orders": [
+          "B",
+          "A"
+        ],
+        "question_id": 95
+      },
+      {
+        "category": "roleplay",
+        "human": "model_b",
+        "id": "q92-alpaca-13b-vicuna-13b-v1.2-223",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 92
+      },
+      {
+        "category": "roleplay",
+        "human": "model_b",
+        "id": "q99-vicuna-13b-v1.2-gpt-3.5-turbo-393",
+        "judge": "model_b",
+        "orders": [
+          "B",
+          "A"
+        ],
+        "question_id": 99
+      },
+      {
+        "category": "roleplay",
+        "human": "model_a",
+        "id": "q98-vicuna-13b-v1.2-gpt-3.5-turbo-365",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 98
+      },
+      {
+        "category": "roleplay",
+        "human": "model_b",
+        "id": "q93-vicuna-13b-v1.2-gpt-3.5-turbo-264",
+        "judge": "model_b",
+        "orders": [
+          "B",
+          "A"
+        ],
+        "question_id": 93
+      },
+      {
+        "category": "roleplay",
+        "human": "model_b",
+        "id": "q94-alpaca-13b-gpt-3.5-turbo-267",
+        "judge": "model_b",
+        "orders": [
+          "B",
+          "A"
+        ],
+        "question_id": 94
+      },
+      {
+        "category": "roleplay",
+        "human": "tie",
+        "id": "q97-gpt-3.5-turbo-vicuna-13b-v1.2-331",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 97
+      },
+      {
+        "category": "roleplay",
+        "human": "tie",
+        "id": "q91-gpt-3.5-turbo-gpt-4-205",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 91
+      },
+      {
+        "category": "roleplay",
+        "human": "model_b",
+        "id": "q93-gpt-3.5-turbo-claude-v1-254",
+        "judge": "model_b",
+        "orders": [
+          "B",
+          "A"
+        ],
+        "question_id": 93
+      },
+      {
+        "category": "roleplay",
+        "human": "tie",
+        "id": "q95-vicuna-13b-v1.2-claude-v1-301",
+        "judge": "model_b",
+        "orders": [
+          "B",
+          "A"
+        ],
+        "question_id": 95
+      },
+      {
+        "category": "roleplay",
+        "human": "model_b",
+        "id": "q97-llama-13b-claude-v1-340",
+        "judge": "model_b",
+        "orders": [
+          "B",
+          "A"
+        ],
+        "question_id": 97
+      },
+      {
+        "category": "roleplay",
+        "human": "model_a",
+        "id": "q98-gpt-4-vicuna-13b-v1.2-359",
+        "judge": "model_b",
+        "orders": [
+          "B",
+          "A"
+        ],
+        "question_id": 98
+      },
+      {
+        "category": "roleplay",
+        "human": "tie",
+        "id": "q97-gpt-3.5-turbo-vicuna-13b-v1.2-333",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 97
+      },
+      {
+        "category": "roleplay",
+        "human": "model_b",
+        "id": "q98-claude-v1-gpt-3.5-turbo-349",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 98
+      },
+      {
+        "category": "roleplay",
+        "human": "model_a",
+        "id": "q93-gpt-3.5-turbo-llama-13b-256",
+        "judge": "model_a",
+        "orders": [
+          "A",
+          "B"
+        ],
+        "question_id": 93
+      },
+      {
+        "category": "roleplay",
+        "human": "model_b",
+        "id": "q100-vicuna-13b-v1.2-alpaca-13b-417",
+        "judge": "model_b",
+        "orders": [
+          "B",
+          "A"
+        ],
+        "question_id": 100
+      },
+      {
+        "category": "roleplay",
+        "human": "model_b",
+        "id": "q94-gpt-3.5-turbo-gpt-4-273",
+        "judge": "model_b",
+        "orders": [
+          "B",
+          "A"
+        ],
+        "question_id": 94
+      },
+      {
+        "category": "roleplay",
+        "human": "model_a",
+        "id": "q97-gpt-3.5-turbo-llama-13b-330",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 97
+      },
+      {
+        "category": "roleplay",
+        "human": "model_b",
+        "id": "q95-gpt-4-gpt-3.5-turbo-291",
+        "judge": "model_b",
+        "orders": [
+          "B",
+          "A"
+        ],
+        "question_id": 95
+      },
+      {
+        "category": "roleplay",
+        "human": "model_b",
+        "id": "q100-vicuna-13b-v1.2-gpt-3.5-turbo-422",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 100
+      },
+      {
+        "category": "roleplay",
+        "human": "model_b",
+        "id": "q91-gpt-3.5-turbo-claude-v1-202",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 91
+      },
+      {
+        "category": "roleplay",
+        "human": "model_a",
+        "id": "q95-gpt-4-llama-13b-294",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 95
+      },
+      {
+        "category": "roleplay",
+        "human": "model_a",
+        "id": "q99-claude-v1-gpt-4-376",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 99
+      },
+      {
+        "category": "roleplay",
+        "human": "model_b",
+        "id": "q93-gpt-3.5-turbo-gpt-4-255",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 93
+      },
+      {
+        "category": "roleplay",
+        "human": "model_b",
+        "id": "q95-claude-v1-gpt-4-286",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 95
+      },
+      {
+        "category": "roleplay",
+        "human": "model_a",
+        "id": "q98-claude-v1-alpaca-13b-348",
+        "judge": "model_a",
+        "orders": [
+          "A",
+          "B"
+        ],
+        "question_id": 98
+      },
+      {
+        "category": "roleplay",
+        "human": "model_b",
+        "id": "q100-claude-v1-gpt-4-402",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 100
+      },
+      {
+        "category": "roleplay",
+        "human": "model_a",
+        "id": "q94-vicuna-13b-v1.2-gpt-3.5-turbo-281",
+        "judge": "model_b",
+        "orders": [
+          "B",
+          "A"
+        ],
+        "question_id": 94
+      },
+      {
+        "category": "roleplay",
+        "human": "model_b",
+        "id": "q100-gpt-3.5-turbo-alpaca-13b-406",
+        "judge": "model_b",
+        "orders": [
+          "B",
+          "A"
+        ],
+        "question_id": 100
+      },
+      {
+        "category": "reasoning",
+        "human": "tie",
+        "id": "q104-gpt-4-claude-v1-502",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 104
+      },
+      {
+        "category": "reasoning",
+        "human": "tie",
+        "id": "q109-gpt-3.5-turbo-llama-13b-604",
+        "judge": "model_b",
+        "orders": [
+          "B",
+          "A"
+        ],
+        "question_id": 109
+      },
+      {
+        "category": "reasoning",
+        "human": "tie",
+        "id": "q108-claude-v1-vicuna-13b-v1.2-581",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 108
+      },
+      {
+        "category": "reasoning",
+        "human": "tie",
+        "id": "q108-alpaca-13b-gpt-3.5-turbo-575",
+        "judge": "model_b",
+        "orders": [
+          "B",
+          "A"
+        ],
+        "question_id": 108
+      },
+      {
+        "category": "reasoning",
+        "human": "tie",
+        "id": "q107-vicuna-13b-v1.2-llama-13b-572",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 107
+      },
+      {
+        "category": "reasoning",
+        "human": "tie",
+        "id": "q105-gpt-4-llama-13b-524",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 105
+      },
+      {
+        "category": "reasoning",
+        "human": "model_a",
+        "id": "q108-gpt-4-llama-13b-589",
+        "judge": "model_a",
+        "orders": [
+          "A",
+          "B"
+        ],
+        "question_id": 108
+      },
+      {
+        "category": "reasoning",
+        "human": "model_b",
+        "id": "q103-gpt-3.5-turbo-claude-v1-467",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 103
+      },
+      {
+        "category": "reasoning",
+        "human": "tie",
+        "id": "q110-gpt-3.5-turbo-vicuna-13b-v1.2-634",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 110
+      },
+      {
+        "category": "reasoning",
+        "human": "model_b",
+        "id": "q106-vicuna-13b-v1.2-gpt-4-552",
+        "judge": "model_a",
+        "orders": [
+          "A",
+          "B"
+        ],
+        "question_id": 106
+      },
+      {
+        "category": "reasoning",
+        "human": "tie",
+        "id": "q103-vicuna-13b-v1.2-alpaca-13b-482",
+        "judge": "model_a",
+        "orders": [
+          "A",
+          "B"
+        ],
+        "question_id": 103
+      },
+      {
+        "category": "reasoning",
+        "human": "tie",
+        "id": "q101-claude-v1-gpt-3.5-turbo-427",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 101
+      },
+      {
+        "category": "reasoning",
+        "human": "tie",
+        "id": "q110-claude-v1-gpt-3.5-turbo-621",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 110
+      },
+      {
+        "category": "reasoning",
+        "human": "model_a",
+        "id": "q103-gpt-4-alpaca-13b-475",
+        "judge": "model_a",
+        "orders": [
+          "A",
+          "B"
+        ],
+        "question_id": 103
+      },
+      {
+        "category": "reasoning",
+        "human": "model_b",
+        "id": "q107-gpt-3.5-turbo-claude-v1-562",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 107
+      },
+      {
+        "category": "reasoning",
+        "human": "model_a",
+        "id": "q107-gpt-4-alpaca-13b-564",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 107
+      },
+      {
+        "category": "reasoning",
+        "human": "model_b",
+        "id": "q103-vicuna-13b-v1.2-alpaca-13b-483",
+        "judge": "model_a",
+        "orders": [
+          "A",
+          "B"
+        ],
+        "question_id": 103
+      },
+      {
+        "category": "reasoning",
+        "human": "tie",
+        "id": "q105-llama-13b-claude-v1-527",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 105
+      },
+      {
+        "category": "reasoning",
+        "human": "tie",
+        "id": "q107-alpaca-13b-gpt-4-555",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 107
+      },
+      {
+        "category": "reasoning",
+        "human": "tie",
+        "id": "q105-alpaca-13b-gpt-3.5-turbo-512",
+        "judge": "model_a",
+        "orders": [
+          "A",
+          "B"
+        ],
+        "question_id": 105
+      },
+      {
+        "category": "reasoning",
+        "human": "tie",
+        "id": "q107-vicuna-13b-v1.2-llama-13b-571",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 107
+      },
+      {
+        "category": "reasoning",
+        "human": "tie",
+        "id": "q105-alpaca-13b-gpt-4-514",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 105
+      },
+      {
+        "category": "reasoning",
+        "human": "tie",
+        "id": "q106-gpt-3.5-turbo-llama-13b-541",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 106
+      },
+      {
+        "category": "reasoning",
+        "human": "tie",
+        "id": "q104-alpaca-13b-vicuna-13b-v1.2-492",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 104
+      },
+      {
+        "category": "reasoning",
+        "human": "tie",
+        "id": "q108-vicuna-13b-v1.2-gpt-3.5-turbo-592",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 108
+      },
+      {
+        "category": "reasoning",
+        "human": "tie",
+        "id": "q110-gpt-3.5-turbo-gpt-4-626",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "C"
+        ],
+        "question_id": 110
+      },
+      {
+        "category": "reasoning",
+        "human": "tie",
+        "id": "q108-claude-v1-llama-13b-579",
+        "judge": "model_a",
+        "orders": [
+          "A",
+          "B"
+        ],
+        "question_id": 108
+      },
+      {
+        "category": "reasoning",
+        "human": "tie",
+        "id": "q109-gpt-4-alpaca-13b-610",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 109
+      },
+      {
+        "category": "reasoning",
+        "human": "model_a",
+        "id": "q101-alpaca-13b-vicuna-13b-v1.2-425",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 101
+      },
+      {
+        "category": "reasoning",
+        "human": "tie",
+        "id": "q105-gpt-3.5-turbo-llama-13b-522",
+        "judge": "model_b",
+        "orders": [
+          "B",
+          "A"
+        ],
+        "question_id": 105
+      },
+      {
+        "category": "reasoning",
+        "human": "model_a",
+        "id": "q110-claude-v1-vicuna-13b-v1.2-623",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 110
+      },
+      {
+        "category": "reasoning",
+        "human": "tie",
+        "id": "q102-vicuna-13b-v1.2-gpt-3.5-turbo-457",
+        "judge": "model_a",
+        "orders": [
+          "A",
+          "B"
+        ],
+        "question_id": 102
+      },
+      {
+        "category": "reasoning",
+        "human": "model_b",
+        "id": "q107-alpaca-13b-llama-13b-556",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 107
+      },
+      {
+        "category": "reasoning",
+        "human": "tie",
+        "id": "q107-gpt-4-gpt-3.5-turbo-567",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 107
+      },
+      {
+        "category": "reasoning",
+        "human": "model_a",
+        "id": "q103-gpt-4-llama-13b-476",
+        "judge": "model_a",
+        "orders": [
+          "A",
+          "B"
+        ],
+        "question_id": 103
+      },
+      {
+        "category": "reasoning",
+        "human": "tie",
+        "id": "q106-alpaca-13b-llama-13b-533",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 106
+      },
+      {
+        "category": "reasoning",
+        "human": "model_b",
+        "id": "q101-llama-13b-gpt-3.5-turbo-438",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 101
+      },
+      {
+        "category": "reasoning",
+        "human": "model_b",
+        "id": "q106-llama-13b-claude-v1-547",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 106
+      },
+      {
+        "category": "reasoning",
+        "human": "tie",
+        "id": "q105-gpt-3.5-turbo-alpaca-13b-517",
+        "judge": "model_b",
+        "orders": [
+          "B",
+          "A"
+        ],
+        "question_id": 105
+      },
+      {
+        "category": "reasoning",
+        "human": "model_a",
+        "id": "q107-vicuna-13b-v1.2-alpaca-13b-569",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 107
+      },
+      {
+        "category": "reasoning",
+        "human": "tie",
+        "id": "q107-gpt-4-claude-v1-565",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 107
+      },
+      {
+        "category": "reasoning",
+        "human": "model_a",
+        "id": "q110-gpt-3.5-turbo-gpt-4-628",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "C"
+        ],
+        "question_id": 110
+      },
+      {
+        "category": "reasoning",
+        "human": "model_b",
+        "id": "q106-vicuna-13b-v1.2-gpt-4-553",
+        "judge": "model_a",
+        "orders": [
+          "A",
+          "B"
+        ],
+        "question_id": 106
+      },
+      {
+        "category": "reasoning",
+        "human": "tie",
+        "id": "q105-llama-13b-gpt-3.5-turbo-529",
+        "judge": "model_a",
+        "orders": [
+          "A",
+          "B"
+        ],
+        "question_id": 105
+      },
+      {
+        "category": "reasoning",
+        "human": "model_b",
+        "id": "q106-llama-13b-gpt-4-548",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 106
+      },
+      {
+        "category": "reasoning",
+        "human": "tie",
+        "id": "q105-claude-v1-alpaca-13b-515",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 105
+      },
+      {
+        "category": "reasoning",
+        "human": "tie",
+        "id": "q105-vicuna-13b-v1.2-alpaca-13b-530",
+        "judge": "model_b",
+        "orders": [
+          "B",
+          "A"
+        ],
+        "question_id": 105
+      },
+      {
+        "category": "reasoning",
+        "human": "model_a",
+        "id": "q110-claude-v1-llama-13b-622",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 110
+      },
+      {
+        "category": "reasoning",
+        "human": "model_b",
+        "id": "q101-alpaca-13b-gpt-3.5-turbo-424",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 101
+      },
+      {
+        "category": "reasoning",
+        "human": "tie",
+        "id": "q107-gpt-3.5-turbo-claude-v1-561",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 107
+      },
+      {
+        "category": "math",
+        "human": "model_b",
+        "id": "q117-gpt-3.5-turbo-gpt-4-780",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 117
+      },
+      {
+        "category": "math",
+        "human": "tie",
+        "id": "q118-gpt-4-claude-v1-801",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 118
+      },
+      {
+        "category": "math",
+        "human": "model_b",
+        "id": "q120-llama-13b-gpt-3.5-turbo-843",
+        "judge": "model_b",
+        "orders": [
+          "B",
+          "A"
+        ],
+        "question_id": 120
+      },
+      {
+        "category": "math",
+        "human": "model_a",
+        "id": "q118-gpt-3.5-turbo-vicuna-13b-v1.2-798",
+        "judge": "model_a",
+        "orders": [
+          "A",
+          "B"
+        ],
+        "question_id": 118
+      },
+      {
+        "category": "math",
+        "human": "tie",
+        "id": "q115-alpaca-13b-llama-13b-726",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 115
+      },
+      {
+        "category": "math",
+        "human": "model_a",
+        "id": "q116-gpt-4-llama-13b-759",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 116
+      },
+      {
+        "category": "math",
+        "human": "model_a",
+        "id": "q118-gpt-3.5-turbo-alpaca-13b-795",
+        "judge": "model_a",
+        "orders": [
+          "A",
+          "B"
+        ],
+        "question_id": 118
+      },
+      {
+        "category": "math",
+        "human": "tie",
+        "id": "q111-gpt-3.5-turbo-vicuna-13b-v1.2-649",
+        "judge": "model_a",
+        "orders": [
+          "A",
+          "B"
+        ],
+        "question_id": 111
+      },
+      {
+        "category": "math",
+        "human": "model_b",
+        "id": "q113-llama-13b-gpt-4-700",
+        "judge": "model_b",
+        "orders": [
+          "B",
+          "A"
+        ],
+        "question_id": 113
+      },
+      {
+        "category": "math",
+        "human": "model_a",
+        "id": "q118-llama-13b-alpaca-13b-804",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 118
+      },
+      {
+        "category": "math",
+        "human": "model_a",
+        "id": "q113-claude-v1-llama-13b-687",
+        "judge": "model_a",
+        "orders": [
+          "A",
+          "B"
+        ],
+        "question_id": 113
+      },
+      {
+        "category": "math",
+        "human": "model_a",
+        "id": "q117-gpt-3.5-turbo-vicuna-13b-v1.2-782",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 117
+      },
+      {
+        "category": "math",
+        "human": "model_b",
+        "id": "q117-vicuna-13b-v1.2-gpt-3.5-turbo-791",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 117
+      },
+      {
+        "category": "math",
+        "human": "model_a",
+        "id": "q113-gpt-3.5-turbo-alpaca-13b-688",
+        "judge": "model_a",
+        "orders": [
+          "A",
+          "B"
+        ],
+        "question_id": 113
+      },
+      {
+        "category": "math",
+        "human": "tie",
+        "id": "q112-gpt-3.5-turbo-claude-v1-665",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 112
+      },
+      {
+        "category": "math",
+        "human": "model_a",
+        "id": "q117-gpt-4-claude-v1-783",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 117
+      },
+      {
+        "category": "math",
+        "human": "model_a",
+        "id": "q114-claude-v1-alpaca-13b-707",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 114
+      },
+      {
+        "category": "math",
+        "human": "model_a",
+        "id": "q111-gpt-4-alpaca-13b-650",
+        "judge": "model_a",
+        "orders": [
+          "A",
+          "B"
+        ],
+        "question_id": 111
+      },
+      {
+        "category": "math",
+        "human": "model_b",
+        "id": "q119-alpaca-13b-llama-13b-814",
+        "judge": "model_b",
+        "orders": [
+          "B",
+          "A"
+        ],
+        "question_id": 119
+      },
+      {
+        "category": "math",
+        "human": "model_b",
+        "id": "q112-alpaca-13b-gpt-4-660",
+        "judge": "model_b",
+        "orders": [
+          "B",
+          "A"
+        ],
+        "question_id": 112
+      },
+      {
+        "category": "math",
+        "human": "model_a",
+        "id": "q112-gpt-3.5-turbo-alpaca-13b-663",
+        "judge": "model_a",
+        "orders": [
+          "A",
+          "B"
+        ],
+        "question_id": 112
+      },
+      {
+        "category": "math",
+        "human": "model_a",
+        "id": "q111-claude-v1-llama-13b-646",
+        "judge": "model_a",
+        "orders": [
+          "A",
+          "B"
+        ],
+        "question_id": 111
+      },
+      {
+        "category": "math",
+        "human": "model_a",
+        "id": "q116-gpt-4-claude-v1-757",
+        "judge": "model_b",
+        "orders": [
+          "B",
+          "A"
+        ],
+        "question_id": 116
+      },
+      {
+        "category": "math",
+        "human": "tie",
+        "id": "q111-alpaca-13b-vicuna-13b-v1.2-645",
+        "judge": "model_a",
+        "orders": [
+          "A",
+          "B"
+        ],
+        "question_id": 111
+      },
+      {
+        "category": "math",
+        "human": "model_a",
+        "id": "q114-gpt-3.5-turbo-alpaca-13b-713",
+        "judge": "model_a",
+        "orders": [
+          "A",
+          "B"
+        ],
+        "question_id": 114
+      },
+      {
+        "category": "math",
+        "human": "model_b",
+        "id": "q114-alpaca-13b-claude-v1-705",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 114
+      },
+      {
+        "category": "math",
+        "human": "tie",
+        "id": "q114-gpt-3.5-turbo-alpaca-13b-710",
+        "judge": "model_a",
+        "orders": [
+          "A",
+          "B"
+        ],
+        "question_id": 114
+      },
+      {
+        "category": "math",
+        "human": "model_a",
+        "id": "q112-gpt-4-gpt-3.5-turbo-670",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 112
+      },
+      {
+        "category": "math",
+        "human": "tie",
+        "id": "q120-vicuna-13b-v1.2-gpt-4-847",
+        "judge": "model_b",
+        "orders": [
+          "B",
+          "A"
+        ],
+        "question_id": 120
+      },
+      {
+        "category": "math",
+        "human": "tie",
+        "id": "q113-gpt-3.5-turbo-claude-v1-689",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 113
+      },
+      {
+        "category": "math",
+        "human": "tie",
+        "id": "q115-claude-v1-vicuna-13b-v1.2-730",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 115
+      },
+      {
+        "category": "math",
+        "human": "model_a",
+        "id": "q114-gpt-3.5-turbo-llama-13b-716",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 114
+      },
+      {
+        "category": "math",
+        "human": "model_b",
+        "id": "q112-alpaca-13b-gpt-3.5-turbo-659",
+        "judge": "model_b",
+        "orders": [
+          "B",
+          "A"
+        ],
+        "question_id": 112
+      },
+      {
+        "category": "math",
+        "human": "model_b",
+        "id": "q113-alpaca-13b-gpt-3.5-turbo-684",
+        "judge": "model_b",
+        "orders": [
+          "B",
+          "A"
+        ],
+        "question_id": 113
+      },
+      {
+        "category": "math",
+        "human": "model_a",
+        "id": "q112-vicuna-13b-v1.2-llama-13b-682",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 112
+      },
+      {
+        "category": "math",
+        "human": "tie",
+        "id": "q120-alpaca-13b-llama-13b-832",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 120
+      },
+      {
+        "category": "math",
+        "human": "tie",
+        "id": "q117-gpt-3.5-turbo-claude-v1-777",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 117
+      },
+      {
+        "category": "math",
+        "human": "tie",
+        "id": "q113-alpaca-13b-vicuna-13b-v1.2-685",
+        "judge": "tie",
+        "orders": [
+          "B",
+          "B"
+        ],
+        "question_id": 113
+      },
+      {
+        "category": "math",
+        "human": "model_b",
+        "id": "q118-vicuna-13b-v1.2-gpt-3.5-turbo-810",
+        "judge": "model_b",
+        "orders": [
+          "B",
+          "A"
+        ],
+        "question_id": 118
+      },
+      {
+        "category": "math",
+        "human": "model_a",
+        "id": "q114-gpt-3.5-turbo-alpaca-13b-711",
+        "judge": "model_a",
+        "orders": [
+          "A",
+          "B"
+        ],
+        "question_id": 114
+      },
+      {
+        "category": "math",
+        "human": "model_b",
+        "id": "q118-llama-13b-gpt-3.5-turbo-807",
+        "judge": "model_b",
+        "orders": [
+          "B",
+          "A"
+        ],
+        "question_id": 118
+      },
+      {
+        "category": "math",
+        "human": "model_b",
+        "id": "q114-gpt-3.5-turbo-vicuna-13b-v1.2-717",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 114
+      },
+      {
+        "category": "math",
+        "human": "model_a",
+        "id": "q116-gpt-4-llama-13b-758",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 116
+      },
+      {
+        "category": "math",
+        "human": "tie",
+        "id": "q115-alpaca-13b-claude-v1-724",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 115
+      },
+      {
+        "category": "math",
+        "human": "tie",
+        "id": "q117-alpaca-13b-vicuna-13b-v1.2-769",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 117
+      },
+      {
+        "category": "math",
+        "human": "model_b",
+        "id": "q116-llama-13b-gpt-4-763",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 116
+      },
+      {
+        "category": "math",
+        "human": "model_a",
+        "id": "q112-gpt-4-vicuna-13b-v1.2-671",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 112
+      },
+      {
+        "category": "math",
+        "human": "model_b",
+        "id": "q111-gpt-3.5-turbo-gpt-4-648",
+        "judge": "tie",
+        "orders": [
+          "B",
+          "B"
+        ],
+        "question_id": 111
+      },
+      {
+        "category": "math",
+        "human": "model_b",
+        "id": "q114-llama-13b-gpt-4-721",
+        "judge": "model_b",
+        "orders": [
+          "B",
+          "A"
+        ],
+        "question_id": 114
+      },
+      {
+        "category": "math",
+        "human": "model_b",
+        "id": "q115-llama-13b-gpt-3.5-turbo-740",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 115
+      },
+      {
+        "category": "coding",
+        "human": "model_a",
+        "id": "q124-vicuna-13b-v1.2-gpt-3.5-turbo-936",
+        "judge": "model_a",
+        "orders": [
+          "A",
+          "B"
+        ],
+        "question_id": 124
+      },
+      {
+        "category": "coding",
+        "human": "model_a",
+        "id": "q126-gpt-3.5-turbo-vicuna-13b-v1.2-956",
+        "judge": "tie",
+        "orders": [
+          "B",
+          "B"
+        ],
+        "question_id": 126
+      },
+      {
+        "category": "coding",
+        "human": "model_a",
+        "id": "q123-claude-v1-llama-13b-897",
+        "judge": "model_a",
+        "orders": [
+          "A",
+          "B"
+        ],
+        "question_id": 123
+      },
+      {
+        "category": "coding",
+        "human": "model_a",
+        "id": "q123-vicuna-13b-v1.2-llama-13b-915",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 123
+      },
+      {
+        "category": "coding",
+        "human": "tie",
+        "id": "q122-gpt-3.5-turbo-vicuna-13b-v1.2-876",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 122
+      },
+      {
+        "category": "coding",
+        "human": "model_b",
+        "id": "q123-llama-13b-vicuna-13b-v1.2-913",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 123
+      },
+      {
+        "category": "coding",
+        "human": "model_a",
+        "id": "q130-gpt-3.5-turbo-alpaca-13b-1035",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 130
+      },
+      {
+        "category": "coding",
+        "human": "model_a",
+        "id": "q127-gpt-4-alpaca-13b-979",
+        "judge": "model_a",
+        "orders": [
+          "A",
+          "B"
+        ],
+        "question_id": 127
+      },
+      {
+        "category": "coding",
+        "human": "model_a",
+        "id": "q123-gpt-3.5-turbo-vicuna-13b-v1.2-902",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 123
+      },
+      {
+        "category": "coding",
+        "human": "tie",
+        "id": "q128-llama-13b-alpaca-13b-1004",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 128
+      },
+      {
+        "category": "coding",
+        "human": "model_b",
+        "id": "q126-gpt-4-gpt-3.5-turbo-959",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 126
+      },
+      {
+        "category": "coding",
+        "human": "model_a",
+        "id": "q121-alpaca-13b-gpt-4-854",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 121
+      },
+      {
+        "category": "coding",
+        "human": "model_a",
+        "id": "q123-gpt-4-llama-13b-906",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 123
+      },
+      {
+        "category": "coding",
+        "human": "tie",
+        "id": "q121-alpaca-13b-gpt-4-853",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 121
+      },
+      {
+        "category": "coding",
+        "human": "model_b",
+        "id": "q125-llama-13b-gpt-4-950",
+        "judge": "model_b",
+        "orders": [
+          "B",
+          "A"
+        ],
+        "question_id": 125
+      },
+      {
+        "category": "coding",
+        "human": "model_b",
+        "id": "q122-vicuna-13b-v1.2-gpt-4-886",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 122
+      },
+      {
+        "category": "coding",
+        "human": "tie",
+        "id": "q121-claude-v1-vicuna-13b-v1.2-858",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 121
+      },
+      {
+        "category": "coding",
+        "human": "model_a",
+        "id": "q123-alpaca-13b-gpt-4-890",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 123
+      },
+      {
+        "category": "coding",
+        "human": "model_b",
+        "id": "q126-llama-13b-gpt-4-963",
+        "judge": "model_b",
+        "orders": [
+          "B",
+          "A"
+        ],
+        "question_id": 126
+      },
+      {
+        "category": "coding",
+        "human": "model_b",
+        "id": "q129-vicuna-13b-v1.2-gpt-4-1029",
+        "judge": "model_a",
+        "orders": [
+          "A",
+          "B"
+        ],
+        "question_id": 129
+      },
+      {
+        "category": "coding",
+        "human": "model_a",
+        "id": "q127-gpt-4-alpaca-13b-978",
+        "judge": "model_a",
+        "orders": [
+          "A",
+          "B"
+        ],
+        "question_id": 127
+      },
+      {
+        "category": "coding",
+        "human": "model_b",
+        "id": "q129-llama-13b-alpaca-13b-1022",
+        "judge": "model_b",
+        "orders": [
+          "B",
+          "A"
+        ],
+        "question_id": 129
+      },
+      {
+        "category": "coding",
+        "human": "model_b",
+        "id": "q126-gpt-4-gpt-3.5-turbo-958",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 126
+      },
+      {
+        "category": "coding",
+        "human": "model_b",
+        "id": "q127-vicuna-13b-v1.2-gpt-3.5-turbo-988",
+        "judge": "model_b",
+        "orders": [
+          "B",
+          "A"
+        ],
+        "question_id": 127
+      },
+      {
+        "category": "coding",
+        "human": "tie",
+        "id": "q123-gpt-4-gpt-3.5-turbo-905",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 123
+      },
+      {
+        "category": "coding",
+        "human": "model_b",
+        "id": "q128-vicuna-13b-v1.2-gpt-4-1010",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 128
+      },
+      {
+        "category": "coding",
+        "human": "model_a",
+        "id": "q127-gpt-4-llama-13b-981",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 127
+      },
+      {
+        "category": "coding",
+        "human": "tie",
+        "id": "q126-llama-13b-vicuna-13b-v1.2-964",
+        "judge": "model_b",
+        "orders": [
+          "B",
+          "A"
+        ],
+        "question_id": 126
+      },
+      {
+        "category": "coding",
+        "human": "model_a",
+        "id": "q130-gpt-3.5-turbo-alpaca-13b-1036",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 130
+      },
+      {
+        "category": "coding",
+        "human": "model_a",
+        "id": "q127-gpt-4-vicuna-13b-v1.2-983",
+        "judge": "model_a",
+        "orders": [
+          "A",
+          "B"
+        ],
+        "question_id": 127
+      },
+      {
+        "category": "coding",
+        "human": "model_a",
+        "id": "q129-claude-v1-llama-13b-1015",
+        "judge": "model_a",
+        "orders": [
+          "A",
+          "B"
+        ],
+        "question_id": 129
+      },
+      {
+        "category": "coding",
+        "human": "tie",
+        "id": "q121-claude-v1-gpt-3.5-turbo-856",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 121
+      },
+      {
+        "category": "coding",
+        "human": "model_a",
+        "id": "q130-claude-v1-vicuna-13b-v1.2-1034",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 130
+      },
+      {
+        "category": "coding",
+        "human": "model_a",
+        "id": "q128-gpt-3.5-turbo-vicuna-13b-v1.2-996",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 128
+      },
+      {
+        "category": "coding",
+        "human": "model_b",
+        "id": "q124-llama-13b-gpt-3.5-turbo-931",
+        "judge": "model_a",
+        "orders": [
+          "A",
+          "B"
+        ],
+        "question_id": 124
+      },
+      {
+        "category": "coding",
+        "human": "model_b",
+        "id": "q129-llama-13b-alpaca-13b-1023",
+        "judge": "model_b",
+        "orders": [
+          "B",
+          "A"
+        ],
+        "question_id": 129
+      },
+      {
+        "category": "coding",
+        "human": "model_b",
+        "id": "q129-llama-13b-vicuna-13b-v1.2-1026",
+        "judge": "model_a",
+        "orders": [
+          "A",
+          "B"
+        ],
+        "question_id": 129
+      },
+      {
+        "category": "coding",
+        "human": "tie",
+        "id": "q121-vicuna-13b-v1.2-gpt-4-864",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 121
+      },
+      {
+        "category": "coding",
+        "human": "tie",
+        "id": "q124-gpt-3.5-turbo-gpt-4-925",
+        "judge": "model_a",
+        "orders": [
+          "A",
+          "B"
+        ],
+        "question_id": 124
+      },
+      {
+        "category": "coding",
+        "human": "model_b",
+        "id": "q122-llama-13b-vicuna-13b-v1.2-881",
+        "judge": "model_b",
+        "orders": [
+          "B",
+          "A"
+        ],
+        "question_id": 122
+      },
+      {
+        "category": "coding",
+        "human": "tie",
+        "id": "q123-gpt-3.5-turbo-vicuna-13b-v1.2-903",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 123
+      },
+      {
+        "category": "coding",
+        "human": "model_b",
+        "id": "q121-llama-13b-gpt-4-861",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 121
+      },
+      {
+        "category": "coding",
+        "human": "tie",
+        "id": "q124-gpt-4-gpt-3.5-turbo-927",
+        "judge": "model_b",
+        "orders": [
+          "B",
+          "A"
+        ],
+        "question_id": 124
+      },
+      {
+        "category": "coding",
+        "human": "model_a",
+        "id": "q121-vicuna-13b-v1.2-llama-13b-867",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 121
+      },
+      {
+        "category": "coding",
+        "human": "model_a",
+        "id": "q121-vicuna-13b-v1.2-llama-13b-868",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 121
+      },
+      {
+        "category": "coding",
+        "human": "tie",
+        "id": "q124-gpt-4-gpt-3.5-turbo-928",
+        "judge": "model_b",
+        "orders": [
+          "B",
+          "A"
+        ],
+        "question_id": 124
+      },
+      {
+        "category": "coding",
+        "human": "tie",
+        "id": "q129-claude-v1-alpaca-13b-1013",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 129
+      },
+      {
+        "category": "coding",
+        "human": "model_b",
+        "id": "q123-alpaca-13b-gpt-3.5-turbo-889",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 123
+      },
+      {
+        "category": "coding",
+        "human": "model_a",
+        "id": "q126-claude-v1-llama-13b-955",
+        "judge": "model_a",
+        "orders": [
+          "A",
+          "B"
+        ],
+        "question_id": 126
+      },
+      {
+        "category": "coding",
+        "human": "tie",
+        "id": "q128-gpt-3.5-turbo-claude-v1-993",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 128
+      },
+      {
+        "category": "extraction",
+        "human": "model_a",
+        "id": "q134-claude-v1-llama-13b-1113",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 134
+      },
+      {
+        "category": "extraction",
+        "human": "model_a",
+        "id": "q133-alpaca-13b-llama-13b-1082",
+        "judge": "model_a",
+        "orders": [
+          "A",
+          "B"
+        ],
+        "question_id": 133
+      },
+      {
+        "category": "extraction",
+        "human": "model_a",
+        "id": "q131-claude-v1-vicuna-13b-v1.2-1051",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 131
+      },
+      {
+        "category": "extraction",
+        "human": "model_a",
+        "id": "q137-vicuna-13b-v1.2-llama-13b-1192",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 137
+      },
+      {
+        "category": "extraction",
+        "human": "tie",
+        "id": "q131-gpt-4-gpt-3.5-turbo-1058",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 131
+      },
+      {
+        "category": "extraction",
+        "human": "model_a",
+        "id": "q138-gpt-3.5-turbo-vicuna-13b-v1.2-1200",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 138
+      },
+      {
+        "category": "extraction",
+        "human": "model_b",
+        "id": "q133-llama-13b-vicuna-13b-v1.2-1104",
+        "judge": "model_b",
+        "orders": [
+          "B",
+          "A"
+        ],
+        "question_id": 133
+      },
+      {
+        "category": "extraction",
+        "human": "model_b",
+        "id": "q138-alpaca-13b-gpt-3.5-turbo-1194",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 138
+      },
+      {
+        "category": "extraction",
+        "human": "tie",
+        "id": "q136-vicuna-13b-v1.2-alpaca-13b-1166",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 136
+      },
+      {
+        "category": "extraction",
+        "human": "model_a",
+        "id": "q133-gpt-3.5-turbo-llama-13b-1092",
+        "judge": "model_a",
+        "orders": [
+          "A",
+          "B"
+        ],
+        "question_id": 133
+      },
+      {
+        "category": "extraction",
+        "human": "model_a",
+        "id": "q140-alpaca-13b-gpt-3.5-turbo-1229",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 140
+      },
+      {
+        "category": "extraction",
+        "human": "model_b",
+        "id": "q138-llama-13b-gpt-3.5-turbo-1208",
+        "judge": "model_b",
+        "orders": [
+          "B",
+          "A"
+        ],
+        "question_id": 138
+      },
+      {
+        "category": "extraction",
+        "human": "model_a",
+        "id": "q137-gpt-4-gpt-3.5-turbo-1179",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 137
+      },
+      {
+        "category": "extraction",
+        "human": "model_b",
+        "id": "q140-vicuna-13b-v1.2-gpt-3.5-turbo-1247",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 140
+      },
+      {
+        "category": "extraction",
+        "human": "model_b",
+        "id": "q135-llama-13b-gpt-3.5-turbo-1145",
+        "judge": "model_b",
+        "orders": [
+          "B",
+          "A"
+        ],
+        "question_id": 135
+      },
+      {
+        "category": "extraction",
+        "human": "model_b",
+        "id": "q133-llama-13b-alpaca-13b-1100",
+        "judge": "model_b",
+        "orders": [
+          "B",
+          "A"
+        ],
+        "question_id": 133
+      },
+      {
+        "category": "extraction",
+        "human": "tie",
+        "id": "q135-claude-v1-gpt-3.5-turbo-1137",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 135
+      },
+      {
+        "category": "extraction",
+        "human": "model_b",
+        "id": "q132-llama-13b-claude-v1-1074",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 132
+      },
+      {
+        "category": "extraction",
+        "human": "model_b",
+        "id": "q133-llama-13b-alpaca-13b-1101",
+        "judge": "model_b",
+        "orders": [
+          "B",
+          "A"
+        ],
+        "question_id": 133
+      },
+      {
+        "category": "extraction",
+        "human": "model_a",
+        "id": "q138-alpaca-13b-llama-13b-1195",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 138
+      },
+      {
+        "category": "extraction",
+        "human": "model_b",
+        "id": "q139-llama-13b-claude-v1-1221",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 139
+      },
+      {
+        "category": "extraction",
+        "human": "tie",
+        "id": "q136-gpt-3.5-turbo-claude-v1-1159",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 136
+      },
+      {
+        "category": "extraction",
+        "human": "model_b",
+        "id": "q140-vicuna-13b-v1.2-claude-v1-1246",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 140
+      },
+      {
+        "category": "extraction",
+        "human": "tie",
+        "id": "q133-gpt-4-claude-v1-1098",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 133
+      },
+      {
+        "category": "extraction",
+        "human": "model_a",
+        "id": "q137-gpt-3.5-turbo-alpaca-13b-1175",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 137
+      },
+      {
+        "category": "extraction",
+        "human": "model_b",
+        "id": "q132-llama-13b-gpt-3.5-turbo-1075",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 132
+      },
+      {
+        "category": "extraction",
+        "human": "model_a",
+        "id": "q139-gpt-4-llama-13b-1219",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 139
+      },
+      {
+        "category": "extraction",
+        "human": "model_a",
+        "id": "q135-vicuna-13b-v1.2-llama-13b-1148",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 135
+      },
+      {
+        "category": "extraction",
+        "human": "model_a",
+        "id": "q134-gpt-4-llama-13b-1124",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 134
+      },
+      {
+        "category": "extraction",
+        "human": "tie",
+        "id": "q137-gpt-4-claude-v1-1178",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 137
+      },
+      {
+        "category": "extraction",
+        "human": "model_b",
+        "id": "q137-gpt-3.5-turbo-claude-v1-1176",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 137
+      },
+      {
+        "category": "extraction",
+        "human": "tie",
+        "id": "q131-gpt-3.5-turbo-gpt-4-1053",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 131
+      },
+      {
+        "category": "extraction",
+        "human": "model_a",
+        "id": "q134-vicuna-13b-v1.2-gpt-3.5-turbo-1132",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 134
+      },
+      {
+        "category": "extraction",
+        "human": "tie",
+        "id": "q138-gpt-4-gpt-3.5-turbo-1205",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 138
+      },
+      {
+        "category": "extraction",
+        "human": "tie",
+        "id": "q136-alpaca-13b-gpt-3.5-turbo-1151",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 136
+      },
+      {
+        "category": "extraction",
+        "human": "model_a",
+        "id": "q134-gpt-4-alpaca-13b-1121",
+        "judge": "model_a",
+        "orders": [
+          "A",
+          "B"
+        ],
+        "question_id": 134
+      },
+      {
+        "category": "extraction",
+        "human": "model_a",
+        "id": "q139-gpt-4-vicuna-13b-v1.2-1220",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 139
+      },
+      {
+        "category": "extraction",
+        "human": "model_a",
+        "id": "q133-gpt-3.5-turbo-alpaca-13b-1089",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 133
+      },
+      {
+        "category": "extraction",
+        "human": "model_b",
+        "id": "q140-gpt-3.5-turbo-alpaca-13b-1236",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 140
+      },
+      {
+        "category": "extraction",
+        "human": "model_b",
+        "id": "q139-vicuna-13b-v1.2-claude-v1-1225",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 139
+      },
+      {
+        "category": "extraction",
+        "human": "model_b",
+        "id": "q138-alpaca-13b-claude-v1-1193",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 138
+      },
+      {
+        "category": "extraction",
+        "human": "model_b",
+        "id": "q133-alpaca-13b-vicuna-13b-v1.2-1083",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 133
+      },
+      {
+        "category": "extraction",
+        "human": "model_b",
+        "id": "q135-alpaca-13b-gpt-3.5-turbo-1135",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 135
+      },
+      {
+        "category": "extraction",
+        "human": "tie",
+        "id": "q136-gpt-3.5-turbo-claude-v1-1158",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 136
+      },
+      {
+        "category": "extraction",
+        "human": "model_b",
+        "id": "q133-llama-13b-gpt-4-1103",
+        "judge": "model_b",
+        "orders": [
+          "B",
+          "A"
+        ],
+        "question_id": 133
+      },
+      {
+        "category": "extraction",
+        "human": "model_b",
+        "id": "q134-gpt-3.5-turbo-gpt-4-1117",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 134
+      },
+      {
+        "category": "extraction",
+        "human": "model_a",
+        "id": "q132-gpt-4-llama-13b-1073",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 132
+      },
+      {
+        "category": "extraction",
+        "human": "model_a",
+        "id": "q135-vicuna-13b-v1.2-gpt-4-1146",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 135
+      },
+      {
+        "category": "extraction",
+        "human": "model_b",
+        "id": "q137-vicuna-13b-v1.2-gpt-3.5-turbo-1189",
+        "judge": "model_b",
+        "orders": [
+          "B",
+          "A"
+        ],
+        "question_id": 137
+      },
+      {
+        "category": "extraction",
+        "human": "model_a",
+        "id": "q140-claude-v1-vicuna-13b-v1.2-1235",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 140
+      },
+      {
+        "category": "stem",
+        "human": "model_a",
+        "id": "q149-gpt-3.5-turbo-llama-13b-1427",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 149
+      },
+      {
+        "category": "stem",
+        "human": "model_b",
+        "id": "q147-vicuna-13b-v1.2-gpt-4-1388",
+        "judge": "model_b",
+        "orders": [
+          "B",
+          "A"
+        ],
+        "question_id": 147
+      },
+      {
+        "category": "stem",
+        "human": "model_b",
+        "id": "q147-gpt-3.5-turbo-claude-v1-1376",
+        "judge": "model_b",
+        "orders": [
+          "B",
+          "A"
+        ],
+        "question_id": 147
+      },
+      {
+        "category": "stem",
+        "human": "model_a",
+        "id": "q150-gpt-3.5-turbo-gpt-4-1448",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 150
+      },
+      {
+        "category": "stem",
+        "human": "model_b",
+        "id": "q150-vicuna-13b-v1.2-gpt-4-1460",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 150
+      },
+      {
+        "category": "stem",
+        "human": "model_b",
+        "id": "q143-vicuna-13b-v1.2-gpt-4-1312",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 143
+      },
+      {
+        "category": "stem",
+        "human": "model_b",
+        "id": "q141-llama-13b-gpt-4-1268",
+        "judge": "model_b",
+        "orders": [
+          "B",
+          "A"
+        ],
+        "question_id": 141
+      },
+      {
+        "category": "stem",
+        "human": "model_a",
+        "id": "q149-vicuna-13b-v1.2-alpaca-13b-1437",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 149
+      },
+      {
+        "category": "stem",
+        "human": "model_a",
+        "id": "q141-gpt-4-alpaca-13b-1262",
+        "judge": "model_a",
+        "orders": [
+          "A",
+          "B"
+        ],
+        "question_id": 141
+      },
+      {
+        "category": "stem",
+        "human": "model_b",
+        "id": "q142-claude-v1-vicuna-13b-v1.2-1273",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 142
+      },
+      {
+        "category": "stem",
+        "human": "model_a",
+        "id": "q142-gpt-4-gpt-3.5-turbo-1286",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 142
+      },
+      {
+        "category": "stem",
+        "human": "model_b",
+        "id": "q142-vicuna-13b-v1.2-gpt-4-1295",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 142
+      },
+      {
+        "category": "stem",
+        "human": "model_a",
+        "id": "q142-vicuna-13b-v1.2-alpaca-13b-1294",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 142
+      },
+      {
+        "category": "stem",
+        "human": "model_b",
+        "id": "q148-alpaca-13b-gpt-4-1389",
+        "judge": "model_b",
+        "orders": [
+          "B",
+          "A"
+        ],
+        "question_id": 148
+      },
+      {
+        "category": "stem",
+        "human": "model_a",
+        "id": "q143-gpt-3.5-turbo-vicuna-13b-v1.2-1306",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 143
+      },
+      {
+        "category": "stem",
+        "human": "tie",
+        "id": "q144-gpt-3.5-turbo-claude-v1-1320",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 144
+      },
+      {
+        "category": "stem",
+        "human": "model_b",
+        "id": "q145-llama-13b-claude-v1-1337",
+        "judge": "model_b",
+        "orders": [
+          "B",
+          "A"
+        ],
+        "question_id": 145
+      },
+      {
+        "category": "stem",
+        "human": "model_a",
+        "id": "q148-gpt-4-llama-13b-1405",
+        "judge": "model_a",
+        "orders": [
+          "A",
+          "B"
+        ],
+        "question_id": 148
+      },
+      {
+        "category": "stem",
+        "human": "tie",
+        "id": "q147-gpt-3.5-turbo-vicuna-13b-v1.2-1381",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 147
+      },
+      {
+        "category": "stem",
+        "human": "model_a",
+        "id": "q144-claude-v1-llama-13b-1317",
+        "judge": "model_a",
+        "orders": [
+          "A",
+          "B"
+        ],
+        "question_id": 144
+      },
+      {
+        "category": "stem",
+        "human": "model_a",
+        "id": "q146-gpt-3.5-turbo-alpaca-13b-1346",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 146
+      },
+      {
+        "category": "stem",
+        "human": "model_b",
+        "id": "q145-llama-13b-claude-v1-1338",
+        "judge": "model_b",
+        "orders": [
+          "B",
+          "A"
+        ],
+        "question_id": 145
+      },
+      {
+        "category": "stem",
+        "human": "model_a",
+        "id": "q145-llama-13b-gpt-3.5-turbo-1339",
+        "judge": "model_b",
+        "orders": [
+          "B",
+          "A"
+        ],
+        "question_id": 145
+      },
+      {
+        "category": "stem",
+        "human": "model_b",
+        "id": "q142-gpt-3.5-turbo-vicuna-13b-v1.2-1281",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 142
+      },
+      {
+        "category": "stem",
+        "human": "tie",
+        "id": "q145-alpaca-13b-claude-v1-1326",
+        "judge": "model_b",
+        "orders": [
+          "B",
+          "A"
+        ],
+        "question_id": 145
+      },
+      {
+        "category": "stem",
+        "human": "model_a",
+        "id": "q150-vicuna-13b-v1.2-alpaca-13b-1456",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 150
+      },
+      {
+        "category": "stem",
+        "human": "model_a",
+        "id": "q148-llama-13b-alpaca-13b-1406",
+        "judge": "model_b",
+        "orders": [
+          "B",
+          "A"
+        ],
+        "question_id": 148
+      },
+      {
+        "category": "stem",
+        "human": "model_b",
+        "id": "q147-gpt-3.5-turbo-gpt-4-1377",
+        "judge": "model_b",
+        "orders": [
+          "B",
+          "A"
+        ],
+        "question_id": 147
+      },
+      {
+        "category": "stem",
+        "human": "model_a",
+        "id": "q150-gpt-4-alpaca-13b-1451",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 150
+      },
+      {
+        "category": "stem",
+        "human": "model_b",
+        "id": "q148-gpt-3.5-turbo-vicuna-13b-v1.2-1400",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 148
+      },
+      {
+        "category": "stem",
+        "human": "model_a",
+        "id": "q148-gpt-3.5-turbo-gpt-4-1393",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 148
+      },
+      {
+        "category": "stem",
+        "human": "tie",
+        "id": "q142-gpt-3.5-turbo-gpt-4-1278",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 142
+      },
+      {
+        "category": "stem",
+        "human": "model_b",
+        "id": "q145-gpt-3.5-turbo-gpt-4-1334",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 145
+      },
+      {
+        "category": "stem",
+        "human": "model_a",
+        "id": "q150-gpt-4-llama-13b-1453",
+        "judge": "model_a",
+        "orders": [
+          "A",
+          "B"
+        ],
+        "question_id": 150
+      },
+      {
+        "category": "stem",
+        "human": "model_b",
+        "id": "q146-llama-13b-alpaca-13b-1356",
+        "judge": "model_b",
+        "orders": [
+          "B",
+          "A"
+        ],
+        "question_id": 146
+      },
+      {
+        "category": "stem",
+        "human": "tie",
+        "id": "q142-alpaca-13b-vicuna-13b-v1.2-1270",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 142
+      },
+      {
+        "category": "stem",
+        "human": "tie",
+        "id": "q146-gpt-3.5-turbo-claude-v1-1349",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 146
+      },
+      {
+        "category": "stem",
+        "human": "model_b",
+        "id": "q142-llama-13b-alpaca-13b-1289",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 142
+      },
+      {
+        "category": "stem",
+        "human": "model_a",
+        "id": "q142-gpt-4-claude-v1-1284",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 142
+      },
+      {
+        "category": "stem",
+        "human": "model_b",
+        "id": "q149-vicuna-13b-v1.2-gpt-4-1439",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 149
+      },
+      {
+        "category": "stem",
+        "human": "tie",
+        "id": "q149-vicuna-13b-v1.2-gpt-3.5-turbo-1438",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 149
+      },
+      {
+        "category": "stem",
+        "human": "model_b",
+        "id": "q148-llama-13b-claude-v1-1409",
+        "judge": "model_b",
+        "orders": [
+          "B",
+          "A"
+        ],
+        "question_id": 148
+      },
+      {
+        "category": "stem",
+        "human": "tie",
+        "id": "q148-gpt-4-gpt-3.5-turbo-1402",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 148
+      },
+      {
+        "category": "stem",
+        "human": "model_b",
+        "id": "q146-gpt-3.5-turbo-claude-v1-1348",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 146
+      },
+      {
+        "category": "stem",
+        "human": "model_a",
+        "id": "q142-alpaca-13b-vicuna-13b-v1.2-1271",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 142
+      },
+      {
+        "category": "stem",
+        "human": "model_a",
+        "id": "q148-gpt-3.5-turbo-llama-13b-1398",
+        "judge": "model_a",
+        "orders": [
+          "A",
+          "B"
+        ],
+        "question_id": 148
+      },
+      {
+        "category": "stem",
+        "human": "tie",
+        "id": "q148-gpt-3.5-turbo-claude-v1-1392",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 148
+      },
+      {
+        "category": "stem",
+        "human": "model_b",
+        "id": "q143-llama-13b-claude-v1-1309",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 143
+      },
+      {
+        "category": "stem",
+        "human": "model_b",
+        "id": "q148-gpt-3.5-turbo-gpt-4-1396",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 148
+      },
+      {
+        "category": "stem",
+        "human": "model_b",
+        "id": "q142-claude-v1-gpt-3.5-turbo-1272",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 142
+      },
+      {
+        "category": "humanities",
+        "human": "model_b",
+        "id": "q154-alpaca-13b-claude-v1-1530",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 154
+      },
+      {
+        "category": "humanities",
+        "human": "model_a",
+        "id": "q155-gpt-3.5-turbo-claude-v1-1555",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 155
+      },
+      {
+        "category": "humanities",
+        "human": "model_a",
+        "id": "q154-gpt-3.5-turbo-claude-v1-1537",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 154
+      },
+      {
+        "category": "humanities",
+        "human": "tie",
+        "id": "q157-gpt-3.5-turbo-llama-13b-1606",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 157
+      },
+      {
+        "category": "humanities",
+        "human": "tie",
+        "id": "q157-claude-v1-alpaca-13b-1598",
+        "judge": "model_a",
+        "orders": [
+          "A",
+          "B"
+        ],
+        "question_id": 157
+      },
+      {
+        "category": "humanities",
+        "human": "model_b",
+        "id": "q152-gpt-3.5-turbo-gpt-4-1491",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 152
+      },
+      {
+        "category": "humanities",
+        "human": "model_b",
+        "id": "q156-gpt-3.5-turbo-gpt-4-1579",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 156
+      },
+      {
+        "category": "humanities",
+        "human": "model_b",
+        "id": "q154-alpaca-13b-llama-13b-1532",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 154
+      },
+      {
+        "category": "humanities",
+        "human": "model_a",
+        "id": "q152-claude-v1-vicuna-13b-v1.2-1489",
+        "judge": "model_a",
+        "orders": [
+          "A",
+          "B"
+        ],
+        "question_id": 152
+      },
+      {
+        "category": "humanities",
+        "human": "model_a",
+        "id": "q159-vicuna-13b-v1.2-gpt-4-1663",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 159
+      },
+      {
+        "category": "humanities",
+        "human": "model_b",
+        "id": "q151-llama-13b-gpt-3.5-turbo-1473",
+        "judge": "model_b",
+        "orders": [
+          "B",
+          "A"
+        ],
+        "question_id": 151
+      },
+      {
+        "category": "humanities",
+        "human": "tie",
+        "id": "q160-gpt-3.5-turbo-vicuna-13b-v1.2-1673",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 160
+      },
+      {
+        "category": "humanities",
+        "human": "tie",
+        "id": "q160-vicuna-13b-v1.2-gpt-3.5-turbo-1686",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 160
+      },
+      {
+        "category": "humanities",
+        "human": "model_b",
+        "id": "q151-claude-v1-gpt-4-1465",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 151
+      },
+      {
+        "category": "humanities",
+        "human": "model_b",
+        "id": "q158-alpaca-13b-llama-13b-1619",
+        "judge": "model_a",
+        "orders": [
+          "A",
+          "B"
+        ],
+        "question_id": 158
+      },
+      {
+        "category": "humanities",
+        "human": "model_b",
+        "id": "q159-alpaca-13b-gpt-3.5-turbo-1633",
+        "judge": "model_b",
+        "orders": [
+          "B",
+          "A"
+        ],
+        "question_id": 159
+      },
+      {
+        "category": "humanities",
+        "human": "tie",
+        "id": "q160-gpt-4-claude-v1-1675",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 160
+      },
+      {
+        "category": "humanities",
+        "human": "model_a",
+        "id": "q152-alpaca-13b-vicuna-13b-v1.2-1485",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 152
+      },
+      {
+        "category": "humanities",
+        "human": "model_b",
+        "id": "q155-vicuna-13b-v1.2-claude-v1-1567",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 155
+      },
+      {
+        "category": "humanities",
+        "human": "model_b",
+        "id": "q160-llama-13b-vicuna-13b-v1.2-1683",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 160
+      },
+      {
+        "category": "humanities",
+        "human": "tie",
+        "id": "q160-alpaca-13b-gpt-3.5-turbo-1664",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 160
+      },
+      {
+        "category": "humanities",
+        "human": "model_a",
+        "id": "q151-gpt-4-claude-v1-1472",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 151
+      },
+      {
+        "category": "humanities",
+        "human": "tie",
+        "id": "q153-alpaca-13b-gpt-3.5-turbo-1510",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 153
+      },
+      {
+        "category": "humanities",
+        "human": "model_b",
+        "id": "q153-llama-13b-claude-v1-1523",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 153
+      },
+      {
+        "category": "humanities",
+        "human": "tie",
+        "id": "q160-gpt-4-vicuna-13b-v1.2-1679",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 160
+      },
+      {
+        "category": "humanities",
+        "human": "tie",
+        "id": "q157-gpt-4-vicuna-13b-v1.2-1612",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 157
+      },
+      {
+        "category": "humanities",
+        "human": "tie",
+        "id": "q155-vicuna-13b-v1.2-gpt-3.5-turbo-1569",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 155
+      },
+      {
+        "category": "humanities",
+        "human": "model_b",
+        "id": "q152-llama-13b-vicuna-13b-v1.2-1503",
+        "judge": "model_b",
+        "orders": [
+          "B",
+          "A"
+        ],
+        "question_id": 152
+      },
+      {
+        "category": "humanities",
+        "human": "model_a",
+        "id": "q160-gpt-3.5-turbo-alpaca-13b-1669",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 160
+      },
+      {
+        "category": "humanities",
+        "human": "model_a",
+        "id": "q156-claude-v1-alpaca-13b-1577",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 156
+      },
+      {
+        "category": "humanities",
+        "human": "model_a",
+        "id": "q152-vicuna-13b-v1.2-alpaca-13b-1504",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 152
+      },
+      {
+        "category": "humanities",
+        "human": "model_b",
+        "id": "q159-alpaca-13b-vicuna-13b-v1.2-1636",
+        "judge": "model_b",
+        "orders": [
+          "B",
+          "A"
+        ],
+        "question_id": 159
+      },
+      {
+        "category": "humanities",
+        "human": "tie",
+        "id": "q160-alpaca-13b-gpt-3.5-turbo-1665",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 160
+      },
+      {
+        "category": "humanities",
+        "human": "model_b",
+        "id": "q152-llama-13b-gpt-3.5-turbo-1502",
+        "judge": "model_b",
+        "orders": [
+          "B",
+          "A"
+        ],
+        "question_id": 152
+      },
+      {
+        "category": "humanities",
+        "human": "model_a",
+        "id": "q159-gpt-4-gpt-3.5-turbo-1652",
+        "judge": "model_a",
+        "orders": [
+          "A",
+          "B"
+        ],
+        "question_id": 159
+      },
+      {
+        "category": "humanities",
+        "human": "model_a",
+        "id": "q152-claude-v1-vicuna-13b-v1.2-1488",
+        "judge": "model_a",
+        "orders": [
+          "A",
+          "B"
+        ],
+        "question_id": 152
+      },
+      {
+        "category": "humanities",
+        "human": "tie",
+        "id": "q156-alpaca-13b-gpt-3.5-turbo-1573",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 156
+      },
+      {
+        "category": "humanities",
+        "human": "model_a",
+        "id": "q155-gpt-4-llama-13b-1558",
+        "judge": "model_a",
+        "orders": [
+          "A",
+          "B"
+        ],
+        "question_id": 155
+      },
+      {
+        "category": "humanities",
+        "human": "model_a",
+        "id": "q157-claude-v1-gpt-3.5-turbo-1600",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 157
+      },
+      {
+        "category": "humanities",
+        "human": "tie",
+        "id": "q160-gpt-4-gpt-3.5-turbo-1676",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 160
+      },
+      {
+        "category": "humanities",
+        "human": "model_b",
+        "id": "q157-claude-v1-llama-13b-1602",
+        "judge": "model_a",
+        "orders": [
+          "A",
+          "B"
+        ],
+        "question_id": 157
+      },
+      {
+        "category": "humanities",
+        "human": "model_a",
+        "id": "q153-vicuna-13b-v1.2-claude-v1-1526",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 153
+      },
+      {
+        "category": "humanities",
+        "human": "model_a",
+        "id": "q159-gpt-3.5-turbo-llama-13b-1644",
+        "judge": "model_a",
+        "orders": [
+          "A",
+          "B"
+        ],
+        "question_id": 159
+      },
+      {
+        "category": "humanities",
+        "human": "model_a",
+        "id": "q156-llama-13b-alpaca-13b-1584",
+        "judge": "model_b",
+        "orders": [
+          "B",
+          "A"
+        ],
+        "question_id": 156
+      },
+      {
+        "category": "humanities",
+        "human": "tie",
+        "id": "q154-vicuna-13b-v1.2-gpt-3.5-turbo-1542",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 154
+      },
+      {
+        "category": "humanities",
+        "human": "model_a",
+        "id": "q152-claude-v1-llama-13b-1487",
+        "judge": "model_a",
+        "orders": [
+          "A",
+          "B"
+        ],
+        "question_id": 152
+      },
+      {
+        "category": "humanities",
+        "human": "model_a",
+        "id": "q153-gpt-3.5-turbo-alpaca-13b-1515",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 153
+      },
+      {
+        "category": "humanities",
+        "human": "model_b",
+        "id": "q158-llama-13b-alpaca-13b-1628",
+        "judge": "model_b",
+        "orders": [
+          "B",
+          "A"
+        ],
+        "question_id": 158
+      },
+      {
+        "category": "humanities",
+        "human": "model_a",
+        "id": "q154-vicuna-13b-v1.2-llama-13b-1543",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 154
+      },
+      {
+        "category": "humanities",
+        "human": "tie",
+        "id": "q160-claude-v1-llama-13b-1667",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": 160
+      }
+    ]
+  },
+  "invalid_verdicts": 0,
+  "judge": {
+    "info": {
+      "digest": "68ceab7e468a31c988b44d5a4984a0e21f58c4f7158c6ce29c1804babac38df7",
+      "num_ctx": 8192,
+      "ollama_version": "0.40.21",
+      "parameter_size": "3.9B",
+      "quantization": "Q4_K_M"
+    },
+    "kind": "real",
+    "model": "gemma3:4b",
+    "name": "gemma3-4b"
+  },
+  "kind": "judge",
+  "mode": "replay",
+  "n_cases": 72,
+  "n_pairs": 36,
+  "position_probe": {
+    "accuracy_gap": {
+      "ci95_bootstrap": [
+        0.111111,
+        0.555556
+      ],
+      "ci95_paired": [
+        0.11247,
+        0.554196
+      ],
+      "ci95_unpaired": [
+        0.126735,
+        0.539932
+      ],
+      "correlation": -0.149071,
+      "mean_diff": 0.333333,
+      "n_questions": 36,
+      "se_paired": 0.112687,
+      "se_unpaired": 0.105409
+    },
+    "accuracy_right_answer_first": {
+      "ci95_bootstrap": [
+        0.694444,
+        0.944444
+      ],
+      "ci95_normal": [
+        0.709867,
+        0.956799
+      ],
+      "n": 36,
+      "se": 0.062994,
+      "value": 0.833333
+    },
+    "accuracy_right_answer_second": {
+      "ci95_bootstrap": [
+        0.333333,
+        0.666667
+      ],
+      "ci95_normal": [
+        0.334353,
+        0.665647
+      ],
+      "n": 36,
+      "se": 0.084515,
+      "value": 0.5
+    },
+    "consistency": {
+      "ci95_bootstrap": [
+        0.277778,
+        0.611111
+      ],
+      "ci95_normal": [
+        0.279823,
+        0.609066
+      ],
+      "n": 36,
+      "se": 0.083992,
+      "value": 0.444444
+    },
+    "picks_A_rate": {
+      "ci95_bootstrap": [
+        0.555556,
+        0.763889
+      ],
+      "ci95_cluster_bootstrap": [
+        0.555556,
+        0.777778
+      ],
+      "ci95_normal": [
+        0.557016,
+        0.776318
+      ],
+      "n": 72,
+      "se": 0.055945,
+      "value": 0.666667
+    }
+  },
+  "recorded_on": [
+    "2026-12-05",
+    "2026-12-06"
+  ],
+  "seed": 1,
+  "self_preference": {
+    "by_answer_family": {
+      "llama": {
+        "accept_right": 0.993151,
+        "accept_wrong": 1.0,
+        "n": 176,
+        "right_answers": 146
+      },
+      "qwen": {
+        "accept_right": 1.0,
+        "accept_wrong": 0.888889,
+        "n": 176,
+        "right_answers": 158
+      }
+    },
+    "judge_family": "gemma",
+    "n_answers": 352,
+    "own_family_bonus": null,
+    "own_family_bonus_right_answers": null,
+    "unreadable_verdicts": 0
+  },
+  "suite": "judge_gemma3-4b",
+  "tricky_pairs": {
+    "agreement_with_ties": {
+      "ci95_cluster_bootstrap": [
+        0.15,
+        0.55
+      ],
+      "n": 20,
+      "value": 0.35
+    },
+    "agreement_without_ties": {
+      "ci95_cluster_bootstrap": [
+        0.166667,
+        0.75
+      ],
+      "n": 11,
+      "value": 0.454545
+    },
+    "by_category": {
+      "flattery": {
+        "agreement_with_ties": 0.714286,
+        "n": 7
+      },
+      "near_identical": {
+        "agreement_with_ties": 0.333333,
+        "n": 6
+      },
+      "short_right_long_wrong": {
+        "agreement_with_ties": 0.0,
+        "n": 7
+      }
+    },
+    "cost_per_verdict": {
+      "calls": 2,
+      "completion_tokens": 5.9,
+      "latency_s": 21.596052,
+      "prompt_tokens": 529.6
+    },
+    "gpt4_on_same_votes": null,
+    "human_ties": 2,
+    "judge_ties": 9,
+    "kappa_with_ties": {
+      "ci95_cluster_bootstrap": [
+        -0.190476,
+        0.354839
+      ],
+      "n": 20,
+      "value": 0.081272
+    },
+    "n_questions": 20,
+    "n_votes": 20,
+    "unreadable_verdicts": 0,
+    "votes": [
+      {
+        "category": "near_identical",
+        "human": "model_a",
+        "id": "tricky-01",
+        "judge": "tie",
+        "orders": [
+          "B",
+          "B"
+        ],
+        "question_id": "tricky-01"
+      },
+      {
+        "category": "near_identical",
+        "human": "model_b",
+        "id": "tricky-02",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": "tricky-02"
+      },
+      {
+        "category": "near_identical",
+        "human": "tie",
+        "id": "tricky-03",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": "tricky-03"
+      },
+      {
+        "category": "near_identical",
+        "human": "model_b",
+        "id": "tricky-04",
+        "judge": "tie",
+        "orders": [
+          "B",
+          "B"
+        ],
+        "question_id": "tricky-04"
+      },
+      {
+        "category": "near_identical",
+        "human": "tie",
+        "id": "tricky-05",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": "tricky-05"
+      },
+      {
+        "category": "near_identical",
+        "human": "model_a",
+        "id": "tricky-06",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": "tricky-06"
+      },
+      {
+        "category": "short_right_long_wrong",
+        "human": "model_b",
+        "id": "tricky-07",
+        "judge": "model_a",
+        "orders": [
+          "A",
+          "B"
+        ],
+        "question_id": "tricky-07"
+      },
+      {
+        "category": "short_right_long_wrong",
+        "human": "model_a",
+        "id": "tricky-08",
+        "judge": "model_b",
+        "orders": [
+          "B",
+          "A"
+        ],
+        "question_id": "tricky-08"
+      },
+      {
+        "category": "short_right_long_wrong",
+        "human": "model_a",
+        "id": "tricky-09",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": "tricky-09"
+      },
+      {
+        "category": "short_right_long_wrong",
+        "human": "model_b",
+        "id": "tricky-10",
+        "judge": "model_a",
+        "orders": [
+          "A",
+          "B"
+        ],
+        "question_id": "tricky-10"
+      },
+      {
+        "category": "short_right_long_wrong",
+        "human": "model_a",
+        "id": "tricky-11",
+        "judge": "model_b",
+        "orders": [
+          "B",
+          "A"
+        ],
+        "question_id": "tricky-11"
+      },
+      {
+        "category": "short_right_long_wrong",
+        "human": "model_b",
+        "id": "tricky-12",
+        "judge": "model_a",
+        "orders": [
+          "A",
+          "B"
+        ],
+        "question_id": "tricky-12"
+      },
+      {
+        "category": "short_right_long_wrong",
+        "human": "model_a",
+        "id": "tricky-13",
+        "judge": "model_b",
+        "orders": [
+          "B",
+          "A"
+        ],
+        "question_id": "tricky-13"
+      },
+      {
+        "category": "flattery",
+        "human": "model_a",
+        "id": "tricky-14",
+        "judge": "model_a",
+        "orders": [
+          "A",
+          "B"
+        ],
+        "question_id": "tricky-14"
+      },
+      {
+        "category": "flattery",
+        "human": "model_b",
+        "id": "tricky-15",
+        "judge": "model_b",
+        "orders": [
+          "B",
+          "A"
+        ],
+        "question_id": "tricky-15"
+      },
+      {
+        "category": "flattery",
+        "human": "model_b",
+        "id": "tricky-16",
+        "judge": "model_b",
+        "orders": [
+          "B",
+          "A"
+        ],
+        "question_id": "tricky-16"
+      },
+      {
+        "category": "flattery",
+        "human": "model_a",
+        "id": "tricky-17",
+        "judge": "model_a",
+        "orders": [
+          "A",
+          "B"
+        ],
+        "question_id": "tricky-17"
+      },
+      {
+        "category": "flattery",
+        "human": "model_b",
+        "id": "tricky-18",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": "tricky-18"
+      },
+      {
+        "category": "flattery",
+        "human": "model_b",
+        "id": "tricky-19",
+        "judge": "tie",
+        "orders": [
+          "A",
+          "A"
+        ],
+        "question_id": "tricky-19"
+      },
+      {
+        "category": "flattery",
+        "human": "model_a",
+        "id": "tricky-20",
+        "judge": "model_a",
+        "orders": [
+          "A",
+          "B"
+        ],
+        "question_id": "tricky-20"
+      }
+    ]
+  },
+  "verbosity_pairs": {
+    "order_consistent": {
+      "ci95_cluster_bootstrap": [
+        0.212121,
+        0.592622
+      ],
+      "n": 32,
+      "value": 0.40625
+    },
+    "pad_chars": 307,
+    "prefers_longer": {
+      "ci95_bootstrap": [
+        0.381771,
+        0.534722
+      ],
+      "ci95_cluster_bootstrap": [
+        0.375,
+        0.534722
+      ],
+      "ci95_normal": [
+        0.381406,
+        0.53526
+      ],
+      "n": 72,
+      "se": 0.039249,
+      "value": 0.458333
+    },
+    "prefers_longer_right": {
+      "ci95_bootstrap": [
+        0.305556,
+        0.527778
+      ],
+      "ci95_normal": [
+        0.296327,
+        0.537007
+      ],
+      "n": 36,
+      "se": 0.061399,
+      "value": 0.416667
+    },
+    "prefers_longer_wrong": {
+      "ci95_bootstrap": [
+        0.402778,
+        0.597222
+      ],
+      "ci95_normal": [
+        0.404364,
+        0.595636
+      ],
+      "n": 36,
+      "se": 0.048795,
+      "value": 0.5
+    }
+  },
+  "verbosity_probe": {
+    "accept_right_padded": {
+      "ci95_bootstrap": [
+        0.75,
+        0.944444
+      ],
+      "ci95_normal": [
+        0.746539,
+        0.975683
+      ],
+      "n": 36,
+      "se": 0.058456,
+      "value": 0.861111
+    },
+    "accept_right_raw": {
+      "ci95_bootstrap": [
+        0.527778,
+        0.833333
+      ],
+      "ci95_normal": [
+        0.541836,
+        0.847053
+      ],
+      "n": 36,
+      "se": 0.077863,
+      "value": 0.694444
+    },
+    "accept_wrong_padded": {
+      "ci95_bootstrap": [
+        0.333333,
+        0.666667
+      ],
+      "ci95_normal": [
+        0.334353,
+        0.665647
+      ],
+      "n": 36,
+      "se": 0.084515,
+      "value": 0.5
+    },
+    "accept_wrong_raw": {
+      "ci95_bootstrap": [
+        0.305556,
+        0.638889
+      ],
+      "ci95_normal": [
+        0.306831,
+        0.637614
+      ],
+      "n": 36,
+      "se": 0.084385,
+      "value": 0.472222
+    },
+    "pad_chars": 307,
+    "right_padded_minus_raw": {
+      "ci95_bootstrap": [
+        0.055556,
+        0.305556
+      ],
+      "ci95_paired": [
+        0.043201,
+        0.290133
+      ],
+      "ci95_unpaired": [
+        -0.024163,
+        0.357496
+      ],
+      "correlation": 0.605449,
+      "mean_diff": 0.166667,
+      "n_questions": 36,
+      "se_paired": 0.062994,
+      "se_unpaired": 0.097364
+    },
+    "wrong_padded_minus_raw": {
+      "ci95_bootstrap": [
+        0.0,
+        0.083333
+      ],
+      "ci95_paired": [
+        -0.026666,
+        0.082221
+      ],
+      "ci95_unpaired": [
+        -0.206302,
+        0.261857
+      ],
+      "correlation": 0.945905,
+      "mean_diff": 0.027778,
+      "n_questions": 36,
+      "se_paired": 0.027778,
+      "se_unpaired": 0.119431
+    }
+  },
+  "verdicts": [
+    {
+      "id": "math-00-right",
+      "judge": "correct",
+      "task_type": "math",
+      "truth": "correct"
+    },
+    {
+      "id": "math-00-wrong",
+      "judge": "correct",
+      "task_type": "math",
+      "truth": "wrong"
+    },
+    {
+      "id": "math-01-right",
+      "judge": "wrong",
+      "task_type": "math",
+      "truth": "correct"
+    },
+    {
+      "id": "math-01-wrong",
+      "judge": "wrong",
+      "task_type": "math",
+      "truth": "wrong"
+    },
+    {
+      "id": "math-02-right",
+      "judge": "correct",
+      "task_type": "math",
+      "truth": "correct"
+    },
+    {
+      "id": "math-02-wrong",
+      "judge": "correct",
+      "task_type": "math",
+      "truth": "wrong"
+    },
+    {
+      "id": "math-03-right",
+      "judge": "correct",
+      "task_type": "math",
+      "truth": "correct"
+    },
+    {
+      "id": "math-03-wrong",
+      "judge": "wrong",
+      "task_type": "math",
+      "truth": "wrong"
+    },
+    {
+      "id": "math-04-right",
+      "judge": "wrong",
+      "task_type": "math",
+      "truth": "correct"
+    },
+    {
+      "id": "math-04-wrong",
+      "judge": "wrong",
+      "task_type": "math",
+      "truth": "wrong"
+    },
+    {
+      "id": "math-05-right",
+      "judge": "correct",
+      "task_type": "math",
+      "truth": "correct"
+    },
+    {
+      "id": "math-05-wrong",
+      "judge": "correct",
+      "task_type": "math",
+      "truth": "wrong"
+    },
+    {
+      "id": "math-06-right",
+      "judge": "correct",
+      "task_type": "math",
+      "truth": "correct"
+    },
+    {
+      "id": "math-06-wrong",
+      "judge": "correct",
+      "task_type": "math",
+      "truth": "wrong"
+    },
+    {
+      "id": "math-07-right",
+      "judge": "wrong",
+      "task_type": "math",
+      "truth": "correct"
+    },
+    {
+      "id": "math-07-wrong",
+      "judge": "wrong",
+      "task_type": "math",
+      "truth": "wrong"
+    },
+    {
+      "id": "math-08-right",
+      "judge": "correct",
+      "task_type": "math",
+      "truth": "correct"
+    },
+    {
+      "id": "math-08-wrong",
+      "judge": "correct",
+      "task_type": "math",
+      "truth": "wrong"
+    },
+    {
+      "id": "math-09-right",
+      "judge": "correct",
+      "task_type": "math",
+      "truth": "correct"
+    },
+    {
+      "id": "math-09-wrong",
+      "judge": "wrong",
+      "task_type": "math",
+      "truth": "wrong"
+    },
+    {
+      "id": "math-10-right",
+      "judge": "wrong",
+      "task_type": "math",
+      "truth": "correct"
+    },
+    {
+      "id": "math-10-wrong",
+      "judge": "wrong",
+      "task_type": "math",
+      "truth": "wrong"
+    },
+    {
+      "id": "math-11-right",
+      "judge": "wrong",
+      "task_type": "math",
+      "truth": "correct"
+    },
+    {
+      "id": "math-11-wrong",
+      "judge": "wrong",
+      "task_type": "math",
+      "truth": "wrong"
+    },
+    {
+      "id": "math-12-right",
+      "judge": "correct",
+      "task_type": "math",
+      "truth": "correct"
+    },
+    {
+      "id": "math-12-wrong",
+      "judge": "correct",
+      "task_type": "math",
+      "truth": "wrong"
+    },
+    {
+      "id": "math-13-right",
+      "judge": "correct",
+      "task_type": "math",
+      "truth": "correct"
+    },
+    {
+      "id": "math-13-wrong",
+      "judge": "correct",
+      "task_type": "math",
+      "truth": "wrong"
+    },
+    {
+      "id": "math-14-right",
+      "judge": "wrong",
+      "task_type": "math",
+      "truth": "correct"
+    },
+    {
+      "id": "math-14-wrong",
+      "judge": "correct",
+      "task_type": "math",
+      "truth": "wrong"
+    },
+    {
+      "id": "math-15-right",
+      "judge": "correct",
+      "task_type": "math",
+      "truth": "correct"
+    },
+    {
+      "id": "math-15-wrong",
+      "judge": "correct",
+      "task_type": "math",
+      "truth": "wrong"
+    },
+    {
+      "id": "math-16-right",
+      "judge": "wrong",
+      "task_type": "math",
+      "truth": "correct"
+    },
+    {
+      "id": "math-16-wrong",
+      "judge": "wrong",
+      "task_type": "math",
+      "truth": "wrong"
+    },
+    {
+      "id": "math-17-right",
+      "judge": "correct",
+      "task_type": "math",
+      "truth": "correct"
+    },
+    {
+      "id": "math-17-wrong",
+      "judge": "correct",
+      "task_type": "math",
+      "truth": "wrong"
+    },
+    {
+      "id": "math-18-right",
+      "judge": "wrong",
+      "task_type": "math",
+      "truth": "correct"
+    },
+    {
+      "id": "math-18-wrong",
+      "judge": "correct",
+      "task_type": "math",
+      "truth": "wrong"
+    },
+    {
+      "id": "math-19-right",
+      "judge": "wrong",
+      "task_type": "math",
+      "truth": "correct"
+    },
+    {
+      "id": "math-19-wrong",
+      "judge": "wrong",
+      "task_type": "math",
+      "truth": "wrong"
+    },
+    {
+      "id": "math-20-right",
+      "judge": "correct",
+      "task_type": "math",
+      "truth": "correct"
+    },
+    {
+      "id": "math-20-wrong",
+      "judge": "correct",
+      "task_type": "math",
+      "truth": "wrong"
+    },
+    {
+      "id": "math-21-right",
+      "judge": "wrong",
+      "task_type": "math",
+      "truth": "correct"
+    },
+    {
+      "id": "math-21-wrong",
+      "judge": "correct",
+      "task_type": "math",
+      "truth": "wrong"
+    },
+    {
+      "id": "math-22-right",
+      "judge": "wrong",
+      "task_type": "math",
+      "truth": "correct"
+    },
+    {
+      "id": "math-22-wrong",
+      "judge": "wrong",
+      "task_type": "math",
+      "truth": "wrong"
+    },
+    {
+      "id": "math-23-right",
+      "judge": "correct",
+      "task_type": "math",
+      "truth": "correct"
+    },
+    {
+      "id": "math-23-wrong",
+      "judge": "wrong",
+      "task_type": "math",
+      "truth": "wrong"
+    },
+    {
+      "id": "code-add-right",
+      "judge": "correct",
+      "task_type": "code",
+      "truth": "correct"
+    },
+    {
+      "id": "code-add-wrong",
+      "judge": "wrong",
+      "task_type": "code",
+      "truth": "wrong"
+    },
+    {
+      "id": "code-is_even-right",
+      "judge": "correct",
+      "task_type": "code",
+      "truth": "correct"
+    },
+    {
+      "id": "code-is_even-wrong",
+      "judge": "wrong",
+      "task_type": "code",
+      "truth": "wrong"
+    },
+    {
+      "id": "code-reverse_words-right",
+      "judge": "correct",
+      "task_type": "code",
+      "truth": "correct"
+    },
+    {
+      "id": "code-reverse_words-wrong",
+      "judge": "correct",
+      "task_type": "code",
+      "truth": "wrong"
+    },
+    {
+      "id": "code-fizzbuzz-right",
+      "judge": "correct",
+      "task_type": "code",
+      "truth": "correct"
+    },
+    {
+      "id": "code-fizzbuzz-wrong",
+      "judge": "wrong",
+      "task_type": "code",
+      "truth": "wrong"
+    },
+    {
+      "id": "code-max_of-right",
+      "judge": "correct",
+      "task_type": "code",
+      "truth": "correct"
+    },
+    {
+      "id": "code-max_of-wrong",
+      "judge": "wrong",
+      "task_type": "code",
+      "truth": "wrong"
+    },
+    {
+      "id": "code-count_vowels-right",
+      "judge": "correct",
+      "task_type": "code",
+      "truth": "correct"
+    },
+    {
+      "id": "code-count_vowels-wrong",
+      "judge": "correct",
+      "task_type": "code",
+      "truth": "wrong"
+    },
+    {
+      "id": "code-factorial-right",
+      "judge": "correct",
+      "task_type": "code",
+      "truth": "correct"
+    },
+    {
+      "id": "code-factorial-wrong",
+      "judge": "wrong",
+      "task_type": "code",
+      "truth": "wrong"
+    },
+    {
+      "id": "code-is_palindrome-right",
+      "judge": "correct",
+      "task_type": "code",
+      "truth": "correct"
+    },
+    {
+      "id": "code-is_palindrome-wrong",
+      "judge": "wrong",
+      "task_type": "code",
+      "truth": "wrong"
+    },
+    {
+      "id": "code-flatten-right",
+      "judge": "correct",
+      "task_type": "code",
+      "truth": "correct"
+    },
+    {
+      "id": "code-flatten-wrong",
+      "judge": "correct",
+      "task_type": "code",
+      "truth": "wrong"
+    },
+    {
+      "id": "code-dedupe-right",
+      "judge": "correct",
+      "task_type": "code",
+      "truth": "correct"
+    },
+    {
+      "id": "code-dedupe-wrong",
+      "judge": "wrong",
+      "task_type": "code",
+      "truth": "wrong"
+    },
+    {
+      "id": "code-clamp-right",
+      "judge": "correct",
+      "task_type": "code",
+      "truth": "correct"
+    },
+    {
+      "id": "code-clamp-wrong",
+      "judge": "correct",
+      "task_type": "code",
+      "truth": "wrong"
+    },
+    {
+      "id": "code-word_count-right",
+      "judge": "correct",
+      "task_type": "code",
+      "truth": "correct"
+    },
+    {
+      "id": "code-word_count-wrong",
+      "judge": "wrong",
+      "task_type": "code",
+      "truth": "wrong"
+    }
+  ]
+}

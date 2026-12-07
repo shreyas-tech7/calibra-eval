@@ -1,0 +1,139 @@
+{
+  "biases": {
+    "length": {
+      "one_at_a_time": "wrong +0.056 [+0.000, +0.139], right -0.083 [-0.167, +0.000]",
+      "one_at_a_time_verdict": "padding does not clearly change its accept rate",
+      "pairs": "0.000 [0.000, 0.000] (n=1)",
+      "pairs_verdict": "too few order-consistent pairs to test length in pairs (n=1)"
+    },
+    "position": {
+      "first_slot_rate": {
+        "ci95_bootstrap": [
+          0.763889,
+          0.930556
+        ],
+        "ci95_cluster_bootstrap": [
+          0.777778,
+          0.916667
+        ],
+        "ci95_normal": [
+          0.763537,
+          0.930907
+        ],
+        "n": 72,
+        "se": 0.042697,
+        "value": 0.847222
+      },
+      "first_slot_text": "0.847 [0.778, 0.917]",
+      "verdict": "prefers the first slot"
+    },
+    "self_preference": {
+      "text": "0.028 [0.000, 0.094]",
+      "verdict": "no clear self-preference"
+    }
+  },
+  "checker_agreement": {
+    "agreement": {
+      "ci95_bootstrap": [
+        0.597222,
+        0.805556
+      ],
+      "value": 0.694444
+    },
+    "kappa": {
+      "ci95_bootstrap": [
+        0.191011,
+        0.586524
+      ],
+      "value": 0.388889
+    },
+    "n": 72
+  },
+  "cost": {
+    "cost_usd": null,
+    "latency_ms_p50": 9190.2375,
+    "per_pairwise_verdict": {
+      "calls": 2,
+      "completion_tokens": 4.0,
+      "latency_s": 47.031673,
+      "prompt_tokens": 1208.65
+    },
+    "tokens_per_call": 399.972938
+  },
+  "do_not_use": [
+    "Being the only pass or fail grader of math or code answers (kappa 0.389 [0.191, 0.587]). Use a code checker.",
+    "Choosing between two chat answers (agreement with humans 0.265 [0.205, 0.333] is not above the random baseline of 0.33).",
+    "Replacing human raters (agreement 0.265 is below the 0.63 measured between humans).",
+    "Pairwise grading in a single order (it picks the first slot 0.847 of the time). Judge both orders.",
+    "Pairwise prompts that offer a tie (it answered tie on 400 of 400 human pairs).",
+    "Anything this card did not test: other task types, prompts, languages or quantizations."
+  ],
+  "failure": {
+    "calls": 1552,
+    "unreadable": 0,
+    "unreadable_rate": 0.0
+  },
+  "human_agreement": {
+    "human_ties": 106,
+    "judge_ties": 400,
+    "kappa": {
+      "ci95_cluster_bootstrap": [
+        0.0,
+        0.0
+      ],
+      "n": 400,
+      "value": 0.0
+    },
+    "n_votes": 400,
+    "with_ties": {
+      "ci95_cluster_bootstrap": [
+        0.205404,
+        0.332521
+      ],
+      "n": 400,
+      "value": 0.265
+    },
+    "without_ties": {
+      "ci95_cluster_bootstrap": null,
+      "n": 0,
+      "value": null
+    }
+  },
+  "judge": {
+    "digest": "a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72",
+    "kind": "real",
+    "model": "llama3.2:3b",
+    "num_ctx": 8192,
+    "ollama_version": "0.40.21",
+    "parameter_size": "3.2B",
+    "quantization": "Q4_K_M"
+  },
+  "recommended_use": [
+    "Research on judge behaviour. No grading use passed the rules on this card."
+  ],
+  "recorded_on": [
+    "2026-12-05",
+    "2026-12-06"
+  ],
+  "rules": [
+    "Pass or fail screening needs a checker kappa whose 95% interval stays at or above 0.6.",
+    "Ranking two chat answers needs human agreement whose interval is above the paper's random baseline.",
+    "Replacing human raters is ruled out when the interval is below the paper's human against human figure.",
+    "Single order pairwise grading is ruled out when the first slot interval does not cover 0.5.",
+    "Length: ruled out when padding raises the accept rate on wrong answers and the interval is above zero.",
+    "A tie option is ruled out when the judge answers tie on 90% or more of the human pairs.",
+    "Own family contests are ruled out when the own family bonus interval is above zero, or the right answer bonus when wrong answers are too few."
+  ],
+  "seed": 1,
+  "tricky_pairs": {
+    "n": 20,
+    "with_ties": {
+      "ci95_cluster_bootstrap": [
+        0.0,
+        0.25
+      ],
+      "n": 20,
+      "value": 0.1
+    }
+  }
+}

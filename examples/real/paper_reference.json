@@ -1,0 +1,15 @@
+{
+  "source": "Zheng et al. 2023, Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena, arXiv 2306.05685v4, Table 5(a), first turn",
+  "url": "https://arxiv.org/abs/2306.05685",
+  "checked_on": "2026-12-05",
+  "setups": {
+    "S1": "includes non-tie, tie and inconsistent votes and counts inconsistent as tie",
+    "S2": "only includes non-tie votes"
+  },
+  "first_turn": {
+    "GPT-4 pair vs human": {"S1": 0.66, "S2": 0.85},
+    "GPT-4 single vs human": {"S1": 0.60, "S2": 0.85},
+    "Human vs human": {"S1": 0.63, "S2": 0.81},
+    "Random": {"S1": 0.33, "S2": 0.50}
+  }
+}

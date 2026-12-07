@@ -55,3 +55,44 @@ def test_save_is_sorted_and_stable(tmp_path):
 def test_bad_mode():
     with pytest.raises(ValueError):
         CachedModel(lambda r: r, FixtureStore("x.jsonl"), "live")
+
+
+def test_gz_store_roundtrip_is_byte_stable(tmp_path):
+    path = tmp_path / "fx.jsonl.gz"
+    store = FixtureStore(path)
+    store.put({"model": "m", "seed": 2}, {"text": "b"})
+    store.put({"model": "m", "seed": 1}, {"text": "a"})
+    store.save()
+    first = path.read_bytes()
+    assert first[:2] == b"\x1f\x8b"  # gzip magic
+    again = FixtureStore(path)
+    assert len(again) == 2 and again.get({"model": "m", "seed": 1}) == {"text": "a"}
+    again.save()
+    assert path.read_bytes() == first  # mtime 0: same bytes on every machine
+
+
+def test_record_shard_records_only_its_share(tmp_path, monkeypatch):
+    calls = []
+
+    def client(req):
+        calls.append(req)
+        return {"text": "ok"}
+
+    reqs = [{"model": "m", "seed": i} for i in range(40)]
+    seen = set()
+    for i in range(3):
+        monkeypatch.setenv("CALIBRA_SHARD", f"{i}/3")
+        store = FixtureStore(tmp_path / f"s{i}.jsonl")
+        rec = CachedModel(client, store, "record", recorded_on="2026-12-05")
+        outs = [rec(r) for r in reqs]
+        assert all(o["text"] in ("ok", "") for o in outs)
+        keys = {request_key(r) for r in reqs if r in store}
+        assert not keys & seen  # shards never overlap
+        seen |= keys
+    assert len(seen) == 40 and len(calls) == 40  # together they cover every request once
+
+
+def test_bad_shard_value(monkeypatch, tmp_path):
+    monkeypatch.setenv("CALIBRA_SHARD", "3/3")
+    with pytest.raises(ValueError):
+        CachedModel(lambda r: r, FixtureStore(tmp_path / "x.jsonl"), "record")

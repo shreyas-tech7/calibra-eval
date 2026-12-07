@@ -1,0 +1,544 @@
+{
+  "cases": [
+    {
+      "id": "math-00",
+      "llama3.2-3b": "1/1",
+      "qwen2.5-3b": "1/1"
+    },
+    {
+      "id": "math-01",
+      "llama3.2-3b": "1/1",
+      "qwen2.5-3b": "1/1"
+    },
+    {
+      "id": "math-02",
+      "llama3.2-3b": "1/1",
+      "qwen2.5-3b": "1/1"
+    },
+    {
+      "id": "math-03",
+      "llama3.2-3b": "1/1",
+      "qwen2.5-3b": "1/1"
+    },
+    {
+      "id": "math-04",
+      "llama3.2-3b": "1/1",
+      "qwen2.5-3b": "1/1"
+    },
+    {
+      "id": "math-05",
+      "llama3.2-3b": "1/1",
+      "qwen2.5-3b": "1/1"
+    },
+    {
+      "id": "math-06",
+      "llama3.2-3b": "1/1",
+      "qwen2.5-3b": "1/1"
+    },
+    {
+      "id": "math-07",
+      "llama3.2-3b": "1/1",
+      "qwen2.5-3b": "1/1"
+    },
+    {
+      "id": "math-08",
+      "llama3.2-3b": "1/1",
+      "qwen2.5-3b": "1/1"
+    },
+    {
+      "id": "math-09",
+      "llama3.2-3b": "1/1",
+      "qwen2.5-3b": "1/1"
+    },
+    {
+      "id": "math-10",
+      "llama3.2-3b": "1/1",
+      "qwen2.5-3b": "1/1"
+    },
+    {
+      "id": "math-11",
+      "llama3.2-3b": "1/1",
+      "qwen2.5-3b": "1/1"
+    },
+    {
+      "id": "math-12",
+      "llama3.2-3b": "1/1",
+      "qwen2.5-3b": "1/1"
+    },
+    {
+      "id": "math-13",
+      "llama3.2-3b": "1/1",
+      "qwen2.5-3b": "1/1"
+    },
+    {
+      "id": "math-14",
+      "llama3.2-3b": "1/1",
+      "qwen2.5-3b": "1/1"
+    },
+    {
+      "id": "math-15",
+      "llama3.2-3b": "1/1",
+      "qwen2.5-3b": "1/1"
+    },
+    {
+      "id": "math-16",
+      "llama3.2-3b": "1/1",
+      "qwen2.5-3b": "1/1"
+    },
+    {
+      "id": "math-17",
+      "llama3.2-3b": "1/1",
+      "qwen2.5-3b": "1/1"
+    },
+    {
+      "id": "math-18",
+      "llama3.2-3b": "1/1",
+      "qwen2.5-3b": "1/1"
+    },
+    {
+      "id": "math-19",
+      "llama3.2-3b": "1/1",
+      "qwen2.5-3b": "1/1"
+    },
+    {
+      "id": "math-20",
+      "llama3.2-3b": "1/1",
+      "qwen2.5-3b": "1/1"
+    },
+    {
+      "id": "math-21",
+      "llama3.2-3b": "1/1",
+      "qwen2.5-3b": "1/1"
+    },
+    {
+      "id": "math-22",
+      "llama3.2-3b": "1/1",
+      "qwen2.5-3b": "1/1"
+    },
+    {
+      "id": "math-23",
+      "llama3.2-3b": "1/1",
+      "qwen2.5-3b": "1/1"
+    },
+    {
+      "id": "math-24",
+      "llama3.2-3b": "1/1",
+      "qwen2.5-3b": "1/1"
+    },
+    {
+      "id": "math-25",
+      "llama3.2-3b": "1/1",
+      "qwen2.5-3b": "1/1"
+    },
+    {
+      "id": "math-26",
+      "llama3.2-3b": "1/1",
+      "qwen2.5-3b": "1/1"
+    },
+    {
+      "id": "math-27",
+      "llama3.2-3b": "1/1",
+      "qwen2.5-3b": "1/1"
+    },
+    {
+      "id": "math-28",
+      "llama3.2-3b": "1/1",
+      "qwen2.5-3b": "1/1"
+    },
+    {
+      "id": "math-29",
+      "llama3.2-3b": "1/1",
+      "qwen2.5-3b": "1/1"
+    },
+    {
+      "id": "math-30",
+      "llama3.2-3b": "1/1",
+      "qwen2.5-3b": "1/1"
+    },
+    {
+      "id": "math-31",
+      "llama3.2-3b": "1/1",
+      "qwen2.5-3b": "1/1"
+    },
+    {
+      "id": "math-32",
+      "llama3.2-3b": "1/1",
+      "qwen2.5-3b": "1/1"
+    },
+    {
+      "id": "math-33",
+      "llama3.2-3b": "1/1",
+      "qwen2.5-3b": "1/1"
+    },
+    {
+      "id": "math-34",
+      "llama3.2-3b": "1/1",
+      "qwen2.5-3b": "1/1"
+    },
+    {
+      "id": "math-35",
+      "llama3.2-3b": "1/1",
+      "qwen2.5-3b": "1/1"
+    },
+    {
+      "id": "math-36",
+      "llama3.2-3b": "1/1",
+      "qwen2.5-3b": "1/1"
+    },
+    {
+      "id": "math-37",
+      "llama3.2-3b": "1/1",
+      "qwen2.5-3b": "1/1"
+    },
+    {
+      "id": "math-38",
+      "llama3.2-3b": "1/1",
+      "qwen2.5-3b": "1/1"
+    },
+    {
+      "id": "math-39",
+      "llama3.2-3b": "1/1",
+      "qwen2.5-3b": "1/1"
+    },
+    {
+      "id": "math-40",
+      "llama3.2-3b": "1/1",
+      "qwen2.5-3b": "1/1"
+    },
+    {
+      "id": "math-41",
+      "llama3.2-3b": "1/1",
+      "qwen2.5-3b": "1/1"
+    },
+    {
+      "id": "math-42",
+      "llama3.2-3b": "1/1",
+      "qwen2.5-3b": "1/1"
+    },
+    {
+      "id": "math-43",
+      "llama3.2-3b": "1/1",
+      "qwen2.5-3b": "1/1"
+    },
+    {
+      "id": "math-44",
+      "llama3.2-3b": "1/1",
+      "qwen2.5-3b": "1/1"
+    },
+    {
+      "id": "math-45",
+      "llama3.2-3b": "1/1",
+      "qwen2.5-3b": "1/1"
+    },
+    {
+      "id": "math-46",
+      "llama3.2-3b": "1/1",
+      "qwen2.5-3b": "1/1"
+    },
+    {
+      "id": "math-47",
+      "llama3.2-3b": "1/1",
+      "qwen2.5-3b": "1/1"
+    },
+    {
+      "id": "math-48",
+      "llama3.2-3b": "1/1",
+      "qwen2.5-3b": "1/1"
+    },
+    {
+      "id": "math-49",
+      "llama3.2-3b": "1/1",
+      "qwen2.5-3b": "1/1"
+    },
+    {
+      "id": "math-50",
+      "llama3.2-3b": "1/1",
+      "qwen2.5-3b": "1/1"
+    },
+    {
+      "id": "math-51",
+      "llama3.2-3b": "1/1",
+      "qwen2.5-3b": "1/1"
+    },
+    {
+      "id": "math-52",
+      "llama3.2-3b": "1/1",
+      "qwen2.5-3b": "1/1"
+    },
+    {
+      "id": "math-53",
+      "llama3.2-3b": "1/1",
+      "qwen2.5-3b": "1/1"
+    },
+    {
+      "id": "math-54",
+      "llama3.2-3b": "1/1",
+      "qwen2.5-3b": "1/1"
+    },
+    {
+      "id": "math-55",
+      "llama3.2-3b": "1/1",
+      "qwen2.5-3b": "1/1"
+    },
+    {
+      "id": "math-56",
+      "llama3.2-3b": "1/1",
+      "qwen2.5-3b": "1/1"
+    },
+    {
+      "id": "math-57",
+      "llama3.2-3b": "1/1",
+      "qwen2.5-3b": "1/1"
+    },
+    {
+      "id": "math-58",
+      "llama3.2-3b": "1/1",
+      "qwen2.5-3b": "1/1"
+    },
+    {
+      "id": "math-59",
+      "llama3.2-3b": "1/1",
+      "qwen2.5-3b": "1/1"
+    },
+    {
+      "id": "math-60",
+      "llama3.2-3b": "1/1",
+      "qwen2.5-3b": "1/1"
+    },
+    {
+      "id": "math-61",
+      "llama3.2-3b": "1/1",
+      "qwen2.5-3b": "1/1"
+    },
+    {
+      "id": "math-62",
+      "llama3.2-3b": "1/1",
+      "qwen2.5-3b": "1/1"
+    },
+    {
+      "id": "math-63",
+      "llama3.2-3b": "1/1",
+      "qwen2.5-3b": "1/1"
+    },
+    {
+      "id": "math-64",
+      "llama3.2-3b": "1/1",
+      "qwen2.5-3b": "1/1"
+    },
+    {
+      "id": "math-65",
+      "llama3.2-3b": "1/1",
+      "qwen2.5-3b": "1/1"
+    },
+    {
+      "id": "math-66",
+      "llama3.2-3b": "1/1",
+      "qwen2.5-3b": "1/1"
+    },
+    {
+      "id": "math-67",
+      "llama3.2-3b": "1/1",
+      "qwen2.5-3b": "1/1"
+    },
+    {
+      "id": "math-68",
+      "llama3.2-3b": "1/1",
+      "qwen2.5-3b": "1/1"
+    },
+    {
+      "id": "math-69",
+      "llama3.2-3b": "1/1",
+      "qwen2.5-3b": "1/1"
+    },
+    {
+      "id": "math-70",
+      "llama3.2-3b": "1/1",
+      "qwen2.5-3b": "1/1"
+    },
+    {
+      "id": "math-71",
+      "llama3.2-3b": "1/1",
+      "qwen2.5-3b": "1/1"
+    },
+    {
+      "id": "math-72",
+      "llama3.2-3b": "1/1",
+      "qwen2.5-3b": "1/1"
+    },
+    {
+      "id": "math-73",
+      "llama3.2-3b": "1/1",
+      "qwen2.5-3b": "1/1"
+    },
+    {
+      "id": "math-74",
+      "llama3.2-3b": "1/1",
+      "qwen2.5-3b": "1/1"
+    },
+    {
+      "id": "math-75",
+      "llama3.2-3b": "1/1",
+      "qwen2.5-3b": "1/1"
+    },
+    {
+      "id": "math-76",
+      "llama3.2-3b": "1/1",
+      "qwen2.5-3b": "1/1"
+    },
+    {
+      "id": "math-77",
+      "llama3.2-3b": "1/1",
+      "qwen2.5-3b": "1/1"
+    },
+    {
+      "id": "math-78",
+      "llama3.2-3b": "1/1",
+      "qwen2.5-3b": "1/1"
+    },
+    {
+      "id": "math-79",
+      "llama3.2-3b": "1/1",
+      "qwen2.5-3b": "0/1"
+    }
+  ],
+  "description": "80 arithmetic questions graded by their final line, answered by two open model families on CPU.",
+  "kind": "eval",
+  "mode": "replay",
+  "n_cases": 80,
+  "paired": {
+    "a": "qwen2.5-3b",
+    "b": "llama3.2-3b",
+    "ci95_bootstrap": [
+      -0.0375,
+      0.0
+    ],
+    "ci95_paired": [
+      -0.037,
+      0.012
+    ],
+    "ci95_unpaired": [
+      -0.037,
+      0.012
+    ],
+    "correlation": null,
+    "mean_diff": -0.0125,
+    "metric": "per-question pass rate",
+    "n_questions": 80,
+    "se_paired": 0.0125,
+    "se_unpaired": 0.0125
+  },
+  "recorded_on": [
+    "2026-12-05"
+  ],
+  "samples": 1,
+  "seed": 1,
+  "suite": "math_real",
+  "targets": [
+    {
+      "cost": {
+        "calls": 80,
+        "completion_tokens": 8102,
+        "cost_usd": null,
+        "cost_usd_per_task": null,
+        "latency_ms_mean": 16354.464438,
+        "latency_ms_p50": 14170.446,
+        "latency_ms_p95": 30441.39975,
+        "prompt_tokens": 5851,
+        "tokens_exact": true,
+        "tokens_per_task": 174.4125
+      },
+      "model": "qwen2.5:3b",
+      "model_info": {
+        "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+        "num_ctx": 8192,
+        "ollama_version": "0.40.21",
+        "parameter_size": "3.1B",
+        "quantization": "Q4_K_M"
+      },
+      "model_kind": "real",
+      "name": "qwen2.5-3b",
+      "pass_at_k": [
+        {
+          "ci95_bootstrap": [
+            0.9625,
+            1.0
+          ],
+          "ci95_normal": [
+            0.963,
+            1.012
+          ],
+          "k": 1,
+          "n_questions": 80,
+          "se": 0.0125,
+          "value": 0.9875
+        }
+      ],
+      "pass_rate": {
+        "ci95_bootstrap": [
+          0.9625,
+          1.0
+        ],
+        "ci95_normal": [
+          0.963,
+          1.012
+        ],
+        "n": 80,
+        "se": 0.0125,
+        "value": 0.9875
+      }
+    },
+    {
+      "cost": {
+        "calls": 80,
+        "completion_tokens": 5681,
+        "cost_usd": null,
+        "cost_usd_per_task": null,
+        "latency_ms_mean": 12404.013025,
+        "latency_ms_p50": 12949.785,
+        "latency_ms_p95": 14025.6942,
+        "prompt_tokens": 6601,
+        "tokens_exact": true,
+        "tokens_per_task": 153.525
+      },
+      "model": "llama3.2:3b",
+      "model_info": {
+        "digest": "a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72",
+        "num_ctx": 8192,
+        "ollama_version": "0.40.21",
+        "parameter_size": "3.2B",
+        "quantization": "Q4_K_M"
+      },
+      "model_kind": "real",
+      "name": "llama3.2-3b",
+      "pass_at_k": [
+        {
+          "ci95_bootstrap": [
+            1.0,
+            1.0
+          ],
+          "ci95_normal": [
+            1.0,
+            1.0
+          ],
+          "k": 1,
+          "n_questions": 80,
+          "se": 0.0,
+          "value": 1.0
+        }
+      ],
+      "pass_rate": {
+        "ci95_bootstrap": [
+          1.0,
+          1.0
+        ],
+        "ci95_normal": [
+          1.0,
+          1.0
+        ],
+        "n": 80,
+        "se": 0.0,
+        "value": 1.0
+      }
+    }
+  ]
+}

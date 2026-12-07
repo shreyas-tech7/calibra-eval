@@ -1,0 +1,13 @@
+{
+  "note": "Members were fixed on 2026-12-06, before the v2-2 results existed, so no ensemble was picked for its score.",
+  "ensembles": [
+    {"name": "majority of three families", "rule": "majority",
+     "members": ["qwen2.5:3b", "llama3.2:3b", "gemma3:4b"]},
+    {"name": "swap-and-average, three families", "rule": "swap_average",
+     "members": ["qwen2.5:3b", "llama3.2:3b", "gemma3:4b"]},
+    {"name": "majority with the 7B qwen", "rule": "majority",
+     "members": ["qwen2.5:7b", "llama3.2:3b", "gemma3:4b"]},
+    {"name": "swap-and-average with the 7B qwen", "rule": "swap_average",
+     "members": ["qwen2.5:7b", "llama3.2:3b", "gemma3:4b"]}
+  ]
+}

@@ -128,6 +128,7 @@
         "tokens_per_task": 54.9625
       },
       "model": "fake:coder-strong",
+      "model_info": null,
       "model_kind": "fake",
       "name": "strong",
       "pass_at_k": [
@@ -188,6 +189,7 @@
         "tokens_per_task": 54.7375
       },
       "model": "fake:coder-weak",
+      "model_info": null,
       "model_kind": "fake",
       "name": "weak",
       "pass_at_k": [

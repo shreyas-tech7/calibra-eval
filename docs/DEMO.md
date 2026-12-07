@@ -1,6 +1,6 @@
 # Demo
 
-A real terminal session, captured by `scripts/make_demo.sh` on 2026-11-20
+A real terminal session, captured by `scripts/make_demo.sh` on 2026-12-06
 (3.13.18 on Linux).
 Nothing here needs a key or the network. Models named `fake:...` are simulators.
 
@@ -8,7 +8,7 @@ Nothing here needs a key or the network. Models named `fake:...` are simulators.
 
 ```console
 $ .venv/bin/calibra --version
-calibra-eval 0.1.0rc1
+calibra-eval 0.2.0
 ```
 
 ## Replay the judge calibration suite from fixtures
@@ -51,11 +51,11 @@ wrote /tmp/demo/code_tasks.json
 
 ```console
 $ bash scripts/replay_twice.sh
-identical across runs: code_tasks.json (f913fe223dee09fc)
+identical across runs: code_tasks.json (dbb4aae1ffaccd0e)
 matches committed results/code_tasks.json
-identical across runs: json_extract.json (728cbddf6e1d673b)
+identical across runs: json_extract.json (b2ae84cae0e2d3c6)
 matches committed results/json_extract.json
-identical across runs: judge_calibration.json (7f03d5ef939d0693)
+identical across runs: judge_calibration.json (35aaec5839b4373c)
 matches committed results/judge_calibration.json
 ```
 

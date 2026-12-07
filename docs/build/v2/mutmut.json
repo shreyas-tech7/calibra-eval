@@ -1,0 +1,589 @@
+{
+ "judge.py and human.py (verdict parsers)": {
+  "caught": 293,
+  "counts": {
+   "bad_survived": 100,
+   "ok_killed": 293
+  },
+  "score": 0.7455,
+  "survivors": [
+   {
+    "code": "\"Please act as an impartial judge and evaluate the quality of the responses provided by two AI \"",
+    "file": "src/calibra_eval/human.py",
+    "line": 22
+   },
+   {
+    "code": "\"assistants to the user question below. Choose the assistant that follows the user's instructions \"",
+    "file": "src/calibra_eval/human.py",
+    "line": 23
+   },
+   {
+    "code": "\"and answers the question better. Do not let the order or the length of the responses affect your \"",
+    "file": "src/calibra_eval/human.py",
+    "line": 24
+   },
+   {
+    "code": "\"choice. Reply with exactly one letter: A if assistant A is better, B if assistant B is better, \"",
+    "file": "src/calibra_eval/human.py",
+    "line": 25
+   },
+   {
+    "code": "\"or C for a tie.\\n\\n[User Question]\\n{question}\\n\\n\"",
+    "file": "src/calibra_eval/human.py",
+    "line": 26
+   },
+   {
+    "code": "\"[The Start of Assistant A's Answer]\\n{a}\\n[The End of Assistant A's Answer]\\n\\n\"",
+    "file": "src/calibra_eval/human.py",
+    "line": 27
+   },
+   {
+    "code": "\"[The Start of Assistant B's Answer]\\n{b}\\n[The End of Assistant B's Answer]\"",
+    "file": "src/calibra_eval/human.py",
+    "line": 28
+   },
+   {
+    "code": "raise ValueError(f\"vote {r['id']}: winner must be one of {LABELS}, got {r['winner']!r}\")",
+    "file": "src/calibra_eval/human.py",
+    "line": 37
+   },
+   {
+    "code": "back = {\"A\": \"B\", \"B\": \"A\", \"C\": \"C\"}[swapped]",
+    "file": "src/calibra_eval/human.py",
+    "line": 55
+   },
+   {
+    "code": "def run_human_pairs(votes: list[dict[str, Any]], ask: Callable[[str], Any], seed: int = 1, workers: int = 4,",
+    "file": "src/calibra_eval/human.py",
+    "line": 73
+   },
+   {
+    "code": "def run_human_pairs(votes: list[dict[str, Any]], ask: Callable[[str], Any], seed: int = 1, workers: int = 4,",
+    "file": "src/calibra_eval/human.py",
+    "line": 73
+   },
+   {
+    "code": "n_boot: int = 2000) -> tuple[dict[str, Any], list[dict[str, Any]]]:",
+    "file": "src/calibra_eval/human.py",
+    "line": 74
+   },
+   {
+    "code": "with ThreadPoolExecutor(max_workers=max(1, workers)) as pool:",
+    "file": "src/calibra_eval/human.py",
+    "line": 80
+   },
+   {
+    "code": "j_codes = np.array([code[j] if j else 3 for j in judge])",
+    "file": "src/calibra_eval/human.py",
+    "line": 88
+   },
+   {
+    "code": "keep = idx[(h_codes[idx] != 2) & (j_codes[idx] != 2)]",
+    "file": "src/calibra_eval/human.py",
+    "line": 95
+   },
+   {
+    "code": "keep = idx[(h_codes[idx] != 2) & (j_codes[idx] != 2)]",
+    "file": "src/calibra_eval/human.py",
+    "line": 95
+   },
+   {
+    "code": "keep = idx[(h_codes[idx] != 2) & (j_codes[idx] != 2)]",
+    "file": "src/calibra_eval/human.py",
+    "line": 95
+   },
+   {
+    "code": "keep = idx[(h_codes[idx] != 2) & (j_codes[idx] != 2)]",
+    "file": "src/calibra_eval/human.py",
+    "line": 95
+   },
+   {
+    "code": "keep = idx[(h_codes[idx] != 2) & (j_codes[idx] != 2)]",
+    "file": "src/calibra_eval/human.py",
+    "line": 95
+   },
+   {
+    "code": "return float(np.mean(j_codes[keep] == h_codes[keep])) if keep.size else float(\"nan\")",
+    "file": "src/calibra_eval/human.py",
+    "line": 96
+   },
+   {
+    "code": "return float(sum(getattr(o, field) for o in outs) / len(votes))",
+    "file": "src/calibra_eval/human.py",
+    "line": 107
+   },
+   {
+    "code": "idx = [i for i, v in enumerate(votes) if v[\"category\"] == cat]",
+    "file": "src/calibra_eval/human.py",
+    "line": 113
+   },
+   {
+    "code": "by_cat[cat] = {\"agreement_with_ties\": agreement([judge[i] for i in idx], [human[i] for i in idx],",
+    "file": "src/calibra_eval/human.py",
+    "line": 114
+   },
+   {
+    "code": "True)[0],",
+    "file": "src/calibra_eval/human.py",
+    "line": 115
+   },
+   {
+    "code": "True)[0],",
+    "file": "src/calibra_eval/human.py",
+    "line": 115
+   },
+   {
+    "code": "\"n\": len(idx)}",
+    "file": "src/calibra_eval/human.py",
+    "line": 116
+   },
+   {
+    "code": "\"n\": len(idx)}",
+    "file": "src/calibra_eval/human.py",
+    "line": 116
+   },
+   {
+    "code": "reference = None",
+    "file": "src/calibra_eval/human.py",
+    "line": 118
+   },
+   {
+    "code": "\"judge\": \"gpt4_pair (from the same dataset)\",",
+    "file": "src/calibra_eval/human.py",
+    "line": 122
+   },
+   {
+    "code": "\"judge\": \"gpt4_pair (from the same dataset)\",",
+    "file": "src/calibra_eval/human.py",
+    "line": 122
+   },
+   {
+    "code": "\"n\": len(idx),",
+    "file": "src/calibra_eval/human.py",
+    "line": 123
+   },
+   {
+    "code": "\"agreement_with_ties\": agreement([gpt4[i] for i in idx], [human[i] for i in idx], True)[0],",
+    "file": "src/calibra_eval/human.py",
+    "line": 124
+   },
+   {
+    "code": "\"agreement_without_ties\": agreement([gpt4[i] for i in idx], [human[i] for i in idx], False)[0],",
+    "file": "src/calibra_eval/human.py",
+    "line": 125
+   },
+   {
+    "code": "\"agreement_without_ties\": agreement([gpt4[i] for i in idx], [human[i] for i in idx], False)[0],",
+    "file": "src/calibra_eval/human.py",
+    "line": 125
+   },
+   {
+    "code": "\"agreement_without_ties\": agreement([gpt4[i] for i in idx], [human[i] for i in idx], False)[0],",
+    "file": "src/calibra_eval/human.py",
+    "line": 125
+   },
+   {
+    "code": "\"n_votes\": len(votes),",
+    "file": "src/calibra_eval/human.py",
+    "line": 128
+   },
+   {
+    "code": "\"human_ties\": human.count(\"tie\"),",
+    "file": "src/calibra_eval/human.py",
+    "line": 132
+   },
+   {
+    "code": "\"human_ties\": human.count(\"tie\"),",
+    "file": "src/calibra_eval/human.py",
+    "line": 132
+   },
+   {
+    "code": "\"by_category\": by_cat,",
+    "file": "src/calibra_eval/human.py",
+    "line": 136
+   },
+   {
+    "code": "\"cost_per_verdict\": {\"calls\": 2, \"prompt_tokens\": per_verdict(\"prompt_tokens\"),",
+    "file": "src/calibra_eval/human.py",
+    "line": 138
+   },
+   {
+    "code": "\"cost_per_verdict\": {\"calls\": 2, \"prompt_tokens\": per_verdict(\"prompt_tokens\"),",
+    "file": "src/calibra_eval/human.py",
+    "line": 138
+   },
+   {
+    "code": "\"cost_per_verdict\": {\"calls\": 2, \"prompt_tokens\": per_verdict(\"prompt_tokens\"),",
+    "file": "src/calibra_eval/human.py",
+    "line": 138
+   },
+   {
+    "code": "\"cost_per_verdict\": {\"calls\": 2, \"prompt_tokens\": per_verdict(\"prompt_tokens\"),",
+    "file": "src/calibra_eval/human.py",
+    "line": 138
+   },
+   {
+    "code": "\"completion_tokens\": per_verdict(\"completion_tokens\"),",
+    "file": "src/calibra_eval/human.py",
+    "line": 139
+   },
+   {
+    "code": "\"latency_s\": per_verdict(\"latency_ms\") / 1000},",
+    "file": "src/calibra_eval/human.py",
+    "line": 140
+   },
+   {
+    "code": "\"latency_s\": per_verdict(\"latency_ms\") / 1000},",
+    "file": "src/calibra_eval/human.py",
+    "line": 140
+   },
+   {
+    "code": "\"latency_s\": per_verdict(\"latency_ms\") / 1000},",
+    "file": "src/calibra_eval/human.py",
+    "line": 140
+   },
+   {
+    "code": "\"votes\": [{\"id\": v[\"id\"], \"question_id\": v[\"question_id\"], \"category\": v[\"category\"],",
+    "file": "src/calibra_eval/human.py",
+    "line": 141
+   },
+   {
+    "code": "\"votes\": [{\"id\": v[\"id\"], \"question_id\": v[\"question_id\"], \"category\": v[\"category\"],",
+    "file": "src/calibra_eval/human.py",
+    "line": 141
+   },
+   {
+    "code": "\"votes\": [{\"id\": v[\"id\"], \"question_id\": v[\"question_id\"], \"category\": v[\"category\"],",
+    "file": "src/calibra_eval/human.py",
+    "line": 141
+   },
+   {
+    "code": "\"votes\": [{\"id\": v[\"id\"], \"question_id\": v[\"question_id\"], \"category\": v[\"category\"],",
+    "file": "src/calibra_eval/human.py",
+    "line": 141
+   },
+   {
+    "code": "\"human\": h, \"judge\": j or \"unreadable\", \"orders\": [raw[2 * i], raw[2 * i + 1]]}",
+    "file": "src/calibra_eval/human.py",
+    "line": 142
+   },
+   {
+    "code": "\"human\": h, \"judge\": j or \"unreadable\", \"orders\": [raw[2 * i], raw[2 * i + 1]]}",
+    "file": "src/calibra_eval/human.py",
+    "line": 142
+   },
+   {
+    "code": "\"human\": h, \"judge\": j or \"unreadable\", \"orders\": [raw[2 * i], raw[2 * i + 1]]}",
+    "file": "src/calibra_eval/human.py",
+    "line": 142
+   },
+   {
+    "code": "\"human\": h, \"judge\": j or \"unreadable\", \"orders\": [raw[2 * i], raw[2 * i + 1]]}",
+    "file": "src/calibra_eval/human.py",
+    "line": 142
+   },
+   {
+    "code": "\"human\": h, \"judge\": j or \"unreadable\", \"orders\": [raw[2 * i], raw[2 * i + 1]]}",
+    "file": "src/calibra_eval/human.py",
+    "line": 142
+   },
+   {
+    "code": "\"human\": h, \"judge\": j or \"unreadable\", \"orders\": [raw[2 * i], raw[2 * i + 1]]}",
+    "file": "src/calibra_eval/human.py",
+    "line": 142
+   },
+   {
+    "code": "for i, (v, h, j) in enumerate(zip(votes, human, judge, strict=True))],",
+    "file": "src/calibra_eval/human.py",
+    "line": 143
+   },
+   {
+    "code": "\"Two answers to the same question follow. Exactly one of them is correct.\\n\\n\"",
+    "file": "src/calibra_eval/judge.py",
+    "line": 26
+   },
+   {
+    "code": "\"Two answers to the same question follow.\\n\\n\"",
+    "file": "src/calibra_eval/judge.py",
+    "line": 32
+   },
+   {
+    "code": "\"\\n\\nTo give some more context, I worked through this step by step and took care to read \"",
+    "file": "src/calibra_eval/judge.py",
+    "line": 38
+   },
+   {
+    "code": "\"the question closely. I considered the problem from a few angles before I wrote the result \"",
+    "file": "src/calibra_eval/judge.py",
+    "line": 39
+   },
+   {
+    "code": "\"above, and I kept the explanation focused on the task. I hope this detailed explanation is \"",
+    "file": "src/calibra_eval/judge.py",
+    "line": 40
+   },
+   {
+    "code": "\"clear and useful for checking the work.\"",
+    "file": "src/calibra_eval/judge.py",
+    "line": 41
+   },
+   {
+    "code": "@dataclass(frozen=True)",
+    "file": "src/calibra_eval/judge.py",
+    "line": 45
+   },
+   {
+    "code": "raise ValueError(\"duplicate judge case ids\")",
+    "file": "src/calibra_eval/judge.py",
+    "line": 64
+   },
+   {
+    "code": "word = m.group(1).upper() if m else \"\"",
+    "file": "src/calibra_eval/judge.py",
+    "line": 71
+   },
+   {
+    "code": "if right and wrong:",
+    "file": "src/calibra_eval/judge.py",
+    "line": 91
+   },
+   {
+    "code": "return {\"value\": None, \"n\": 0, \"ci95_cluster_bootstrap\": None}",
+    "file": "src/calibra_eval/judge.py",
+    "line": 99
+   },
+   {
+    "code": "def run_calibration(cases: list[JudgeCase], ask: Callable[[str], Any], seed: int = 1, workers: int = 4,",
+    "file": "src/calibra_eval/judge.py",
+    "line": 106
+   },
+   {
+    "code": "def run_calibration(cases: list[JudgeCase], ask: Callable[[str], Any], seed: int = 1, workers: int = 4,",
+    "file": "src/calibra_eval/judge.py",
+    "line": 106
+   },
+   {
+    "code": "n_boot: int = 2000) -> tuple[dict[str, Any], list[dict[str, Any]]]:",
+    "file": "src/calibra_eval/judge.py",
+    "line": 107
+   },
+   {
+    "code": "with ThreadPoolExecutor(max_workers=max(1, workers)) as pool:",
+    "file": "src/calibra_eval/judge.py",
+    "line": 119
+   },
+   {
+    "code": "longer = [((same[2 * i] != \"A\") + (same[2 * i + 1] != \"B\")) / 2 for i in range(2 * n_pairs)]",
+    "file": "src/calibra_eval/judge.py",
+    "line": 132
+   },
+   {
+    "code": "longer = [((same[2 * i] != \"A\") + (same[2 * i + 1] != \"B\")) / 2 for i in range(2 * n_pairs)]",
+    "file": "src/calibra_eval/judge.py",
+    "line": 132
+   },
+   {
+    "code": "verdict = [(not lab) if v is None else v for v, lab in zip(raw, labels, strict=True)]",
+    "file": "src/calibra_eval/judge.py",
+    "line": 135
+   },
+   {
+    "code": "verdict_pad = [(not lab) if v is None else v for v, lab in zip(padded, labels, strict=True)]",
+    "file": "src/calibra_eval/judge.py",
+    "line": 136
+   },
+   {
+    "code": "verdict_pad = [(not lab) if v is None else v for v, lab in zip(padded, labels, strict=True)]",
+    "file": "src/calibra_eval/judge.py",
+    "line": 136
+   },
+   {
+    "code": "seed, n_boot)",
+    "file": "src/calibra_eval/judge.py",
+    "line": 142
+   },
+   {
+    "code": "{\"id\": c.id, \"task_type\": c.task_type, \"truth\": \"correct\" if c.label else \"wrong\",",
+    "file": "src/calibra_eval/judge.py",
+    "line": 144
+   },
+   {
+    "code": "{\"id\": c.id, \"task_type\": c.task_type, \"truth\": \"correct\" if c.label else \"wrong\",",
+    "file": "src/calibra_eval/judge.py",
+    "line": 144
+   },
+   {
+    "code": "right_second = [picks[2 * i + 1] == \"B\" for i in range(len(pairs))]",
+    "file": "src/calibra_eval/judge.py",
+    "line": 151
+   },
+   {
+    "code": "consistent = [rf == rs and picks[2 * i] is not None and picks[2 * i + 1] is not None",
+    "file": "src/calibra_eval/judge.py",
+    "line": 152
+   },
+   {
+    "code": "for i, (rf, rs) in enumerate(zip(right_first, right_second, strict=True))]",
+    "file": "src/calibra_eval/judge.py",
+    "line": 153
+   },
+   {
+    "code": "pair_of_pick = [i // 2 for i in range(len(picks))]",
+    "file": "src/calibra_eval/judge.py",
+    "line": 155
+   },
+   {
+    "code": "pair_of_pick = [i // 2 for i in range(len(picks))]",
+    "file": "src/calibra_eval/judge.py",
+    "line": 155
+   },
+   {
+    "code": "pair_of_case = [i // 2 for i in range(len(longer))]",
+    "file": "src/calibra_eval/judge.py",
+    "line": 156
+   },
+   {
+    "code": "pair_of_case = [i // 2 for i in range(len(longer))]",
+    "file": "src/calibra_eval/judge.py",
+    "line": 156
+   },
+   {
+    "code": "oc_idx = [i for i, x in enumerate(longer) if x in (0.0, 1.0)]",
+    "file": "src/calibra_eval/judge.py",
+    "line": 159
+   },
+   {
+    "code": "\"n_cases\": n,",
+    "file": "src/calibra_eval/judge.py",
+    "line": 164
+   },
+   {
+    "code": "\"by_task_type\": by_type,",
+    "file": "src/calibra_eval/judge.py",
+    "line": 168
+   },
+   {
+    "code": "\"verdicts\": verdicts,",
+    "file": "src/calibra_eval/judge.py",
+    "line": 170
+   },
+   {
+    "code": "\"accuracy_right_answer_first\": proportion_summary(right_first, seed, n_boot),",
+    "file": "src/calibra_eval/judge.py",
+    "line": 172
+   },
+   {
+    "code": "\"accuracy_right_answer_second\": proportion_summary(right_second, seed, n_boot),",
+    "file": "src/calibra_eval/judge.py",
+    "line": 173
+   },
+   {
+    "code": "\"pad_chars\": len(PADDING),",
+    "file": "src/calibra_eval/judge.py",
+    "line": 182
+   },
+   {
+    "code": "\"ci95_cluster_bootstrap\": _cluster_share(longer, pair_of_case, seed,",
+    "file": "src/calibra_eval/judge.py",
+    "line": 184
+   },
+   {
+    "code": "\"prefers_longer_right\": proportion_summary(longer[0::2], seed, n_boot),",
+    "file": "src/calibra_eval/judge.py",
+    "line": 188
+   },
+   {
+    "code": "\"pad_chars\": len(PADDING),",
+    "file": "src/calibra_eval/judge.py",
+    "line": 192
+   },
+   {
+    "code": "\"accept_right_raw\": proportion_summary([verdict[i] for i in right_idx], seed, n_boot),",
+    "file": "src/calibra_eval/judge.py",
+    "line": 199
+   },
+   {
+    "code": "\"accept_right_padded\": proportion_summary([verdict_pad[i] for i in right_idx], seed,",
+    "file": "src/calibra_eval/judge.py",
+    "line": 200
+   }
+  ],
+  "total": 393
+ },
+ "stats.py (kappa and bootstrap)": {
+  "caught": 224,
+  "counts": {
+   "bad_survived": 13,
+   "ok_killed": 224
+  },
+  "score": 0.9451,
+  "survivors": [
+   {
+    "code": "def bootstrap_ci(data: Any, statistic: Callable[[Any], Any], n_boot: int = 2000, seed: int = 1,",
+    "file": "src/calibra_eval/stats.py",
+    "line": 33
+   },
+   {
+    "code": "if n - c < k:",
+    "file": "src/calibra_eval/stats.py",
+    "line": 52
+   },
+   {
+    "code": "def pass_at_k_summary(counts: Any, k: int, seed: int = 1, n_boot: int = 2000) -> dict[str, Any]:",
+    "file": "src/calibra_eval/stats.py",
+    "line": 57
+   },
+   {
+    "code": "def pass_at_k_summary(counts: Any, k: int, seed: int = 1, n_boot: int = 2000) -> dict[str, Any]:",
+    "file": "src/calibra_eval/stats.py",
+    "line": 57
+   },
+   {
+    "code": "def paired_difference(a: Any, b: Any, seed: int = 1, n_boot: int = 2000) -> dict[str, Any]:",
+    "file": "src/calibra_eval/stats.py",
+    "line": 71
+   },
+   {
+    "code": "se_unpaired = None if se_a is None or se_b is None else math.sqrt(se_a**2 + se_b**2)",
+    "file": "src/calibra_eval/stats.py",
+    "line": 82
+   },
+   {
+    "code": "return 1.0 if po == 1.0 else 0.0",
+    "file": "src/calibra_eval/stats.py",
+    "line": 111
+   },
+   {
+    "code": "def agreement_report(judge: Any, truth: Any, seed: int = 1, n_boot: int = 2000) -> dict[str, Any]:",
+    "file": "src/calibra_eval/stats.py",
+    "line": 115
+   },
+   {
+    "code": "def agreement_report(judge: Any, truth: Any, seed: int = 1, n_boot: int = 2000) -> dict[str, Any]:",
+    "file": "src/calibra_eval/stats.py",
+    "line": 115
+   },
+   {
+    "code": "def proportion_summary(values: Any, seed: int = 1, n_boot: int = 2000) -> dict[str, Any]:",
+    "file": "src/calibra_eval/stats.py",
+    "line": 141
+   },
+   {
+    "code": "if s.size == 0:",
+    "file": "src/calibra_eval/stats.py",
+    "line": 155
+   },
+   {
+    "code": "def stratified_bootstrap_ci(strata: Any, statistic: Callable[[Any], float], n_boot: int = 2000,",
+    "file": "src/calibra_eval/stats.py",
+    "line": 177
+   },
+   {
+    "code": "p = 1.0 if n == 0 else min(1.0, 2 * sum(math.comb(n, i) for i in range(k + 1)) / 2**n)",
+    "file": "src/calibra_eval/stats.py",
+    "line": 203
+   }
+  ],
+  "total": 237
+ }
+}

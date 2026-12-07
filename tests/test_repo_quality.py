@@ -8,15 +8,18 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 
-README_PARTS = ["**Status:**", "## The problem", "```mermaid", "## Results", "## Cost per task",
+README_PARTS = ["**Status:**", "docs/demo.gif", "## The problem", "```mermaid", "## Results",
+                "### Real judges against checker labels", "### Bias table", "## Outside check",
+                "## Scripted harness checks", "## Before and after", "## Cost per task",
                 "## Run it in 10 minutes", "## Limits", "## Glossary", "## Related work",
-                "## How this was built"]
+                "## How this was built", "## Part of the agent reliability stack",
+                "Part of the Agent Systems Lab"]
 
 REQUIRED = ["LICENSE", "CHANGELOG.md", "CONTRIBUTING.md", ".github/ISSUE_TEMPLATE/bug_report.md",
             ".github/ISSUE_TEMPLATE/feature_request.md", ".github/workflows/ci.yml", "action.yml",
-            "docs/GITHUB_ABOUT.md", "docs/social-preview.png", "docs/index.html", "docs/DEMO.md",
+            "docs/GITHUB_ABOUT.md", "docs/social-preview.png", "docs/report.html", "docs/DEMO.md",
             "docs/WALKTHROUGH.md", "docs/INTERVIEW_QA.md", "docs/HUMAN_STEPS.md",
-            "docs/build/BUILD_PROMPT.md", ".env.example",
+            "docs/build/v1/BUILD_PROMPT.md", ".env.example",
             ".pre-commit-config.yaml"]
 
 
@@ -26,7 +29,7 @@ def test_readme_parts_in_order():
     assert all(p >= 0 for p in positions), dict(zip(README_PARTS, positions, strict=True))
     assert positions == sorted(positions)
     assert "actions/workflows/ci.yml/badge.svg" in text
-    assert "docs/build/BUILD_PROMPT.md" in text and "not done yet" in text
+    assert "docs/build/v1/BUILD_PROMPT.md" in text and "not done yet" in text
 
 
 def test_required_files_exist():
@@ -34,9 +37,9 @@ def test_required_files_exist():
     assert not missing
 
 
-def test_license_is_mit_for_shreyas():
+def test_license_is_mit_with_holder_line():
     text = (ROOT / "LICENSE").read_text()
-    assert text.startswith("MIT License") and "Copyright (c) 2026 Shreyas" in text
+    assert text.startswith("MIT License") and text.splitlines()[2].startswith("Copyright (c) 2026 ")
 
 
 def test_social_preview_size():
@@ -70,3 +73,10 @@ def test_link_checker_passes():
     proc = subprocess.run([sys.executable, str(ROOT / "scripts/check_links.py")], capture_output=True,
                           text=True, timeout=60)
     assert proc.returncode == 0, proc.stdout[-2000:]
+
+
+def test_writeup_length_and_number_links():
+    text = (ROOT / "docs" / "writeup.md").read_text(encoding="utf-8")
+    words = len(text.split())
+    assert 800 <= words <= 1500, words
+    assert text.count("results/real/") >= 10

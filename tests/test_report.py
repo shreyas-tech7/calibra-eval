@@ -58,7 +58,7 @@ def test_cost_table_says_when_tokens_are_word_counts():
 
 
 def test_committed_html_page_matches_results():
-    page = (ROOT / "docs" / "index.html").read_text()
+    page = (ROOT / "docs" / "report.html").read_text()
     assert page == html_page(_results())
 
 
@@ -67,3 +67,10 @@ def test_results_json_is_sorted_and_ends_with_newline():
         text = f.read_text()
         assert text.endswith("\n")
         assert text == json.dumps(json.loads(text), indent=2, sort_keys=True) + "\n"
+
+
+def test_shown_path_hides_temp_folders():
+    from calibra_eval.report import shown_path
+
+    assert shown_path("results/code_tasks.json") == "results/code_tasks.json"
+    assert shown_path("/home/runner/work/_temp/calibra-results/code_tasks.json") == "code_tasks.json"

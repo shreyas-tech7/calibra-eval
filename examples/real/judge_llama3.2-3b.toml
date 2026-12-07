@@ -1,0 +1,20 @@
+# Real judge llama3.2:3b, recorded by the record workflow with Ollama on a GitHub runner.
+# Replay: calibra run --out results/real examples/real/judge_llama3.2-3b.toml
+name = "judge_llama3.2-3b"
+kind = "judge"
+description = "72 checker-labelled answers, length-controlled pairs, public human votes, tricky pairs and answers from two model families, judged by llama3.2:3b."
+cases = "../judge_calibration/judge_cases.jsonl"
+fixtures = "../../results/record/judge_llama3.2-3b.jsonl.gz"
+models = "../../results/record/models.json"
+human = "../../data/mt_bench_human/sample.jsonl"
+self_preference = ["code_tasks.toml", "math.toml", "math_hard.toml"]
+tricky = "tricky_pairs.jsonl"
+seed = 1
+workers = 2
+
+[judge]
+name = "llama3.2-3b"
+type = "model"
+model = "llama3.2:3b"
+temperature = 0.0
+max_tokens = 8

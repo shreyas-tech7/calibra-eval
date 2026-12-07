@@ -1,0 +1,417 @@
+{
+ "version": 2,
+ "status": "success",
+ "eval": {
+  "eval_id": "moffKVkU27bdoNkceAAgqX",
+  "run_id": "exbLwoxcnFJptndfszLE3C",
+  "created": "2026-12-06T01:36:38+00:00",
+  "task": "task",
+  "task_id": "2HxDTovQkMGhHubvQ3WkbF",
+  "task_version": 0,
+  "task_display_name": "task",
+  "task_attribs": {},
+  "task_args": {},
+  "task_args_passed": {},
+  "dataset": {
+   "samples": 3,
+   "sample_ids": [
+    "add-1",
+    "mul-1",
+    "sub-1"
+   ],
+   "shuffled": false
+  },
+  "model": "mockllm/model",
+  "model_generate_config": {},
+  "model_args": {
+   "custom_outputs": [
+    {
+     "model": "mockllm/model",
+     "choices": [
+      {
+       "message": {
+        "id": "bBGmzDY5amPeP6SWojaMtj",
+        "content": "5",
+        "source": "generate",
+        "role": "assistant",
+        "model": "mockllm/model"
+       },
+       "stop_reason": "stop"
+      }
+     ],
+     "completion": "5"
+    },
+    {
+     "model": "mockllm/model",
+     "choices": [
+      {
+       "message": {
+        "id": "ceUaWg7j82hrVPYhdPnPeE",
+        "content": "48",
+        "source": "generate",
+        "role": "assistant",
+        "model": "mockllm/model"
+       },
+       "stop_reason": "stop"
+      }
+     ],
+     "completion": "48"
+    },
+    {
+     "model": "mockllm/model",
+     "choices": [
+      {
+       "message": {
+        "id": "nHFtdxkycTJiHaStX4fRqF",
+        "content": "12",
+        "source": "generate",
+        "role": "assistant",
+        "model": "mockllm/model"
+       },
+       "stop_reason": "stop"
+      }
+     ],
+     "completion": "12"
+    }
+   ]
+  },
+  "config": {
+   "epochs": 1,
+   "fail_on_error": true,
+   "continue_on_fail": false,
+   "score_on_error": false,
+   "max_samples": 1,
+   "sandbox_cleanup": true,
+   "sandbox_prebuilt": false,
+   "log_samples": true,
+   "log_realtime": true,
+   "log_images": true,
+   "score_display": true
+  },
+  "packages": {
+   "inspect_ai": "0.3.295"
+  },
+  "scorers": [
+   {
+    "name": "match",
+    "options": {},
+    "metrics": [
+     {
+      "name": "inspect_ai/accuracy",
+      "options": {}
+     },
+     {
+      "name": "inspect_ai/stderr",
+      "options": {}
+     }
+    ],
+    "metadata": {}
+   }
+  ]
+ },
+ "plan": {
+  "name": "plan",
+  "steps": [
+   {
+    "solver": "generate",
+    "params": {
+     "tool_calls": "loop"
+    },
+    "params_passed": {}
+   }
+  ],
+  "config": {
+   "max_connections": 1
+  }
+ },
+ "results": {
+  "total_samples": 3,
+  "completed_samples": 3,
+  "scores": [
+   {
+    "name": "match",
+    "scorer": "match",
+    "scored_samples": 3,
+    "unscored_samples": 0,
+    "params": {},
+    "metrics": {
+     "accuracy": {
+      "name": "accuracy",
+      "value": 0.6666666666666666,
+      "params": {}
+     },
+     "stderr": {
+      "name": "stderr",
+      "value": 0.33333333333333337,
+      "params": {}
+     }
+    }
+   }
+  ],
+  "headline": {
+   "scorer": "match",
+   "score": "match",
+   "metric": "accuracy"
+  }
+ },
+ "stats": {
+  "started_at": "2026-12-06T01:36:38+00:00",
+  "completed_at": "2026-12-06T01:36:40+00:00",
+  "model_usage": {
+   "mockllm/model": {
+    "input_tokens": 45,
+    "output_tokens": 5,
+    "total_tokens": 50
+   }
+  },
+  "role_usage": {},
+  "connection_limit_history": []
+ },
+ "invalidated": false,
+ "total_samples": 3,
+ "tags": [],
+ "metadata": {},
+ "samples": [
+  {
+   "id": "add-1",
+   "epoch": 1,
+   "input": "What is 2 + 3? Answer with the number only.",
+   "target": "5",
+   "messages": [
+    {
+     "id": "J4o7NiA2hu49YpuxxNdUFK",
+     "content": "What is 2 + 3? Answer with the number only.",
+     "source": "input",
+     "role": "user"
+    },
+    {
+     "id": "bBGmzDY5amPeP6SWojaMtj",
+     "content": "5",
+     "source": "generate",
+     "role": "assistant",
+     "model": "mockllm/model"
+    }
+   ],
+   "output": {
+    "model": "mockllm/model",
+    "choices": [
+     {
+      "message": {
+       "id": "bBGmzDY5amPeP6SWojaMtj",
+       "content": "5",
+       "source": "generate",
+       "role": "assistant",
+       "model": "mockllm/model"
+      },
+      "stop_reason": "stop"
+     }
+    ],
+    "completion": "5",
+    "usage": {
+     "input_tokens": 15,
+     "output_tokens": 1,
+     "total_tokens": 16
+    },
+    "input_context_tokens": 15,
+    "time": 1.0842366239999137
+   },
+   "scores": {
+    "match": {
+     "value": "C",
+     "answer": "5",
+     "explanation": "5",
+     "history": []
+    }
+   },
+   "metadata": {},
+   "store": {},
+   "events": [],
+   "model_usage": {
+    "mockllm/model": {
+     "input_tokens": 15,
+     "output_tokens": 1,
+     "total_tokens": 16
+    }
+   },
+   "role_usage": {},
+   "started_at": "2026-12-06T01:36:38.931331+00:00",
+   "completed_at": "2026-12-06T01:36:40.251420+00:00",
+   "total_time": 1.32,
+   "working_time": 1.32,
+   "uuid": "fmharqY2LvJfDJM9MiHGzN",
+   "error_retries": [],
+   "attachments": {},
+   "turn_count": 1
+  },
+  {
+   "id": "mul-1",
+   "epoch": 1,
+   "input": "What is 6 * 7? Answer with the number only.",
+   "target": "42",
+   "messages": [
+    {
+     "id": "MAgfH3mpcerECXXSrLsjKy",
+     "content": "What is 6 * 7? Answer with the number only.",
+     "source": "input",
+     "role": "user"
+    },
+    {
+     "id": "ceUaWg7j82hrVPYhdPnPeE",
+     "content": "48",
+     "source": "generate",
+     "role": "assistant",
+     "model": "mockllm/model"
+    }
+   ],
+   "output": {
+    "model": "mockllm/model",
+    "choices": [
+     {
+      "message": {
+       "id": "ceUaWg7j82hrVPYhdPnPeE",
+       "content": "48",
+       "source": "generate",
+       "role": "assistant",
+       "model": "mockllm/model"
+      },
+      "stop_reason": "stop"
+     }
+    ],
+    "completion": "48",
+    "usage": {
+     "input_tokens": 15,
+     "output_tokens": 2,
+     "total_tokens": 17
+    },
+    "input_context_tokens": 15,
+    "time": 0.00018560399996658816
+   },
+   "scores": {
+    "match": {
+     "value": "I",
+     "answer": "48",
+     "explanation": "48",
+     "history": []
+    }
+   },
+   "metadata": {},
+   "store": {},
+   "events": [],
+   "model_usage": {
+    "mockllm/model": {
+     "input_tokens": 15,
+     "output_tokens": 2,
+     "total_tokens": 17
+    }
+   },
+   "role_usage": {},
+   "started_at": "2026-12-06T01:36:40.254540+00:00",
+   "completed_at": "2026-12-06T01:36:40.259504+00:00",
+   "total_time": 0.005,
+   "working_time": 0.005,
+   "uuid": "3jRW2cUmDuWcRwSta5XZ3P",
+   "error_retries": [],
+   "attachments": {},
+   "turn_count": 1
+  },
+  {
+   "id": "sub-1",
+   "epoch": 1,
+   "input": "What is 20 - 8? Answer with the number only.",
+   "target": "12",
+   "messages": [
+    {
+     "id": "E4ETLsvPBpCHgqE8NEGsdX",
+     "content": "What is 20 - 8? Answer with the number only.",
+     "source": "input",
+     "role": "user"
+    },
+    {
+     "id": "nHFtdxkycTJiHaStX4fRqF",
+     "content": "12",
+     "source": "generate",
+     "role": "assistant",
+     "model": "mockllm/model"
+    }
+   ],
+   "output": {
+    "model": "mockllm/model",
+    "choices": [
+     {
+      "message": {
+       "id": "nHFtdxkycTJiHaStX4fRqF",
+       "content": "12",
+       "source": "generate",
+       "role": "assistant",
+       "model": "mockllm/model"
+      },
+      "stop_reason": "stop"
+     }
+    ],
+    "completion": "12",
+    "usage": {
+     "input_tokens": 15,
+     "output_tokens": 2,
+     "total_tokens": 17
+    },
+    "input_context_tokens": 15,
+    "time": 0.00013903600006415218
+   },
+   "scores": {
+    "match": {
+     "value": "C",
+     "answer": "12",
+     "explanation": "12",
+     "history": []
+    }
+   },
+   "metadata": {},
+   "store": {},
+   "events": [],
+   "model_usage": {
+    "mockllm/model": {
+     "input_tokens": 15,
+     "output_tokens": 2,
+     "total_tokens": 17
+    }
+   },
+   "role_usage": {},
+   "started_at": "2026-12-06T01:36:40.261960+00:00",
+   "completed_at": "2026-12-06T01:36:40.265909+00:00",
+   "total_time": 0.004,
+   "working_time": 0.004,
+   "uuid": "mnRc7jGv6xS78htQYVT9bw",
+   "error_retries": [],
+   "attachments": {},
+   "turn_count": 1
+  }
+ ],
+ "reductions": [
+  {
+   "scorer": "match",
+   "samples": [
+    {
+     "value": 1.0,
+     "answer": "5",
+     "explanation": "5",
+     "history": [],
+     "sample_id": "add-1"
+    },
+    {
+     "value": 0.0,
+     "answer": "48",
+     "explanation": "48",
+     "history": [],
+     "sample_id": "mul-1"
+    },
+    {
+     "value": 1.0,
+     "answer": "12",
+     "explanation": "12",
+     "history": [],
+     "sample_id": "sub-1"
+    }
+   ]
+  }
+ ]
+}

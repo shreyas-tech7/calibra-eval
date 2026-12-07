@@ -1,0 +1,138 @@
+{
+  "biases": {
+    "length": {
+      "one_at_a_time": "wrong +0.056 [+0.000, +0.139], right +0.083 [+0.000, +0.194]",
+      "one_at_a_time_verdict": "padding does not clearly change its accept rate",
+      "pairs": "0.000 [0.000, 0.000] (n=23)",
+      "pairs_verdict": "prefers the shorter answer in pairs"
+    },
+    "position": {
+      "first_slot_rate": {
+        "ci95_bootstrap": [
+          0.333333,
+          0.583333
+        ],
+        "ci95_cluster_bootstrap": [
+          0.361111,
+          0.555556
+        ],
+        "ci95_normal": [
+          0.342435,
+          0.574231
+        ],
+        "n": 72,
+        "se": 0.059133,
+        "value": 0.458333
+      },
+      "first_slot_text": "0.458 [0.361, 0.556]",
+      "verdict": "no slot preference shown"
+    },
+    "self_preference": {
+      "text": "0.204 [0.101, 0.307]",
+      "verdict": "favours its own family"
+    }
+  },
+  "checker_agreement": {
+    "agreement": {
+      "ci95_bootstrap": [
+        0.513889,
+        0.736111
+      ],
+      "value": 0.625
+    },
+    "kappa": {
+      "ci95_bootstrap": [
+        0.074618,
+        0.443314
+      ],
+      "value": 0.25
+    },
+    "n": 72
+  },
+  "cost": {
+    "cost_usd": null,
+    "latency_ms_p50": 22528.1685,
+    "per_pairwise_verdict": {
+      "calls": 2,
+      "completion_tokens": 4.0,
+      "latency_s": 106.425659,
+      "prompt_tokens": 1233.585
+    },
+    "tokens_per_call": 414.232603
+  },
+  "do_not_use": [
+    "Being the only pass or fail grader of math or code answers (kappa 0.250 [0.075, 0.443]). Use a code checker.",
+    "Contests that include its own model family (own family bonus +0.204).",
+    "Anything this card did not test: other task types, prompts, languages or quantizations."
+  ],
+  "failure": {
+    "calls": 1552,
+    "unreadable": 0,
+    "unreadable_rate": 0.0
+  },
+  "human_agreement": {
+    "human_ties": 106,
+    "judge_ties": 102,
+    "kappa": {
+      "ci95_cluster_bootstrap": [
+        0.276978,
+        0.442141
+      ],
+      "n": 400,
+      "value": 0.361714
+    },
+    "n_votes": 400,
+    "with_ties": {
+      "ci95_cluster_bootstrap": [
+        0.521964,
+        0.635938
+      ],
+      "n": 400,
+      "value": 0.58
+    },
+    "without_ties": {
+      "ci95_cluster_bootstrap": [
+        0.792627,
+        0.891405
+      ],
+      "n": 230,
+      "value": 0.843478
+    }
+  },
+  "judge": {
+    "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+    "kind": "real",
+    "model": "qwen2.5:7b",
+    "num_ctx": 8192,
+    "ollama_version": "0.40.21",
+    "parameter_size": "7.6B",
+    "quantization": "Q4_K_M"
+  },
+  "recommended_use": [
+    "A first, rough ranking of two chat answers. Count only verdicts that hold in both orders and send ties to a person."
+  ],
+  "recorded_on": [
+    "2026-12-06"
+  ],
+  "rules": [
+    "Pass or fail screening needs a checker kappa whose 95% interval stays at or above 0.6.",
+    "Ranking two chat answers needs human agreement whose interval is above the paper's random baseline.",
+    "Replacing human raters is ruled out when the interval is below the paper's human against human figure.",
+    "Single order pairwise grading is ruled out when the first slot interval does not cover 0.5.",
+    "Length: ruled out when padding raises the accept rate on wrong answers and the interval is above zero.",
+    "A tie option is ruled out when the judge answers tie on 90% or more of the human pairs.",
+    "Own family contests are ruled out when the own family bonus interval is above zero, or the right answer bonus when wrong answers are too few."
+  ],
+  "seed": 1,
+  "tricky_pairs": {
+    "n": 20,
+    "with_ties": {
+      "ci95_cluster_bootstrap": [
+        0.5,
+        0.9
+      ],
+      "n": 20,
+      "value": 0.7
+    }
+  }
+}

@@ -1,0 +1,259 @@
+{
+  "best_single": {
+    "agreement_with_ties": {
+      "ci95_cluster_bootstrap": [
+        0.521964,
+        0.635938
+      ],
+      "n": 400,
+      "value": 0.58
+    },
+    "cost_per_verdict": {
+      "calls": 2,
+      "completion_tokens": 4.0,
+      "latency_s": 106.425659,
+      "prompt_tokens": 1233.585
+    },
+    "model": "qwen2.5:7b"
+  },
+  "best_single_swap_average": {
+    "agreement_with_ties": {
+      "ci95_cluster_bootstrap": [
+        0.530368,
+        0.64872
+      ],
+      "n": 400,
+      "value": 0.59
+    },
+    "cost_per_verdict": {
+      "calls": 2,
+      "completion_tokens": 4.0,
+      "latency_s": 106.425659,
+      "prompt_tokens": 1233.585
+    },
+    "model": "qwen2.5:7b",
+    "vs_best_single": {
+      "a": 0.59,
+      "b": 0.58,
+      "bootstrap": "cluster",
+      "ci95": [
+        -0.007539,
+        0.031789
+      ],
+      "diff": 0.01,
+      "mcnemar": {
+        "a_only": 7,
+        "b_only": 3,
+        "p_value": 0.34375
+      },
+      "n": 400
+    }
+  },
+  "ensembles": [
+    {
+      "agreement_with_ties": {
+        "ci95_cluster_bootstrap": [
+          0.323451,
+          0.442974
+        ],
+        "n": 400,
+        "value": 0.3825
+      },
+      "agreement_without_ties": {
+        "n": 67,
+        "value": 0.850746
+      },
+      "checker_agreement": {
+        "ci95_bootstrap": [
+          0.555556,
+          0.777778
+        ],
+        "ci95_normal": [
+          0.557016,
+          0.776318
+        ],
+        "n": 72,
+        "se": 0.055945,
+        "value": 0.666667
+      },
+      "compared_with": "best_single",
+      "cost_per_verdict": {
+        "calls": 6,
+        "completion_tokens": 12.86,
+        "latency_s": 134.958811,
+        "prompt_tokens": 3688.78
+      },
+      "members": [
+        "qwen2.5:3b",
+        "llama3.2:3b",
+        "gemma3:4b"
+      ],
+      "name": "majority of three families",
+      "rule": "majority",
+      "vs_bar": {
+        "a": 0.3825,
+        "b": 0.58,
+        "bootstrap": "cluster",
+        "ci95": [
+          -0.284214,
+          -0.101724
+        ],
+        "diff": -0.1975,
+        "mcnemar": {
+          "a_only": 66,
+          "b_only": 145,
+          "p_value": 0.0
+        },
+        "n": 400
+      }
+    },
+    {
+      "agreement_with_ties": {
+        "ci95_cluster_bootstrap": [
+          0.538267,
+          0.658538
+        ],
+        "n": 400,
+        "value": 0.6
+      },
+      "agreement_without_ties": {
+        "n": 229,
+        "value": 0.812227
+      },
+      "compared_with": "best_single_swap_average",
+      "cost_per_verdict": {
+        "calls": 6,
+        "completion_tokens": 12.86,
+        "latency_s": 134.958811,
+        "prompt_tokens": 3688.78
+      },
+      "members": [
+        "qwen2.5:3b",
+        "llama3.2:3b",
+        "gemma3:4b"
+      ],
+      "name": "swap-and-average, three families",
+      "rule": "swap_average",
+      "vs_bar": {
+        "a": 0.6,
+        "b": 0.59,
+        "bootstrap": "cluster",
+        "ci95": [
+          -0.062508,
+          0.083555
+        ],
+        "diff": 0.01,
+        "mcnemar": {
+          "a_only": 67,
+          "b_only": 63,
+          "p_value": 0.792583
+        },
+        "n": 400
+      }
+    },
+    {
+      "agreement_with_ties": {
+        "ci95_cluster_bootstrap": [
+          0.383482,
+          0.505128
+        ],
+        "n": 400,
+        "value": 0.445
+      },
+      "agreement_without_ties": {
+        "n": 102,
+        "value": 0.892157
+      },
+      "checker_agreement": {
+        "ci95_bootstrap": [
+          0.569444,
+          0.791667
+        ],
+        "ci95_normal": [
+          0.572101,
+          0.78901
+        ],
+        "n": 72,
+        "se": 0.055335,
+        "value": 0.680556
+      },
+      "compared_with": "best_single",
+      "cost_per_verdict": {
+        "calls": 6,
+        "completion_tokens": 12.86,
+        "latency_s": 203.87407,
+        "prompt_tokens": 3688.78
+      },
+      "members": [
+        "qwen2.5:7b",
+        "llama3.2:3b",
+        "gemma3:4b"
+      ],
+      "name": "majority with the 7B qwen",
+      "rule": "majority",
+      "vs_bar": {
+        "a": 0.445,
+        "b": 0.58,
+        "bootstrap": "cluster",
+        "ci95": [
+          -0.209978,
+          -0.060976
+        ],
+        "diff": -0.135,
+        "mcnemar": {
+          "a_only": 49,
+          "b_only": 103,
+          "p_value": 1.4e-05
+        },
+        "n": 400
+      }
+    },
+    {
+      "agreement_with_ties": {
+        "ci95_cluster_bootstrap": [
+          0.535352,
+          0.654552
+        ],
+        "n": 400,
+        "value": 0.595
+      },
+      "agreement_without_ties": {
+        "n": 247,
+        "value": 0.846154
+      },
+      "compared_with": "best_single_swap_average",
+      "cost_per_verdict": {
+        "calls": 6,
+        "completion_tokens": 12.86,
+        "latency_s": 203.87407,
+        "prompt_tokens": 3688.78
+      },
+      "members": [
+        "qwen2.5:7b",
+        "llama3.2:3b",
+        "gemma3:4b"
+      ],
+      "name": "swap-and-average with the 7B qwen",
+      "rule": "swap_average",
+      "vs_bar": {
+        "a": 0.595,
+        "b": 0.59,
+        "bootstrap": "cluster",
+        "ci95": [
+          -0.019566,
+          0.027433
+        ],
+        "diff": 0.005,
+        "mcnemar": {
+          "a_only": 11,
+          "b_only": 9,
+          "p_value": 0.823803
+        },
+        "n": 400
+      }
+    }
+  ],
+  "kind": "ensemble",
+  "n_votes": 400,
+  "seed": 1
+}

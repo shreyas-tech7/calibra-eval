@@ -131,18 +131,19 @@
     "area": "record",
     "description": "One recorded run on a free provider exists, labeled with date, model and seed",
     "steps": [
-      "test -f results/record_run.json"
+      "python3 -c \"import json;s=json.load(open('results/record/v2-1/status.json'));assert all(j['status']=='success' for j in s['jobs']);m=json.load(open('results/record/models.json'));assert len(m)>=2\"",
+      "python3 -c \"import json;d=json.load(open('results/real/math_real.json'));assert d['recorded_on'] and d['seed'] is not None\""
     ],
-    "passes": false
+    "passes": true
   },
   {
     "id": "F16",
     "area": "judge",
     "description": "Judge report shows agreement, kappa and both bias probes for at least one real judge model on 60+ cases",
     "steps": [
-      "python3 -c \"import json;d=json.load(open('results/judge_calibration.json'));assert d['judge']['kind']=='real' and d['n_cases']>=60\""
+      "python3 -c \"import json;d=json.load(open('results/real/judge_qwen2.5-3b.json'));assert d['judge']['kind']=='real' and d['n_cases']>=60 and d['position_probe'] and d['verbosity_pairs']\""
     ],
-    "passes": false
+    "passes": true
   },
   {
     "id": "F17",
