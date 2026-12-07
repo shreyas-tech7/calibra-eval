@@ -17,6 +17,11 @@ Open as issues: OpenTelemetry export (#4), judge prompt sensitivity (#5), dead c
 
 ## Small fixes left from the release check
 
+- `calibra readme --check` and `calibra ensemble` fail with a raw traceback when run from an installed wheel outside a checkout. Say so plainly.
+- The replay terminal output uses normal intervals where the README uses cluster and bootstrap ones, so the same number shows two intervals. Print the README interval.
+- McNemar p-values treat votes on one question as independent. Add a cluster permutation test, and label the exact test as unclustered until then.
+- The 72 checker-labelled answers are templated. Add model-written answers with checker labels.
+
 The reviewer flagged these. None of them changes a committed number.
 
 - Drop the unused `FixtureStore.__len__` and the `else 0.0` kappa branch that cannot run.

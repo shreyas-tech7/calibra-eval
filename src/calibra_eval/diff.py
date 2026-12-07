@@ -115,8 +115,8 @@ def diff_evals(a: dict[str, Any], b: dict[str, Any], target_a: str | None = None
     names_b = [t["name"] for t in b.get("targets") or []]
     if target_a or target_b:
         pairs = [(target_a or target_b or "", target_b or target_a or "")]
-    elif a.get("suite") == b.get("suite") and a.get("seed") == b.get("seed") and len(names_a) == 2:
-        pairs = [(names_a[0], names_a[1])]  # one run: compare its two targets
+    elif a is b and len(names_a) == 2:  # one file given: compare its two targets
+        pairs = [(names_a[0], names_a[1])]
     else:
         pairs = [(n, n) for n in names_a if n in names_b]  # two runs: same target, run a vs run b
     out = []

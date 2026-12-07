@@ -20,7 +20,7 @@ Recorded 2026-12-05, 2026-12-06, seed 1, 3.2B, Q4_K_M, Ollama 0.40.21, digest `a
 | Position: picks first slot | 0.847 [0.778, 0.917] | prefers the first slot |
 | Length in pairs | 0.000 [0.000, 0.000] (n=1) | too few order-consistent pairs to test length in pairs (n=1) |
 | Length one at a time | wrong +0.056 [+0.000, +0.139], right -0.083 [-0.167, +0.000] | padding does not clearly change its accept rate |
-| Self-preference | 0.025 [0.000, 0.083] | no clear self-preference |
+| Self-preference | 0.028 [0.000, 0.094] | no clear self-preference |
 
 ## Failure rate
 

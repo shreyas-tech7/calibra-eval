@@ -22,6 +22,10 @@ The sample lives in `data/mt_bench_human/sample.jsonl` once the record workflow 
 
 `examples/code_tasks/cases.jsonl` holds 16 small Python functions with hidden unit tests. The project wrote them. They are synthetic and carry the repository license.
 
+## Checker-labelled answers
+
+`examples/judge_calibration/judge_cases.jsonl` holds the 72 answers every judge grades against checker labels: 24 math and 12 code questions, one right and one wrong answer each. `scripts/build_examples.py` writes them from templates, and a checker decides each label. They are not model output. Some carry planted distractors, such as a right answer that mentions an earlier wrong try. They are synthetic and carry the repository license.
+
 ## Arithmetic questions
 
 `examples/real/math_cases.jsonl` holds 80 arithmetic questions and `examples/real/math_hard_cases.jsonl` holds 80 larger ones, both written by `scripts/build_real_cases.py`. The answers come from Python, so the labels are exact. They are synthetic and carry the repository license.

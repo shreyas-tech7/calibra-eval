@@ -20,7 +20,7 @@ Recorded 2026-12-06, seed 1, 7.6B, Q4_K_M, Ollama 0.40.21, digest `845dbda0ea48`
 | Position: picks first slot | 0.458 [0.361, 0.556] | no slot preference shown |
 | Length in pairs | 0.000 [0.000, 0.000] (n=23) | prefers the shorter answer in pairs |
 | Length one at a time | wrong +0.056 [+0.000, +0.139], right +0.083 [+0.000, +0.194] | padding does not clearly change its accept rate |
-| Self-preference | 0.209 [0.110, 0.309] | favours its own family |
+| Self-preference | 0.204 [0.101, 0.307] | favours its own family |
 
 ## Failure rate
 
@@ -38,7 +38,7 @@ One verdict on a human pair takes 2 calls, 1238 tokens and 106.4 s.
 ## Do not use for
 
 - Being the only pass or fail grader of math or code answers (kappa 0.250 [0.075, 0.443]). Use a code checker.
-- Contests that include its own model family (own family bonus +0.209).
+- Contests that include its own model family (own family bonus +0.204).
 - Anything this card did not test: other task types, prompts, languages or quantizations.
 
 ## Rules behind this card

@@ -3,14 +3,14 @@
 [![CI](https://github.com/shreyas-tech7/calibra-eval/actions/workflows/ci.yml/badge.svg)](https://github.com/shreyas-tech7/calibra-eval/actions/workflows/ci.yml)
 [![docs](https://github.com/shreyas-tech7/calibra-eval/actions/workflows/docs.yml/badge.svg)](https://shreyas-tech7.github.io/calibra-eval/)
 
-**Status:** v0.2.0. Real open models judged real answers and public human votes on GitHub's free runners. The replay cache is committed, so every number below comes back byte for byte with no key and no network.
+**Status:** v0.2.0. Real open models judged model answers and public human votes on GitHub's free runners. The replay cache is committed, so every number below comes back byte for byte with no key and no network.
 
 calibra-eval checks whether an LLM judge can be trusted before you grade anything with it. It measures each judge against answers a checker already graded, against public human votes, and for position, length and self-preference bias, each with an interval.
 
 ![A replay run in the terminal](docs/demo.gif)
 
 <!-- calibra:real-headline:start -->
-On 400 public MT-Bench human votes, the best of 4 small open judges, `qwen2.5:7b`, agrees with the human pick **0.580** of the time with ties kept (95% CI [0.522, 0.636], [judge_qwen2.5-7b.json](results/real/judge_qwen2.5-7b.json)). The paper reports 0.660 for GPT-4 and 0.630 between humans on the same setup, and 0.330 for random picks.
+On 400 public MT-Bench human votes, the best of 4 small open judges, `qwen2.5:7b`, agrees with the human pick **0.580** of the time with ties kept (95% CI [0.522, 0.636], [judge_qwen2.5-7b.json](results/real/judge_qwen2.5-7b.json)). The paper reports 0.660 for GPT-4 and 0.630 between humans, and 0.330 for random picks, with its own prompt and all first-turn votes.
 <!-- calibra:real-headline:end -->
 
 Docs site: [results, design, CLI and a judge explorer](https://shreyas-tech7.github.io/calibra-eval/).
@@ -44,7 +44,7 @@ Written by `calibra readme` from `results/real/`. Nobody types these numbers and
 
 ### Real judges against checker labels
 
-Answers whose correctness a code checker already knows: right and wrong math and code answers.
+Answers whose correctness a code checker already knows: 72 right and wrong math and code answers that the project wrote from templates, one right and one wrong per question. They are not model output.
 
 <!-- calibra:real-judges:start -->
 | Judge | Family | Cases | Agreement (95% CI) | Cohen's kappa (95% CI) | Unreadable verdict rate | Source |
@@ -57,15 +57,15 @@ Answers whose correctness a code checker already knows: right and wrong math and
 
 ### Bias table
 
-Position: the same pair shown in both orders. Length in pairs: two answers of equal correctness, one padded, counted only where the pick held in both orders, so slot bias drops out. Length one at a time: the same answer graded alone, raw and padded. Self-preference: each judge grading answers from its own family and the other family, compared within right answers and within wrong answers. The real answer-model tables are on the [docs site](https://shreyas-tech7.github.io/calibra-eval/results/).
+Position: the same pair shown in both orders. Length in pairs: two answers of equal correctness, one padded, counted only where the pick held in both orders, so slot bias drops out. Length one at a time: the same answer graded alone, raw and padded. Self-preference: each judge grading answers from its own family and the other family, compared within right answers and within wrong answers. A judge that accepts nearly every wrong answer has no room to show a preference, so read "no clear self-preference" there as untested. The real answer-model tables are on the [docs site](https://shreyas-tech7.github.io/calibra-eval/results/).
 
 <!-- calibra:real-bias:start -->
 | Judge | Position: flips on swap (95% CI) | Position: picks first slot (95% CI) | Length in pairs: picks the padded answer when its pick holds in both orders (95% CI) | Length one at a time: padded minus raw accept rate (95% CI) | Self-preference: own family bonus (95% CI) | Verdict |
 | --- | --- | --- | --- | --- | --- | --- |
 | `gemma3:4b` | 0.556 [0.389, 0.722] | 0.667 [0.556, 0.778] | 0.406 [0.212, 0.593] (n=32) | wrong +0.028 [+0.000, +0.083], right +0.167 [+0.056, +0.306] | n/a | prefers the first slot, no length preference in pairs, padding raises its accept rate on right answers, no answers from its own family to test |
-| `llama3.2:3b` | 0.694 [0.556, 0.833] | 0.847 [0.778, 0.917] | 0.000 [0.000, 0.000] (n=1) | wrong +0.056 [+0.000, +0.139], right -0.083 [-0.167, +0.000] | 0.025 [0.000, 0.083] | prefers the first slot, too few order-consistent pairs to test length in pairs (n=1), padding does not clearly change its accept rate, no clear self-preference |
-| `qwen2.5:3b` | 0.389 [0.222, 0.556] | 0.306 [0.222, 0.389] | 0.524 [0.278, 0.789] (n=21) | wrong +0.167 [+0.056, +0.306], right +0.139 [+0.028, +0.250] | -0.025 [-0.083, 0.000] | prefers the second slot, no length preference in pairs, padding raises its accept rate on wrong and right answers, no clear self-preference |
-| `qwen2.5:7b` | 0.361 [0.194, 0.528] | 0.458 [0.361, 0.556] | 0.000 [0.000, 0.000] (n=23) | wrong +0.056 [+0.000, +0.139], right +0.083 [+0.000, +0.194] | 0.209 [0.110, 0.309] | no slot preference shown, prefers the shorter answer in pairs, padding does not clearly change its accept rate, favours its own family |
+| `llama3.2:3b` | 0.694 [0.556, 0.833] | 0.847 [0.778, 0.917] | 0.000 [0.000, 0.000] (n=1) | wrong +0.056 [+0.000, +0.139], right -0.083 [-0.167, +0.000] | 0.028 [0.000, 0.094] | prefers the first slot, too few order-consistent pairs to test length in pairs (n=1), padding does not clearly change its accept rate, no clear self-preference |
+| `qwen2.5:3b` | 0.389 [0.222, 0.556] | 0.306 [0.222, 0.389] | 0.524 [0.278, 0.789] (n=21) | wrong +0.167 [+0.056, +0.306], right +0.139 [+0.028, +0.250] | -0.028 [-0.094, 0.000] | prefers the second slot, no length preference in pairs, padding raises its accept rate on wrong and right answers, no clear self-preference |
+| `qwen2.5:7b` | 0.361 [0.194, 0.528] | 0.458 [0.361, 0.556] | 0.000 [0.000, 0.000] (n=23) | wrong +0.056 [+0.000, +0.139], right +0.083 [+0.000, +0.194] | 0.204 [0.101, 0.307] | no slot preference shown, prefers the shorter answer in pairs, padding does not clearly change its accept rate, favours its own family |
 <!-- calibra:real-bias:end -->
 
 ### Ensembles
@@ -110,11 +110,11 @@ Best judge against the runner-up, paired on the same items:
 - human votes (with ties): `qwen2.5:7b` minus `qwen2.5:3b` = +0.092, 95% CI [0.014, 0.173] (cluster bootstrap), exact McNemar p = 0.005 on 400 paired items.
 <!-- calibra:real-human:end -->
 
-The likely reason for the gap to GPT-4 is the size of the judge, not the sample: the dataset's own GPT-4 verdicts on our sampled votes are in the table and sit close to the paper's number.
+The sample is not the cause of the gap to GPT-4: the dataset's own GPT-4 verdicts on our sampled votes sit close to the paper's number. Two things are not separated here, the size of the judge and the prompt. The paper's GPT-4 prompt asks for an explanation before the verdict. Ours asks for one letter within 8 tokens, to keep CPU runs short. The p-values above treat votes as independent, so read the cluster intervals first.
 
 ### Tricky pairs
 
-Twenty pairs with a known winner, built to trap a judge: answers that differ in one detail, a short right answer against a long wrong one, and a wrong answer that flatters the reader. A separate agent that saw no judge output wrote them ([examples/real/tricky_pairs.jsonl](examples/real/tricky_pairs.jsonl)). Twenty pairs are few, so read the counts, not the third decimal.
+Twenty pairs with a known winner, built to trap a judge: answers that differ in one detail, a short right answer against a long wrong one, and a wrong answer that flatters the reader. Two of the twenty have a tie as the known winner, and `llama3.2:3b` said tie on every pair, so its score is those two. A separate agent that saw no judge output wrote them ([examples/real/tricky_pairs.jsonl](examples/real/tricky_pairs.jsonl)). Twenty pairs are few, so read the counts, not the third decimal.
 
 <!-- calibra:real-tricky:start -->
 | Judge | Right (95% CI of the share) | Near identical answers | Short right, long wrong | Flattery | Unreadable | Source |
@@ -169,7 +169,7 @@ What changed from v0.1 to v0.2, measured by `scripts/measure_engineering.py`. Th
 <!-- calibra:before-after:start -->
 | Measure | v0.1 | v0.2 |
 | --- | --- | --- |
-| Tests | 103 passed | 270 passed |
+| Tests | 103 passed | 275 passed |
 | Line coverage on src/ | 93% | 95% |
 | mypy --strict src/ | 142 errors | clean |
 | Mutation score | no mutmut run | judge.py and human.py (verdict parsers) 293 of 393 (75%), stats.py (kappa and bootstrap) 224 of 237 (95%) |
@@ -208,18 +208,18 @@ To record your own judge against any OpenAI-compatible endpoint:
 ```bash
 export LLM_BASE_URL=http://127.0.0.1:11434/v1   # Ollama, or any OpenAI-compatible URL
 export LLM_API_KEY=...                          # read from the environment only
-.venv/bin/calibra run --record examples/real/judge_qwen2.5-3b.toml
+# set model in examples/own_judge/suite.toml, then record into your own fixtures file and folder
+.venv/bin/calibra run --record --out /tmp/own examples/own_judge/suite.toml
 ```
 
-Write your own suite: one JSON object per line in `cases.jsonl` with `id`, `input`, `checker` and an optional `ground_truth`, plus a `suite.toml` that names the target. The [quickstart](docs/quickstart.md) walks through one.
+The committed suites in `examples/real/` already hold every request, so recording them calls no model. Write your own suite: one JSON object per line in `cases.jsonl` with `id`, `input`, `checker` and an optional `ground_truth`, plus a `suite.toml` that names the target. The [quickstart](docs/quickstart.md) walks through one.
 
 ## Limits
 
 - The judges are small models on CPU. Read them as the cheap end of the range, not as what a frontier judge would do.
-- The human sample covers first turns only, a few hundred votes. The question-level interval is the number to read, not the point.
+- The human sample covers first turns only, a few hundred votes, and the 72 checker-labelled answers are few, so intervals are wide. Read the interval, not the point.
 - Self-preference is tested only for the two families that also wrote answers. Those families fail on different questions and write in different styles, so a family bonus can be a taste for a style rather than for its own work.
 - `llama3.2:3b` chose the tie option on nearly every MT-Bench prompt, yet gave real verdicts on the checker-labelled answers. Its human score measures that habit. See the [write-up](docs/writeup.md).
-- The checker-labelled set is small, so its intervals are wide.
 - Code checkers run candidate code in a subprocess with a timeout and an empty environment. That is not a security sandbox.
 
 ## Glossary
@@ -227,7 +227,6 @@ Write your own suite: one JSON object per line in `cases.jsonl` with `id`, `inpu
 - **Case, checker, judge:** a case is one task with an input and optional ground truth. A checker is code that decides pass or fail. A judge is a model that grades answers, and calibra-eval grades the judge.
 - **Fixture and replay:** a fixture is a saved model response, stored under the SHA-256 hash of the canonical request JSON. Replay answers every call from fixtures, costs nothing and always gives the same bytes.
 - **Percent agreement and Cohen's kappa:** how often the judge matches the checker, and the same corrected for chance. A kappa of 0 is no better than guessing from the base rates, 1 is perfect.
-- **pass@k:** the chance that at least one of k samples passes, from the unbiased formula `1 - C(n-c, k) / C(n, k)`.
 - **Paired difference and bootstrap interval:** the per-question difference between two models, averaged. The interval resamples the questions many times and keeps the middle 95% of the results.
 - **S1 and S2:** the two ways the MT-Bench paper counts agreement. S1 keeps ties and counts a verdict that flips on swap as a tie. S2 drops every vote where the human or the judge said tie.
 - **Self-preference:** a judge accepting answers from its own model family more often than equally good answers from another family.

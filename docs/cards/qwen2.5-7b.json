@@ -28,7 +28,7 @@
       "verdict": "no slot preference shown"
     },
     "self_preference": {
-      "text": "0.209 [0.110, 0.309]",
+      "text": "0.204 [0.101, 0.307]",
       "verdict": "favours its own family"
     }
   },
@@ -62,7 +62,7 @@
   },
   "do_not_use": [
     "Being the only pass or fail grader of math or code answers (kappa 0.250 [0.075, 0.443]). Use a code checker.",
-    "Contests that include its own model family (own family bonus +0.209).",
+    "Contests that include its own model family (own family bonus +0.204).",
     "Anything this card did not test: other task types, prompts, languages or quantizations."
   ],
   "failure": {

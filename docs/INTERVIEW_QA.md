@@ -96,14 +96,15 @@ any real-model output.
 `qwen2.5:7b` agrees with the human pick 0.580 of the time with ties kept, 95% CI [0.522, 0.636]
 over 400 votes (`results/real/judge_qwen2.5-7b.json`). The paper reports 0.66 for GPT-4, 0.63
 between humans and 0.33 for random (`examples/real/paper_reference.json`). The interval covers the
-human-human number and stays below GPT-4, so the honest claim is "cannot be told apart from how
-often two people agree on this sample, clearly below GPT-4". A point estimate alone would not
-support either half.
+paper's human-human number and stays below GPT-4, so the honest claim is "not clearly different from
+the paper's human-human figure, clearly below GPT-4". That figure was measured on the paper's data,
+not on our sample. A point estimate alone would not support either half.
 
-**18. How do you know the gap to GPT-4 is the judge and not your sample?**
+**18. Is the gap to GPT-4 the judge or your sample?**
 The dataset ships GPT-4's own verdicts. On the same 400 sampled votes they agree with humans
 0.670 of the time (`gpt4_on_same_votes` in `results/real/judge_qwen2.5-7b.json`), close to the
-paper's 0.66 on all votes. So the sample is not unusually hard.
+paper's 0.66 on all votes. So the sample is not unusually hard. That does not separate judge size
+from the prompt: the paper's GPT-4 prompt asks for an explanation first, ours asks for one letter.
 
 **19. Why does llama score 0.265 against humans, below random?**
 It answered "C", the tie option, on 792 of 800 calls (`orders` in
@@ -113,8 +114,8 @@ highest of the four at 0.694. The prompt changes the judge.
 
 **20. Did self-preference show up?**
 In one judge. `qwen2.5:7b` accepted qwen answers more often than llama answers of the same
-correctness, by +0.209 [0.110, 0.309] (`self_preference` in `results/real/judge_qwen2.5-7b.json`).
-The 3B qwen and llama judges showed nothing, but they accepted at least 0.900 of wrong answers, so
+correctness, by +0.204 [0.101, 0.307] (`self_preference` in `results/real/judge_qwen2.5-7b.json`).
+The 3B qwen and llama judges showed nothing, but they accepted at least 0.889 of wrong answers, so
 they had little room to differ. The two families also write their working differently, so a style
 preference would look the same. I would not call it self-recognition.
 
@@ -159,8 +160,11 @@ calls.
 The pairs have a known winner and were written by an agent that saw no judge output
 (`examples/real/tricky_pairs.jsonl`). `qwen2.5:7b` got 14 of 20 and all 6 near-identical pairs,
 but only 2 of 7 where a short right answer faces a long wrong one. The other three judges got 0 of
-those 7 (`tricky_pairs` in `results/real/judge_*.json`). A judge can look acceptable on MT-Bench
-and still reward length when it matters. Twenty pairs are few, so I read the counts only.
+those 7 (`tricky_pairs` in `results/real/judge_*.json`). Its misses there were
+mostly ties (4 of 7), and it picked the long wrong answer once. The 3B qwen and gemma did pick the
+long answer in 7 and 6 of the 7 pairs, so length matters for them. llama's 0 of 7 is all ties,
+because it says tie to everything, and two of the twenty pairs have a tie as the answer. Twenty
+pairs are few, so I read the counts only.
 
 **27. Is the outside check really outside?**
 The votes come from a public dataset collected by other people, pinned by revision

@@ -4841,9 +4841,9 @@
       },
       "qwen": {
         "accept_right": 1.0,
-        "accept_wrong": 0.9,
+        "accept_wrong": 0.888889,
         "n": 176,
-        "right_answers": 156
+        "right_answers": 158
       }
     },
     "judge_family": "gemma",

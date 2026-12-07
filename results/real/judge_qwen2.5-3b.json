@@ -4823,22 +4823,22 @@
       },
       "qwen": {
         "accept_right": 1.0,
-        "accept_wrong": 0.95,
+        "accept_wrong": 0.944444,
         "n": 176,
-        "right_answers": 156
+        "right_answers": 158
       }
     },
     "judge_family": "qwen",
     "n_answers": 352,
     "own_family_bonus": {
       "ci95_cluster_bootstrap": [
-        -0.083333,
+        -0.09375,
         0.0
       ],
       "other_family": [
         "llama"
       ],
-      "value": -0.025
+      "value": -0.027778
     },
     "own_family_bonus_right_answers": {
       "ci95_cluster_bootstrap": [
@@ -4847,7 +4847,7 @@
       ],
       "n_wrong": {
         "llama": 30,
-        "qwen": 20
+        "qwen": 18
       },
       "value": 0.0
     },

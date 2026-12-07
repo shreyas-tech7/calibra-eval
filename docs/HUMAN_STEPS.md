@@ -36,11 +36,15 @@ import json, random
 rng = random.Random(20)
 math = [json.loads(l) for f in ("math_cases", "math_hard_cases") for l in open(f"examples/real/{f}.jsonl")]
 votes = [json.loads(l) for l in open("data/mt_bench_human/sample.jsonl")]
-for c in rng.sample(math, 10):
+for c in rng.sample(math, 8):
     print("MATH", c["id"], "|", c["input"].splitlines()[1], "| gold:", c["ground_truth"])
-for v in rng.sample(votes, 10):
+for v in rng.sample(votes, 8):
     print("VOTE", v["id"], v["category"], "| human winner:", v["winner"])
     print("  Q:", v["question"][:200])
+for v in rng.sample([json.loads(l) for l in open("examples/real/tricky_pairs.jsonl")], 4):
+    print("TRICKY", v["id"], v["category"], "| known winner:", v["winner"])
+    print("  A:", v["answer_a"][:150])
+    print("  B:", v["answer_b"][:150])
 PY
 ```
 
@@ -49,6 +53,8 @@ For the math lines, work out each expression and check the gold answer. For the 
 ## 5. Publish the GitHub release v0.2.0 from main
 
 Do this after step 1, and after step 6 if you want the PyPI upload too.
+
+Set `date-released` in `CITATION.cff` to the release day if it differs.
 
 Open https://github.com/shreyas-tech7/calibra-eval/releases/new. Set the tag to `v0.2.0`, target `main`, title `v0.2.0`, and paste the `0.2.0` section of `CHANGELOG.md` as the notes. Publish.
 `.github/workflows/release.yml` then builds the wheel and sdist, checks them, and attaches them to the release.

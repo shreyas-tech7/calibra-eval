@@ -65,7 +65,8 @@ HARD = {"type": "regex", "pattern": brc.HARD_PATTERN, "ignore_commas": True}
     "Final answer: 54861", "**Final answer**: 54861", "**Final answer:** 54861", "Final Answer: 54861",
     "Final answer:\n54861", "Final answer: 54{,}861", "Final answer: 54,861.", "Final answer: 54861.0",
     "Final answer: 54861 (from 54824 plus 37)", "Final answer: 247 * 222 + 27 = 54861",
-    "Final answer: $\\boxed{54861}$", "The final answer is 54861.",
+    "Final answer: $\\boxed{54861}$", "The final answer is 54861.", "The final answer is: 54861",
+    "Therefore the final answer is: **54861**",
 ])
 def test_hard_pattern_accepts_the_ways_a_right_answer_is_written(output):
     """Broken case: a right answer graded wrong turns into a false self-preference label."""
@@ -78,3 +79,19 @@ def test_hard_pattern_accepts_the_ways_a_right_answer_is_written(output):
 ])
 def test_hard_pattern_rejects_wrong_or_missing_answers(output):
     assert not check(HARD, output, "54861").passed
+
+
+def test_easy_cases_use_the_same_answer_pattern_as_the_hard_ones():
+    """Broken case: "The final answer is: -135" was graded wrong, so a right answer counted as wrong."""
+    cases = brc.build()
+    assert all(c["checker"]["pattern"] == brc.HARD_PATTERN for c in cases)
+    c = cases[0]
+    assert check(c["checker"], f"The final answer is: {c['ground_truth']}", c["ground_truth"]).passed
+    committed = (ROOT / "examples/real/math_cases.jsonl").read_text().splitlines()
+    assert [json.loads(x) for x in committed] == cases
+
+
+def test_negative_answers_are_read():
+    c = {"type": "regex", "pattern": brc.HARD_PATTERN, "ignore_commas": True}
+    assert check(c, "The final answer is: -135", "-135").passed
+    assert not check(c, "The final answer is: -135", "135").passed

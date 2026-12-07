@@ -73,6 +73,14 @@ def test_eval_one_file_compares_its_two_targets():
         diff_results(r, r, "strong", "nope", n_boot=200)
 
 
+def test_two_files_of_one_suite_are_compared_target_by_target():
+    """Broken case: a copy of the same file was read as one run and gave 'strong vs weak: a is better'."""
+    r = json.loads((ROOT / "results/code_tasks.json").read_text())
+    d = diff_results(r, json.loads(json.dumps(r)), n_boot=200)
+    assert [c["compare"] for c in d["comparisons"]] == ["strong vs strong", "weak vs weak"]
+    assert all(c["diff"] == 0 for c in d["comparisons"])
+
+
 def test_cli_diff_text_and_json(capsys):
     assert main(["diff", str(ROOT / "results/code_tasks.json"), "--n-boot", "200"]) == 0
     assert "strong vs weak" in capsys.readouterr().out

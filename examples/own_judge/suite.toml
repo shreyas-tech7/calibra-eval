@@ -1,0 +1,17 @@
+# Template for grading your own judge on the 72 checker-labelled answers.
+# Set model to a tag your endpoint serves. Fixtures are written to the empty fixtures.jsonl beside this file.
+# Record: LLM_BASE_URL=... calibra run --record --out /tmp/own examples/own_judge/suite.toml
+name = "own_judge"
+kind = "judge"
+description = "72 checker-labelled answers judged by your own model."
+cases = "../judge_calibration/judge_cases.jsonl"
+fixtures = "fixtures.jsonl"
+seed = 1
+workers = 2
+
+[judge]
+name = "own"
+type = "model"
+model = "YOUR_MODEL_TAG"
+temperature = 0.0
+max_tokens = 8

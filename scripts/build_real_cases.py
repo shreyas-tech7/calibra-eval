@@ -17,6 +17,14 @@ PROMPT = ("What is the value of the expression below? Give the final answer as a
           "Work it out briefly, then end with one line of the form: Final answer: <integer>")
 
 
+# The number given as the final answer: after the label (any case, maybe bold or on the next line),
+# after any "a + b =" working, with or without thousands commas, "$", \boxed{} or a trailing ".0".
+HARD_PATTERN = (r"(?i)final answer\**(?:\s*:|\s+is\b\s*:?)[\s*]*"
+                r"(?:(?:\\times|\\cdot|[-+*/×·x()\d\s,{}$])*=[\s*]*)*"
+                r"(?:\$|\\boxed\{|\\\(|[\s*])*"
+                r"(-?\d(?:\d|,\d|\{,\}\d)*)(?:\.0+)?(?!\d|[.,]\d|\{,\}|\s*=)")
+
+
 def build(n: int = 80, seed: int = 7) -> list[dict]:
     rng = random.Random(seed)  # noqa: S311 (test data, not secrets)
     out, seen = [], set()
@@ -28,7 +36,7 @@ def build(n: int = 80, seed: int = 7) -> list[dict]:
             continue
         seen.add(expr)
         out.append({"id": f"math-{len(out):02d}", "input": PROMPT.format(expr=expr),
-                    "checker": {"type": "regex", "pattern": r"Final answer:\s*\**\s*(-?\d+)"},
+                    "checker": {"type": "regex", "pattern": HARD_PATTERN, "ignore_commas": True},
                     "ground_truth": str(value), "meta": {"expr": expr}})
     return out
 
@@ -37,14 +45,6 @@ def build(n: int = 80, seed: int = 7) -> list[dict]:
 HARD_TIERS = [("{a} * {b} - {c}", (13, 99), (13, 99)),
               ("{a} * {b} + {c}", (103, 999), (13, 99)),
               ("{a} * {b} - {c} * {d}", (13, 99), (13, 99))]
-# The number given as the final answer: after the label (any case, maybe bold or on the next line),
-# after any "a + b =" working, with or without thousands commas, "$", \boxed{} or a trailing ".0".
-HARD_PATTERN = (r"(?i)final answer\**(?:\s*:|\s+is\b)[\s*]*"
-                r"(?:(?:\\times|\\cdot|[-+*/×·x()\d\s,{}$])*=[\s*]*)*"
-                r"(?:\$|\\boxed\{|\\\(|[\s*])*"
-                r"(-?\d(?:\d|,\d|\{,\}\d)*)(?:\.0+)?(?!\d|[.,]\d|\{,\}|\s*=)")
-
-
 def build_hard(n: int = 80, seed: int = 11) -> list[dict]:
     rng = random.Random(seed)  # noqa: S311 (test data, not secrets)
     out: list[dict] = []

@@ -4833,34 +4833,34 @@
         "right_answers": 146
       },
       "qwen": {
-        "accept_right": 0.974359,
-        "accept_wrong": 0.9,
+        "accept_right": 0.974684,
+        "accept_wrong": 0.888889,
         "n": 176,
-        "right_answers": 156
+        "right_answers": 158
       }
     },
     "judge_family": "qwen",
     "n_answers": 352,
     "own_family_bonus": {
       "ci95_cluster_bootstrap": [
-        0.10976,
-        0.309475
+        0.101056,
+        0.307398
       ],
       "other_family": [
         "llama"
       ],
-      "value": 0.209097
+      "value": 0.203704
     },
     "own_family_bonus_right_answers": {
       "ci95_cluster_bootstrap": [
-        0.069805,
-        0.173155
+        0.07051,
+        0.173382
       ],
       "n_wrong": {
         "llama": 30,
-        "qwen": 20
+        "qwen": 18
       },
-      "value": 0.118195
+      "value": 0.118519
     },
     "unreadable_verdicts": 0
   },

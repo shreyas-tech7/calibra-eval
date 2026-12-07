@@ -319,8 +319,9 @@ def headline(results: list[dict[str, Any]], ref: dict[str, Any] | None = None) -
     if ref:
         ft = ref["first_turn"]
         text += (f" The paper reports {f3(ft['GPT-4 pair vs human']['S1'])} for GPT-4 and "
-                 f"{f3(ft['Human vs human']['S1'])} between humans on the same setup, "
-                 f"and {f3(ft['Random']['S1'])} for random picks.")
+                 f"{f3(ft['Human vs human']['S1'])} between humans, "
+                 f"and {f3(ft['Random']['S1'])} for random picks, "
+                 "with its own prompt and all first-turn votes.")
     return text
 
 

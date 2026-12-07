@@ -26,7 +26,7 @@ evals offline from recorded fixtures, and it grades its own judge against labels
 
 - Running untrusted code safely. The unittest checker uses a subprocess with a timeout and a clean
   environment. It is not a sandbox.
-- Ranking frontier models. The record lane runs 3B and 4B models because they are free to run on
+- Ranking frontier models. The record lane runs models from 3B to 7.6B parameters because they are free to run on
   a CPU runner. The point is to measure the judge method, not to crown a model.
 - A hosted service or dashboard. Reports are files: JSON, Markdown, HTML and a static site.
 
@@ -44,7 +44,7 @@ content gives the same bytes.
 ### Sharded recording
 
 `CALIBRA_SHARD=i/n` makes record mode skip every request whose key, read as an integer, is not
-`i` modulo `n`. Skipped requests are not stored. The record workflow runs each judge as six shards
+`i` modulo `n`. Skipped requests are not stored. The record workflow runs each judge as eight shards
 in parallel and the collect job unions the shard files by name. Sharding by key means the split
 does not depend on case order, worker count or which suite asked.
 
@@ -93,7 +93,7 @@ CI if the README drifts from the result files.
 - **A paid API for the record lane.** Better models, but it needs a key and money, and a fork could
   not reproduce it. Ollama on Actions is free and anyone can rerun it.
 - **One record job per judge.** Simpler, but a CPU runner takes hours on long MT-Bench prompts and
-  a job stops at six hours. Six shards keep each job far below that.
+  a job stops at six hours. Eight shards keep each job far below that.
 - **Normal intervals everywhere.** Cheap, but wrong near 0 and 1 and blind to clustering. The
   bootstrap costs a few seconds and handles both.
 - **The full MT-Bench human set.** About 3,300 votes with both turns. Turn 2 doubles the prompt and

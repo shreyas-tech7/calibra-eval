@@ -23,3 +23,4 @@ htmlcov/
 mutants/
 site/
 .hypothesis/
+/examples/own_judge/fixtures.jsonl
