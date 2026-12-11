@@ -298,6 +298,23 @@ def tricky_table(judges: list[dict[str, Any]]) -> str:
     return md_table(head, rows)
 
 
+def glance_table(judges: list[dict[str, Any]]) -> str:
+    """One row per judge with the main measures. The detailed tables give the counts and verdicts."""
+    if not judges:
+        return "No real judge results yet."
+    head = ["Judge", "Agrees with the human pick (95% CI)", "Agrees with the checker (95% CI)",
+            "Flips its pick on swap (95% CI)", "Own family bonus (95% CI)", "Tricky pairs right", "Source"]
+    rows = []
+    for r in judges:
+        h, t = r.get("human_agreement"), r.get("tricky_pairs")
+        right = f"{round(t['agreement_with_ties']['value'] * t['n_votes'])} of {t['n_votes']}" if t else "n/a"
+        rows.append([f"`{r['judge']['model']}`",
+                     _vc(h["agreement_with_ties"], "ci95_cluster_bootstrap") if h else "n/a",
+                     _vc(r["calibration"]["agreement"]), _vc(_flip(r["position_probe"]["consistency"])),
+                     _self_pref(r)[0], right, _link(r)])
+    return md_table(head, rows)
+
+
 def best_human(judges: list[dict[str, Any]]) -> dict[str, Any] | None:
     have = [r for r in judges if r.get("human_agreement")]
     if not have:

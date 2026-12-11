@@ -9,6 +9,7 @@ from .realreport import (
     bias_table,
     ensemble_table,
     gap_line,
+    glance_table,
     headline,
     human_table,
     judge_table,
@@ -25,7 +26,7 @@ def _marker(name: str, end: bool = False) -> str:
 
 
 # Blocks the README may leave out. The docs site results page shows them in full.
-OPTIONAL = {"judge-errors", "seed2", "real-answers", "real-ensembles", "real-tricky"}
+OPTIONAL = {"judge-errors", "seed2", "real-answers", "real-ensembles", "real-glance", "real-tricky"}
 
 
 def before_after(path: Path) -> str:
@@ -54,6 +55,7 @@ def real_blocks(real: list[dict[str, Any]], ref_path: str | Path | None = None,
     pair = judge_vs_judge(judges)
     return {
         "real-headline": headline(real, ref),
+        "real-glance": glance_table(judges),
         "real-human": human + ("\n\n" + pair if pair else ""),
         "real-judges": judge_table(judges) if judges else "No real judge results yet.",
         "real-bias": bias_table(judges) if judges else "No real judge results yet.",

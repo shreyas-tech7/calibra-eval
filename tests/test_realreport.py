@@ -198,3 +198,17 @@ def test_tricky_table_counts_hits_by_kind_of_trap():
     assert "12 of 20" in text and "3 of 6" in text and "7 of 7" in text and "2 of 7" in text
     assert "no_tricky_run" not in text
     assert rr.tricky_table([judge("m", 0.5)]) == "No tricky pair results yet."
+
+
+def test_glance_table_gives_each_judge_one_row_with_its_source():
+    """Broken case: a summary row that disagrees with the detailed tables or names no file."""
+    r = judge("qwen2.5:3b", 0.5)
+    r["tricky_pairs"] = {"n_votes": 20, "agreement_with_ties": cluster(0.7, 0.5, 0.9)}
+    rows = rr.glance_table([r, judge("llama3.2:3b", 0.6)]).splitlines()[2:]
+    assert [[c.strip() for c in row.strip("|").split("|")] for row in rows][0] == [
+        "`qwen2.5:3b`", "0.500 [0.400, 0.600]", "0.800 [0.700, 0.900]", "0.250 [0.100, 0.400]",
+        "0.100 [-0.050, 0.200]", "14 of 20",
+        "[judge_qwen2.5:3b.json](results/real/judge_qwen2.5:3b.json)",
+    ]
+    assert len(rows) == 2 and "| n/a |" in rows[1]
+    assert rr.glance_table([]) == "No real judge results yet."
