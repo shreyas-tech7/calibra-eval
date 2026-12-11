@@ -42,6 +42,17 @@ The record lane runs in GitHub Actions. It starts Ollama on the runner, pulls fo
 
 Written by `calibra readme` from `results/real/`. Nobody types these numbers and a test fails if they drift. Intervals are 95% bootstrap intervals over 2000 resamples. Unreadable verdicts count against the judge.
 
+One row per judge comes first. Higher agreement is better. A flip rate or an own family bonus near zero is better. The sections below give the counts and the verdicts.
+
+<!-- calibra:real-glance:start -->
+| Judge | Agrees with the human pick (95% CI) | Agrees with the checker (95% CI) | Flips its pick on swap (95% CI) | Own family bonus (95% CI) | Tricky pairs right | Source |
+| --- | --- | --- | --- | --- | --- | --- |
+| `gemma3:4b` | 0.460 [0.402, 0.521] | 0.611 [0.500, 0.722] | 0.556 [0.389, 0.722] | n/a | 7 of 20 | [judge_gemma3-4b.json](results/real/judge_gemma3-4b.json) |
+| `llama3.2:3b` | 0.265 [0.205, 0.333] | 0.694 [0.597, 0.806] | 0.694 [0.556, 0.833] | 0.028 [0.000, 0.094] | 2 of 20 | [judge_llama3.2-3b.json](results/real/judge_llama3.2-3b.json) |
+| `qwen2.5:3b` | 0.487 [0.423, 0.551] | 0.653 [0.542, 0.764] | 0.389 [0.222, 0.556] | -0.028 [-0.094, 0.000] | 10 of 20 | [judge_qwen2.5-3b.json](results/real/judge_qwen2.5-3b.json) |
+| `qwen2.5:7b` | 0.580 [0.522, 0.636] | 0.625 [0.514, 0.736] | 0.361 [0.194, 0.528] | 0.204 [0.101, 0.307] | 14 of 20 | [judge_qwen2.5-7b.json](results/real/judge_qwen2.5-7b.json) |
+<!-- calibra:real-glance:end -->
+
 ### Real judges against checker labels
 
 Answers whose correctness a code checker already knows: 72 right and wrong math and code answers that the project wrote from templates, one right and one wrong per question. They are not model output.
