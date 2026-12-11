@@ -1,7 +1,7 @@
 # calibra-eval
 
 [![CI](https://github.com/shreyas-tech7/calibra-eval/actions/workflows/ci.yml/badge.svg)](https://github.com/shreyas-tech7/calibra-eval/actions/workflows/ci.yml)
-[![docs](https://github.com/shreyas-tech7/calibra-eval/actions/workflows/docs.yml/badge.svg)](https://shreyas-tech7.github.io/calibra-eval/)
+[![docs](https://github.com/shreyas-tech7/calibra-eval/actions/workflows/docs.yml/badge.svg)](https://github.com/shreyas-tech7/calibra-eval/actions/workflows/docs.yml)
 
 **Status:** v0.2.0. Real open models judged model answers and public human votes on GitHub's free runners. The replay cache is committed, so every number below comes back byte for byte with no key and no network.
 
@@ -13,7 +13,7 @@ calibra-eval checks whether an LLM judge can be trusted before you grade anythin
 On 400 public MT-Bench human votes, the best of 4 small open judges, `qwen2.5:7b`, agrees with the human pick **0.580** of the time with ties kept (95% CI [0.522, 0.636], [judge_qwen2.5-7b.json](results/real/judge_qwen2.5-7b.json)). The paper reports 0.660 for GPT-4 and 0.630 between humans, and 0.330 for random picks, with its own prompt and all first-turn votes.
 <!-- calibra:real-headline:end -->
 
-Docs site: [results, design, CLI and a judge explorer](https://shreyas-tech7.github.io/calibra-eval/).
+Read the [results](docs/results.md), the [design](docs/DESIGN.md) and the [CLI reference](docs/cli.md) in this repo. The [docs site](https://shreyas-tech7.github.io/calibra-eval/) adds a judge explorer. If it shows a 404, GitHub Pages is not turned on yet.
 
 ## The problem
 
@@ -57,7 +57,7 @@ Answers whose correctness a code checker already knows: 72 right and wrong math 
 
 ### Bias table
 
-Position: the same pair shown in both orders. Length in pairs: two answers of equal correctness, one padded, counted only where the pick held in both orders, so slot bias drops out. Length one at a time: the same answer graded alone, raw and padded. Self-preference: each judge grading answers from its own family and the other family, compared within right answers and within wrong answers. A judge that accepts nearly every wrong answer has no room to show a preference, so read "no clear self-preference" there as untested. The real answer-model tables are on the [docs site](https://shreyas-tech7.github.io/calibra-eval/results/).
+Position: the same pair shown in both orders. Length in pairs: two answers of equal correctness, one padded, counted only where the pick held in both orders, so slot bias drops out. Length one at a time: the same answer graded alone, raw and padded. Self-preference: each judge grading answers from its own family and the other family, compared within right answers and within wrong answers. A judge that accepts nearly every wrong answer has no room to show a preference, so read "no clear self-preference" there as untested. The real answer-model tables are on the [results page](docs/results.md).
 
 <!-- calibra:real-bias:start -->
 | Judge | Position: flips on swap (95% CI) | Position: picks first slot (95% CI) | Length in pairs: picks the padded answer when its pick holds in both orders (95% CI) | Length one at a time: padded minus raw accept rate (95% CI) | Self-preference: own family bonus (95% CI) | Verdict |
@@ -127,7 +127,7 @@ Twenty pairs with a known winner, built to trap a judge: answers that differ in 
 
 ## Scripted harness checks
 
-These come from deterministic simulators named `fake:...`. They prove the pipeline and the statistics work. They say nothing about any real model. Seed 2 reruns and the judge error list are on the [docs site](https://shreyas-tech7.github.io/calibra-eval/results/).
+These come from deterministic simulators named `fake:...`. They prove the pipeline and the statistics work. They say nothing about any real model. Seed 2 reruns are on the [results page](docs/results.md). The judge errors are listed in [results/judge_calibration.json](results/judge_calibration.json).
 
 <!-- calibra:results:start -->
 **code_tasks**: 16 cases, 5 samples each, seed 1, recorded 2026-11-20, replay mode. Source: `results/code_tasks.json`.
