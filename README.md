@@ -1,11 +1,11 @@
 # calibra-eval
 
+calibra-eval is an offline evaluation harness for teams that grade LLM answers with an LLM judge. It checks how far a judge can be trusted before you rely on it: agreement with labels a code checker already knows, agreement with public human votes, and bias for position, length and model family, each with an interval.
+
 [![CI](https://github.com/shreyas-tech7/calibra-eval/actions/workflows/ci.yml/badge.svg)](https://github.com/shreyas-tech7/calibra-eval/actions/workflows/ci.yml)
 [![docs](https://github.com/shreyas-tech7/calibra-eval/actions/workflows/docs.yml/badge.svg)](https://github.com/shreyas-tech7/calibra-eval/actions/workflows/docs.yml)
 
 **Status:** v0.2.0. Real open models judged model answers and public human votes on GitHub's free runners. The replay cache is committed, so every number below comes back byte for byte with no key and no network.
-
-calibra-eval checks whether an LLM judge can be trusted before you grade anything with it. It measures each judge against answers a checker already graded, against public human votes, and for position, length and self-preference bias, each with an interval.
 
 ![A replay run in the terminal](docs/demo.gif)
 
@@ -180,7 +180,7 @@ What changed from v0.1 to v0.2, measured by `scripts/measure_engineering.py`. Th
 <!-- calibra:before-after:start -->
 | Measure | v0.1 | v0.2 |
 | --- | --- | --- |
-| Tests | 103 passed | 275 passed |
+| Tests | 103 passed | 276 passed |
 | Line coverage on src/ | 93% | 95% |
 | mypy --strict src/ | 142 errors | clean |
 | Mutation score | no mutmut run | judge.py and human.py (verdict parsers) 293 of 393 (75%), stats.py (kappa and bootstrap) 224 of 237 (95%) |
@@ -201,9 +201,11 @@ Real models ran on a free CPU runner, so no dollar cost applies. Token counts fo
 | judge_calibration | fake:judge-sim | 360 | 510.0 | no (word count) | 0.029 | no price set |
 <!-- calibra:cost:end -->
 
-## Run it in 10 minutes
+## Run it in 10 minutes (Quick Start)
 
-You need Python 3.11 or newer and git. No key and no network are needed for replay.
+Prerequisites: Python 3.11 or newer and git. No key and no network are needed for replay.
+
+Run these commands in order from an empty folder:
 
 ```bash
 git clone https://github.com/shreyas-tech7/calibra-eval.git
@@ -213,6 +215,14 @@ cd calibra-eval
 .venv/bin/calibra diff results/real/judge_qwen2.5-3b.json results/real/judge_llama3.2-3b.json
 .venv/bin/calibra readme --check                         # the README matches the result files
 ```
+
+The last command prints:
+
+```text
+README matches the result files
+```
+
+## Record your own judge
 
 To record your own judge against any OpenAI-compatible endpoint:
 
