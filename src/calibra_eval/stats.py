@@ -101,14 +101,14 @@ def percent_agreement(x: Any, y: Any) -> float:
 
 
 def cohen_kappa(x: Any, y: Any) -> float:
-    """Cohen's kappa: (po - pe) / (1 - pe). When pe is 1, both raters used one label only:
-    kappa is 1 if they agree everywhere, else 0."""
+    """Cohen's kappa: (po - pe) / (1 - pe). When pe is 1, both raters used one label only,
+    so they agree everywhere and kappa is 1."""
     x, y = np.asarray(x), np.asarray(y)
     po = float(np.mean(x == y))
     labels = np.union1d(x, y)
     pe = float(sum(np.mean(x == lab) * np.mean(y == lab) for lab in labels))
     if pe >= 1.0:
-        return 1.0 if po == 1.0 else 0.0
+        return 1.0
     return (po - pe) / (1.0 - pe)
 
 
