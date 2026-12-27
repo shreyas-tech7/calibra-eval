@@ -45,7 +45,7 @@ def test_html_page_is_static_and_lists_every_judge_error(tmp_path):
     results = _results()
     page = html_page(results)
     assert page.startswith("<!doctype html>")
-    assert "<script" not in page and "http" not in page.split("<body")[1]
+    assert "<script" not in page and "http" not in page.split("<body>")[1]
     judge = [r for r in results if r["kind"] == "judge"][0]
     for e in judge["errors"]:
         assert f"<td>{e['id']}</td>" in page
