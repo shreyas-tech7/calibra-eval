@@ -33,9 +33,6 @@ class FixtureStore:
                     item = json.loads(line)
                     self._items[item["key"]] = item
 
-    def __len__(self) -> int:
-        return len(self._items)
-
     def __contains__(self, request: dict[str, Any]) -> bool:
         return request_key(request) in self._items
 
