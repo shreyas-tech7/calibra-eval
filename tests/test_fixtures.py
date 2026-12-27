@@ -66,7 +66,8 @@ def test_gz_store_roundtrip_is_byte_stable(tmp_path):
     first = path.read_bytes()
     assert first[:2] == b"\x1f\x8b"  # gzip magic
     again = FixtureStore(path)
-    assert len(again) == 2 and again.get({"model": "m", "seed": 1}) == {"text": "a"}
+    assert again.get({"model": "m", "seed": 1}) == {"text": "a"}
+    assert again.get({"model": "m", "seed": 2}) == {"text": "b"}
     again.save()
     assert path.read_bytes() == first  # mtime 0: same bytes on every machine
 

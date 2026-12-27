@@ -130,8 +130,13 @@ def cost_markdown(results: list[dict[str, Any]]) -> str:
 
 
 def errors_markdown(res: dict[str, Any], limit: int = 12) -> str:
-    rows = [[e["id"], e["task_type"], e["truth"], e["judge"]] for e in res["errors"][:limit]]
-    return md_table(["Case", "Task", "Ground truth", "Judge said"], rows)
+    errors = res["errors"]
+    rows = [[e["id"], e["task_type"], e["truth"], e["judge"]] for e in errors[:limit]]
+    out = md_table(["Case", "Task", "Ground truth", "Judge said"], rows)
+    hidden = len(errors) - len(rows)
+    if hidden > 0:
+        out += f"\n\nand {hidden} more"
+    return out
 
 
 def terminal_report(results: list[dict[str, Any]]) -> str:

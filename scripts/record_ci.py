@@ -102,7 +102,7 @@ def collect(artifacts: str, run_id: str, root: Path = ROOT) -> dict:
     run_dir.mkdir(parents=True, exist_ok=True)
     summary = {"run_id": run_id, "jobs": jobs,
                "failed": [j["job"] for j in jobs if j["status"] != "success"],
-               "fixture_files": {k: len(v) for k, v in sorted(merged.items())}}
+               "fixture_files": {k: len(v._items) for k, v in sorted(merged.items())}}
     (run_dir / "status.json").write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
     for sample in art.glob("*/**/mt_bench_human/sample.jsonl"):
         dest = root / "data/mt_bench_human"
