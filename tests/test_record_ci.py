@@ -41,7 +41,8 @@ def test_collect_unions_shards_and_files_status(tmp_path):
     summary = rc.collect(str(art), "run-1", root=tmp_path)
     assert summary["fixture_files"] == {"judge_x.jsonl.gz": 2}
     assert summary["failed"] == ["judge-x-1"]
-    assert len(FixtureStore(tmp_path / "results/record/judge_x.jsonl.gz")) == 2
+    merged = FixtureStore(tmp_path / "results/record/judge_x.jsonl.gz")
+    assert merged.get({"seed": 0}) == {"text": "0"} and merged.get({"seed": 1}) == {"text": "1"}
     assert json.loads((tmp_path / "results/record/models.json").read_text())["x:1b"]["digest"] == "sha256:ab"
     assert (tmp_path / "results/record/run-1/status.json").exists()
     assert (tmp_path / "data/mt_bench_human/sample.jsonl").exists()
