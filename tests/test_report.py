@@ -45,7 +45,7 @@ def test_html_page_is_static_and_lists_every_judge_error(tmp_path):
     results = _results()
     page = html_page(results)
     assert page.startswith("<!doctype html>")
-    assert "<script" not in page and "http" not in page.split("<body>")[1]
+    assert "<script" not in page and "http" not in page.split("<body")[1]
     judge = [r for r in results if r["kind"] == "judge"][0]
     for e in judge["errors"]:
         assert f"<td>{e['id']}</td>" in page
@@ -74,3 +74,15 @@ def test_shown_path_hides_temp_folders():
 
     assert shown_path("results/code_tasks.json") == "results/code_tasks.json"
     assert shown_path("/home/runner/work/_temp/calibra-results/code_tasks.json") == "code_tasks.json"
+
+
+def test_errors_markdown_says_how_many_errors_were_cut():
+    from calibra_eval.report import errors_markdown
+
+    errors = [{"id": f"c{i}", "task_type": "math", "truth": "correct", "judge": "wrong"}
+              for i in range(15)]
+    md = errors_markdown({"errors": errors})
+    assert "| c11 |" in md and "| c12 |" not in md
+    assert "and 3 more" in md
+    full = errors_markdown({"errors": errors[:12]})
+    assert "| c11 |" in full and "more" not in full
